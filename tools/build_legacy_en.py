@@ -56,6 +56,7 @@ from locales import (  # noqa: E402
 )
 from move_name_en import english_name  # noqa: E402
 from patch_legacy_pages import LEGACY_PAGES  # noqa: E402
+from pad_labels import pad_legend, pad_switch  # noqa: E402
 from roster import ROSTER_BLOCK, render_roster  # noqa: E402
 from site_identity import retarget_structured_data, with_icon_links  # noqa: E402
 
@@ -480,10 +481,12 @@ def swap_frame_chrome(markup: str, filename: str) -> str:
 
     All four are rendered from `locales`, on these pages as on the generator's,
     so the English comes from there too rather than from a second copy in the
-    phrase table.
+    phrase table. The pad-label switch and its legend line are the same case.
     """
     source, target = strings(DEFAULT_LOCALE), strings(LOCALE)
     swaps = [
+        (pad_switch(source), pad_switch(target)),
+        (pad_legend(source), pad_legend(target)),
         (column_switch(source), column_switch(target)),
         (column_heads(source), column_heads(target)),
         (

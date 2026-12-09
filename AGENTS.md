@@ -31,10 +31,11 @@ Do not recreate generated HTML at the repository root. Do not treat ignored desi
 
 - Do not hand-edit generated pages covered by `tools/build_season2.py`. Update the structured source or generator and rebuild.
 - The five legacy pipeline pages (`xiaoyu`, `jun`, `kunimitsu`, `clive`, and `law`) use `tools/pipeline.py`; read `CLAUDE.md` and `tools/KNOWLEDGE.md` before changing them.
-- The header card, notation legend, back navigation and movelist table text are shared by both page families through `tools/header_card.css`, `tools/legend_card.css`, `tools/back_nav.css`, `tools/table_text.css`, `tools/frame_columns.css`, `tools/back_nav.js`, and `tools/frame_columns.js`. Edit those, then rebuild the generator pages and re-run `tools/patch_legacy_pages.py` for the five legacy ones; never patch either family by hand.
+- The header card, notation legend, back navigation and movelist table text are shared by both page families through `tools/header_card.css`, `tools/legend_card.css`, `tools/back_nav.css`, `tools/table_text.css`, `tools/frame_columns.css`, `tools/pad_labels.css`, `tools/back_nav.js`, `tools/frame_columns.js`, and `tools/pad_labels.js`. Edit those, then rebuild the generator pages and re-run `tools/patch_legacy_pages.py` for the five legacy ones; never patch either family by hand.
 - Table text size and column shares are one decision, not two. The move name and button-map sizes live in `tools/table_text.css`; the width that pays for them comes from `TABLE_COLUMNS` in `tools/locales.py`. Raising a size without widening its column pushes the longest commands into the 9px shrink tier, which makes the page smaller rather than larger. Measure the columns before changing either — the widths in the `TABLE_COLUMNS` comment were taken off the rendered pages, and the `zoom: 1.25` on `body` means `getBoundingClientRect()` and `clientWidth` are in different units.
 - Character country and fighting style come from `tools/source/official_profiles.json`, snapshotted from tekken.com. Refresh it with `tools/fetch_official_profiles.py`; add any new vocabulary to `tools/official_profile_zh.py` rather than letting English reach a page.
 - `docs/index.html` may be edited directly, but preserve relative links so the site works from the GitHub Pages root and a local `docs/` server. Its `a.card` list is also the roster every character page's footer links to (`tools/roster.py`), so adding a fighter there is the whole registration on the hub side. Keep the first eight card images free of `loading="lazy"` (the first carries `fetchpriority="high"`): they are the Largest Contentful Paint.
+- The site has one name, `TEKKEN 8 Movelist`, and one `WebSite` node at the root URL; both live in `tools/site_identity.py` together with the favicon links. Google reads one site name per host from the root home page, so no locale, hub or page family may name the site its own way (it printed "GitHub" beside every result while they did). The icons in `docs/` are drawn by `tools/build_favicon.py` and committed.
 - `docs/404.html` comes from `tools/build_404.py` and `docs/sitemap.xml` (with content-hash `<lastmod>`) plus its plain-text twin `docs/sitemap.txt` from `tools/build_sitemap.py`; both are rebuilt by the gate.
 - After editing the hub, run `tools/augment_hub.py` (adds the language control and
   Traditional search terms) and `tools/build_hub.py` (derives the other two hubs).
@@ -53,9 +54,9 @@ pwsh -File tools\validate_season2.ps1
 The gate rebuilds all generator-owned pages in all three locales, rebuilds the
 Traditional and English pipeline pages, the derived hubs and the sitemap, runs
 the locale, Traditional-conversion, Season 2, Law, English-pipeline-page and
-site-publication regression suites, and checks 988 browser states (Simplified
-38x14, Traditional and English 38x6 each) plus 60 pipeline-page states
-(5 pages x 3 locales x 3 notations). Do not claim a release is validated when
+site-publication regression suites, and checks 1140 browser states (Simplified
+38x16, Traditional and English 38x7 each) plus 75 pipeline-page states
+(5 pages x 3 locales x 5: three notations, the frames view, pad labels). Do not claim a release is validated when
 using `-SkipBrowser`.
 
 Also verify `docs/index.html` at desktop and mobile widths, confirm all homepage links and avatar paths resolve, and check the deployed GitHub Pages URL after publishing.

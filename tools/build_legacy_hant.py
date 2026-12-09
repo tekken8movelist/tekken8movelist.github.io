@@ -64,7 +64,11 @@ CHINESE = re.compile(r"[一-鿿]")
 # aria-labels and in the site name, on all five pages, for months. The other 38
 # pages never hit this: their chrome is written per locale (tools/locales.py)
 # and only their corpus goes through the converter.
-CHROME_FIXES = {"全形色": "全角色"}
+#
+# 手柄 is not a mistake of the converter's -- it leaves the word alone -- but
+# Taiwan says 手把, and the 38 generator pages do (locales.py). No pipeline
+# page uses the word outside the pad-label switch.
+CHROME_FIXES = {"全形色": "全角色", "手柄": "手把"}
 
 
 def convert(text: str) -> str:

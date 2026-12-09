@@ -843,6 +843,46 @@ body.fd-mode table.move-table col:nth-child(5) { width: 13% !important; }
     margin-left: 6px;
   }
 }
+body.pad-ps .tk-b i.on,
+body.pad-xb .tk-b i.on {
+  position: relative;
+  color: transparent;
+}
+body.pad-ps .tk-b i.on::after,
+body.pad-xb .tk-b i.on::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tk-bg);
+}
+body.pad-xb .tk-b i.on:nth-child(1)::after { content: "X"; }
+body.pad-xb .tk-b i.on:nth-child(2)::after { content: "Y"; }
+body.pad-xb .tk-b i.on:nth-child(3)::after { content: "A"; }
+body.pad-xb .tk-b i.on:nth-child(4)::after { content: "B"; }
+body.pad-ps .tk-b i.on::after {
+  content: "";
+  inset: 15%;
+  background: var(--tk-bg);
+  -webkit-mask: var(--pad-shape) center / contain no-repeat;
+  mask: var(--pad-shape) center / contain no-repeat;
+}
+body.pad-ps .tk-b i:nth-child(1) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.6' y='2.6' width='10.8' height='10.8' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+body.pad-ps .tk-b i:nth-child(2) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.4 14.2 13.2H1.8z' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body.pad-ps .tk-b i:nth-child(3) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3 3 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+body.pad-ps .tk-b i:nth-child(4) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.6' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+body.nn-mode td.cmd .tk-b i.on::after {
+  display: none;
+}
 header .homerow {
   flex: 0 0 100%;
   margin-bottom: 2px;
@@ -996,6 +1036,7 @@ html.dark footer { color: #98a4b1; }
       <div class="hdrctl">
         <div class="ntgl" id="thgl">Theme<span class="seg"><button type="button" id="thd" class="on">Dark</button><button type="button" id="thl">Light</button></span></div>
         <div class="ntgl" id="ntgl">Notation<span class="seg"><button type="button" id="ng" class="on">Buttons</button><button type="button" id="nn">No digits</button><button type="button" id="nt">Text</button></span></div>
+        <div class="ntgl" id="pdgl" aria-label="Pad button labels">Pad<span class="seg"><button type="button" id="pdn" class="on" aria-pressed="true">1234</button><button type="button" id="pdp" aria-pressed="false">PS</button><button type="button" id="pdx" aria-pressed="false">Xbox</button></span></div>
         <div class="ntgl" id="clgl" aria-label="Table columns">Columns<span class="seg"><button type="button" id="cdm" class="on" aria-pressed="true">Damage</button><button type="button" id="cfd" aria-pressed="false">Frames</button></span></div>
       </div>
     </div>
@@ -1010,6 +1051,7 @@ html.dark footer { color: #98a4b1; }
   <div class="lgsub fd-only"><span><b>Block · Hit</b>　+ you move first　− they move first　<span class="sp-plus">blue</span> = plus on block　<span class="sp-punish">red</span> = −10 or worse　CH = on counter hit</span><span><b>Suffix (opponent)</b>　a = airborne　d = downed　c = crouching　g = can guard　s = stagger　b = back turned　w = wall crush　( ) = frame they can tech　capitals = stance or state</span></div>
   <div class="lgsub txt-only"><span><b>Buttons · directions</b>　1=left punch　2=right punch　3=left kick　4=right kick　|　f=forward　b=back　u=up　d=down　d/f=down-forward　d/b=down-back　u/f=up-forward　u/b=up-back</span><span><b>States · separators</b>　f,f=dash　WS=while standing　FC=full crouch　SS=sidestep　+=together　~=immediately after　＊=charge</span><span><b>STANCES</b>　DSS=Dragon Charge stance　BT=back-turned</span></div>
   <div class="lgsub gfx-only"><b>Notation</b>　<span class="tk-in tk-sm"><span class="tk-b"><i>1</i><i>2</i><i>3</i><i>4</i></span></span> four-button grid (1 LP, 2 RP, 3 LK, 4 RK — lit = pressed)　<span class="tk-in tk-sm"><span class="tk-dir f"></span></span>= tap direction　<span class="tk-in tk-sm"><span class="tk-dir f hold"></span></span>= hold　<span class="tk-in tk-sm"><span class="tk-n">N</span></span>= neutral　<span class="tk-in tk-sm"><span class="tk-state">STANCE</span></span>= state prefix　|　<b>Separators</b>　› follow-up　+ direction & button　~ immediately after　＊ charge　→ next move　<span class="tk-tbang">T!</span> tornado</div>
+  <div class="lgsub lgpad"><span><b>Pad</b>　default controller layout　PS5 / PS4: 1=□　2=△　3=×　4=○　·　Xbox: 1=X　2=Y　3=A　4=B　·　the Pad switch above prints these on the buttons</span></div>
 </div>
 
 <section>
@@ -1626,6 +1668,38 @@ html.dark footer { color: #98a4b1; }
   setColumns(columns);
   Object.entries(columnButtons).forEach(([mode, id]) => {
     document.getElementById(id).addEventListener('click', () => setColumns(mode));
+  });
+})();
+(() => {
+  // what a lit cell of a button grid is labelled with: Tekken's 1-4, or the
+  // face buttons of a PlayStation or Xbox pad on default controls. The labels
+  // are drawn by CSS from these two body classes; nothing in the tables moves.
+  const padButtons = {num: 'pdn', ps: 'pdp', xb: 'pdx'};
+  function setPad(mode) {
+    if (!padButtons[mode]) mode = 'num';
+    document.body.classList.toggle('pad-ps', mode === 'ps');
+    document.body.classList.toggle('pad-xb', mode === 'xb');
+    Object.entries(padButtons).forEach(([key, id]) => {
+      const active = key === mode;
+      const button = document.getElementById(id);
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    try { localStorage.setItem('tk-pad', mode); } catch (_) {}
+  }
+  let pad = 'num';
+  try { pad = localStorage.getItem('tk-pad') || 'num'; } catch (_) {}
+  setPad(pad);
+  Object.entries(padButtons).forEach(([mode, id]) => {
+    document.getElementById(id).addEventListener('click', () => {
+      setPad(mode);
+      // the labels live on the button grids. Picking one while the grids are
+      // replaced by text, or have their labels turned off, would change
+      // nothing the reader can see -- so the pick brings the grids back.
+      if (document.body.matches('.txt-mode, .nn-mode')) {
+        document.getElementById('ng').click();
+      }
+    });
   });
 })();
 </script>

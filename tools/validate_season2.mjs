@@ -72,10 +72,16 @@ const locales = [
       { width: 1480, theme: 'light', mode: 'gfx', stackedLayout: false },
       { width: 1480, theme: 'light', mode: 'nn', stackedLayout: false },
       { width: 1480, theme: 'light', mode: 'txt', stackedLayout: false },
+      // pad labels: drawn over the lit cells, so the geometry must not move
+      { width: 1480, theme: 'dark', mode: 'gfx', pad: 'ps', stackedLayout: false },
       { width: 1480, theme: 'dark', mode: 'gfx', cols: 'fd', stackedLayout: false },
+      // last on purpose: verifyReloadPersistence reloads into this state
       { width: 1480, theme: 'light', mode: 'txt', cols: 'fd', stackedLayout: false },
     ],
-    responsive: [1280, 1024, 760, 390, { width: 760, cols: 'fd' }, { width: 390, cols: 'fd' }],
+    responsive: [
+      1280, 1024, 760, 390,
+      { width: 760, cols: 'fd' }, { width: 390, cols: 'fd' }, { width: 390, pad: 'xb' },
+    ],
     full: true,
   },
   {
@@ -86,6 +92,7 @@ const locales = [
       { width: 1480, theme: 'dark', mode: 'gfx', stackedLayout: false },
       { width: 1480, theme: 'light', mode: 'txt', stackedLayout: false },
       { width: 1480, theme: 'dark', mode: 'nn', stackedLayout: false },
+      { width: 1480, theme: 'light', mode: 'gfx', pad: 'xb', stackedLayout: false },
       { width: 1480, theme: 'dark', mode: 'gfx', cols: 'fd', stackedLayout: false },
     ],
     responsive: [390, { width: 390, cols: 'fd' }],
@@ -99,6 +106,7 @@ const locales = [
       { width: 1480, theme: 'dark', mode: 'gfx', stackedLayout: false },
       { width: 1480, theme: 'light', mode: 'txt', stackedLayout: false },
       { width: 1480, theme: 'dark', mode: 'nn', stackedLayout: false },
+      { width: 1480, theme: 'dark', mode: 'gfx', pad: 'ps', stackedLayout: false },
       { width: 1480, theme: 'dark', mode: 'gfx', cols: 'fd', stackedLayout: false },
     ],
     responsive: [390, { width: 390, cols: 'fd' }],
@@ -135,6 +143,7 @@ for (const locale of locales) {
 const notationButtons = { gfx: '#ng', nn: '#nn', txt: '#nt' };
 const themeButtons = { dark: '#thd', light: '#thl' };
 const columnButtons = { dmg: '#cdm', fd: '#cfd' };
+const padButtons = { num: '#pdn', ps: '#pdp', xb: '#pdx' };
 const screenshotDir = process.env.SCREENSHOT_DIR
   ? resolve(process.cwd(), process.env.SCREENSHOT_DIR)
   : null;
@@ -190,7 +199,7 @@ async function stubCloudflareWebAnalytics(context) {
 }
 
 async function collectMetrics(page, expected) {
-  return page.evaluate(({ theme: expectedTheme, mode: expectedMode, cols: expectedCols, stackedLayout, width, rowHeight }) => {
+  return page.evaluate(({ theme: expectedTheme, mode: expectedMode, cols: expectedCols, pad: expectedPad = 'num', stackedLayout, width, rowHeight }) => {
     const label = (element) =>
       element.closest('[data-record-id]')?.getAttribute('data-record-id') ||
       element.id ||
@@ -365,6 +374,37 @@ async function collectMetrics(page, expected) {
       [...document.querySelectorAll('.tk-b i.on')].map((button) => getComputedStyle(button).color),
     )];
     const transparent = (color) => color === 'transparent' || color === 'rgba(0, 0, 0, 0)';
+    // pad labels: each lit cell shows its own button -- the PlayStation shape
+    // as a mask, the Xbox letter as text -- or nothing but the digit
+    const activePad = [...document.querySelectorAll('#pdn,#pdp,#pdx')]
+      .filter((button) => button.classList.contains('on') && button.getAttribute('aria-pressed') === 'true')
+      .map((button) => button.id);
+    const padIssues = [];
+    if (expectedMode !== 'txt') {
+      const letters = ['X', 'Y', 'A', 'B'];
+      for (const cell of [...document.querySelectorAll('td.cmd .cmd-gfx .tk-b i.on')].slice(0, 120)) {
+        const index = [...cell.parentElement.children].indexOf(cell);
+        const after = getComputedStyle(cell, '::after');
+        const mask = after.maskImage || after.webkitMaskImage || '';
+        let fault = null;
+        if (expectedMode === 'nn') {
+          if (after.display !== 'none' && after.content !== 'none') fault = 'label drawn in no-digits mode';
+        } else if (expectedPad === 'num') {
+          if (after.content !== 'none') fault = `stray label ${after.content}`;
+        } else if (expectedPad === 'xb') {
+          if (after.content !== `"${letters[index]}"`) fault = `cell ${index + 1} labelled ${after.content}`;
+          else if (transparent(after.color)) fault = 'letter is transparent';
+        } else if (!mask.includes('data:image/svg+xml')) {
+          fault = `cell ${index + 1} has no shape mask`;
+        } else if (!(parseFloat(after.width) >= 3) || transparent(after.backgroundColor)) {
+          fault = `shape not painted (${after.width}, ${after.backgroundColor})`;
+        }
+        if (fault) padIssues.push(`${label(cell)}: ${fault}`);
+      }
+    }
+    const padLegend = document.querySelector('.legend .lgsub.lgpad');
+    let storedPad = null;
+    try { storedPad = localStorage.getItem('tk-pad'); } catch (_) {}
     let storedTheme = null;
     let storedNotation = null;
     let storedColumns = null;
@@ -473,6 +513,11 @@ async function collectMetrics(page, expected) {
       storedNotation,
       storedColumns,
       activeColumns,
+      storedPad,
+      activePad,
+      padIssues,
+      padClasses: ['pad-ps', 'pad-xb'].filter((name) => document.body.classList.contains(name)),
+      padLegendVisible: Boolean(padLegend) && isVisibleContent(padLegend),
       columnPairIssues,
       brokenFrameValues,
       framesLegendVisible: Boolean(legendFrames) && isVisibleContent(legendFrames),
@@ -529,7 +574,20 @@ function analyzeMetrics(metrics, expected, runtimeErrors) {
   }
   if (metrics.dark !== (expected.theme === 'dark')) problems.push('theme class state');
   if (expected.mode === 'nn' && !metrics.noNumberColorsValid) problems.push('no-number color');
-  if (expected.mode === 'gfx' && !metrics.graphicalColorsValid) problems.push('graphical number color');
+  // with pad labels on, the digit is still there but must not show through
+  const pad = expected.pad ?? 'num';
+  if (expected.mode === 'gfx' && pad === 'num' && !metrics.graphicalColorsValid) problems.push('graphical number color');
+  if (expected.mode === 'gfx' && pad !== 'num' && !metrics.noNumberColorsValid) {
+    problems.push('digit shows through the pad label');
+  }
+  if (metrics.activePad.join() !== padButtons[pad].slice(1)) problems.push(`pad toggle state: ${metrics.activePad}`);
+  if (metrics.storedPad !== pad) problems.push(`stored pad: ${metrics.storedPad}`);
+  const wantedPadClasses = pad === 'num' ? '' : `pad-${pad}`;
+  if (metrics.padClasses.join() !== wantedPadClasses) problems.push(`pad body class: ${metrics.padClasses}`);
+  if (metrics.padIssues.length) {
+    problems.push(`pad labels: ${JSON.stringify(metrics.padIssues.slice(0, 8))}`);
+  }
+  if (!metrics.padLegendVisible) problems.push('pad legend line not visible');
   const headerCard = metrics.headerCard;
   if (!headerCard.portraitLoaded) {
     problems.push(`portrait not loaded: ${headerCard.portraitSrc}`);
@@ -608,12 +666,16 @@ function analyzeMetrics(metrics, expected, runtimeErrors) {
 async function captureScreenshot(page, character, expected) {
   if (!screenshotDir) return;
   const cols = expected.cols === 'fd' ? '-fd' : '';
-  const filename = `${character}-${expected.width}-${expected.theme}-${expected.mode}${cols}.png`;
+  const pad = expected.pad && expected.pad !== 'num' ? `-${expected.pad}` : '';
+  const filename = `${character}-${expected.width}-${expected.theme}-${expected.mode}${cols}${pad}.png`;
   await page.screenshot({ path: join(screenshotDir, filename), fullPage: true });
 }
 
 async function runState(page, character, expected, runtimeErrors, results) {
   await page.locator(themeButtons[expected.theme]).click();
+  // before the notation click: picking a pad label while the grids are hidden
+  // or blank brings them back, which would undo the notation under test
+  await page.locator(padButtons[expected.pad ?? 'num']).click();
   await page.locator(notationButtons[expected.mode]).click();
   await page.locator(columnButtons[expected.cols ?? 'dmg']).click();
   const metrics = await collectMetrics(page, expected);
@@ -732,9 +794,76 @@ async function runLegacyLegendStates(browser, results) {
       if (!frames.legend) frameProblems.push('frames legend not visible');
       if (frames.overflow) frameProblems.push('page overflows horizontally');
       results.push({ character, mode: 'frames', legacy: true, problems: frameProblems });
+      // pad labels: picked from text notation, so the pick has to bring the
+      // grids back; then every lit cell carries its PlayStation shape
+      await page.locator(columnButtons.dmg).click();
+      await page.locator(notationButtons.txt).click();
+      await page.locator(padButtons.ps).click();
+      const pad = await page.evaluate(() => {
+        const cells = [...document.querySelectorAll('td.cmd .cmd-gfx .tk-b i.on')].slice(0, 120);
+        const masked = cells.filter((cell) => {
+          const after = getComputedStyle(cell, '::after');
+          return (after.maskImage || after.webkitMaskImage || '').includes('data:image/svg+xml')
+            && parseFloat(after.width) >= 3
+            && /^rgba\(0, 0, 0, 0\)$|^transparent$/.test(getComputedStyle(cell).color);
+        });
+        const legend = document.querySelector('.legend .lgsub.lgpad');
+        return {
+          cells: cells.length,
+          masked: masked.length,
+          body: document.body.className,
+          stored: localStorage.getItem('tk-pad'),
+          legend: Boolean(legend) && getComputedStyle(legend).display !== 'none'
+            && legend.getBoundingClientRect().height > 0,
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+        };
+      });
+      const padProblems = [];
+      if (/txt-mode|nn-mode/.test(pad.body)) padProblems.push(`pad pick left the grids hidden: ${pad.body}`);
+      if (!/pad-ps/.test(pad.body) || pad.stored !== 'ps') padProblems.push(`pad pick did not take: ${pad.body} / ${pad.stored}`);
+      if (pad.cells < 100) padProblems.push(`only ${pad.cells} lit cells found`);
+      if (pad.masked !== pad.cells) padProblems.push(`${pad.cells - pad.masked}/${pad.cells} lit cells carry no shape`);
+      if (!pad.legend) padProblems.push('pad legend line not visible');
+      if (pad.overflow) padProblems.push('page overflows horizontally');
+      padProblems.push(...runtimeErrors.splice(0, runtimeErrors.length));
+      results.push({ character, mode: 'pad', legacy: true, problems: padProblems });
     } finally {
       await context.close();
     }
+  }
+}
+
+// Picking a pad label has to be visible: from text or no-digits notation it
+// brings the button grids back. And the pick survives a reload like the other
+// three preferences do.
+async function verifyPadBehaviour(page, result) {
+  const read = () => page.evaluate(() => ({
+    body: document.body.className,
+    notation: localStorage.getItem('tk-notation'),
+    pad: localStorage.getItem('tk-pad'),
+    on: [...document.querySelectorAll('#pdn,#pdp,#pdx,#ng,#nn,#nt')]
+      .filter((button) => button.classList.contains('on')).map((button) => button.id).join(),
+  }));
+  for (const from of ['#nt', '#nn']) {
+    await page.locator(from).click();
+    await page.locator('#pdp').click();
+    const state = await read();
+    if (/txt-mode|nn-mode/.test(state.body) || state.notation !== 'gfx' || !state.on.includes('ng')) {
+      result.problems.push(`pad pick from ${from} left the grids hidden: ${JSON.stringify(state)}`);
+    }
+    if (!/pad-ps/.test(state.body) || state.pad !== 'ps') {
+      result.problems.push(`pad pick from ${from} did not take: ${JSON.stringify(state)}`);
+    }
+  }
+  await page.reload({ waitUntil: 'load' });
+  const reloaded = await read();
+  if (!/pad-ps/.test(reloaded.body) || !reloaded.on.includes('pdp')) {
+    result.problems.push(`pad pick lost on reload: ${JSON.stringify(reloaded)}`);
+  }
+  await page.locator('#pdn').click();
+  const restored = await read();
+  if (/pad-/.test(restored.body) || restored.pad !== 'num') {
+    result.problems.push(`pad labels not cleared: ${JSON.stringify(restored)}`);
   }
 }
 
@@ -795,6 +924,7 @@ try {
             runtimeErrors,
             results.at(-1),
           );
+          await verifyPadBehaviour(page, results.at(-1));
         }
       } finally {
         await context.close();
@@ -804,7 +934,7 @@ try {
     for (const [character, filename] of Object.entries(pages)) {
       if (!existsSync(join(tree, filename))) continue;
       for (const entry of locale.responsive) {
-        const { width, cols } = typeof entry === 'number' ? { width: entry } : entry;
+        const { width, cols, pad } = typeof entry === 'number' ? { width: entry } : entry;
         const context = await browser.newContext({ viewport: { width, height: 1000 } });
         try {
           await stubCloudflareWebAnalytics(context);
@@ -819,6 +949,7 @@ try {
               theme: 'dark',
               mode: 'gfx',
               cols,
+              pad,
               stackedLayout: true,
               rowHeight: locale.rowHeight,
               locale: locale.id,
@@ -850,7 +981,7 @@ const perLocaleStateCount = Object.fromEntries(locales.map((locale) => [
   locale.id,
   results.filter((result) => result.locale === locale.id).length,
 ]));
-const expectedLegacyStateCount = legacyPages.length * 4;
+const expectedLegacyStateCount = legacyPages.length * 5;
 console.log(JSON.stringify({
   stateCount: results.length,
   expectedStateCount,

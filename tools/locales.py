@@ -229,6 +229,15 @@ STRINGS: dict[str, dict[str, object]] = {
         "colsAria": "数据列",
         "colsDmg": "伤害",
         "colsFd": "帧数",
+        # the pad-label switch (tools/pad_labels.css). `PS` and `Xbox` are
+        # the same in every language and live in the markup, not here.
+        "padLabel": "手柄",
+        "padAria": "手柄按键",
+        "padNum": "数字",
+        "legendPad": (
+            "<span><b>手柄</b>　默认键位　PS5 / PS4：1=□　2=△　3=×　4=○　·　"
+            "Xbox：1=X　2=Y　3=A　4=B　·　上方「手柄」开关可把它们标在按键图上</span>"
+        ),
         "pageKind": "铁拳 8 出招表",
         "bioCountry": "国家",
         "bioStyle": "拳法",
@@ -397,6 +406,15 @@ STRINGS: dict[str, dict[str, object]] = {
         "colsAria": "資料欄",
         "colsDmg": "傷害",
         "colsFd": "幀數",
+        # 手把, not the Mainland 手柄. The five converted pipeline pages reach
+        # the same wording through build_legacy_hant.CHROME_FIXES.
+        "padLabel": "手把",
+        "padAria": "手把按鍵",
+        "padNum": "數字",
+        "legendPad": (
+            "<span><b>手把</b>　預設鍵位　PS5 / PS4：1=□　2=△　3=×　4=○　·　"
+            "Xbox：1=X　2=Y　3=A　4=B　·　上方「手把」開關可把它們標在按鍵圖上</span>"
+        ),
         "pageKind": "鐵拳 8 出招表",
         "bioCountry": "國家",
         "bioStyle": "拳法",
@@ -550,6 +568,14 @@ STRINGS: dict[str, dict[str, object]] = {
         "colsAria": "Table columns",
         "colsDmg": "Damage",
         "colsFd": "Frames",
+        "padLabel": "Pad",
+        "padAria": "Pad button labels",
+        "padNum": "1234",
+        "legendPad": (
+            "<span><b>Pad</b>　default controller layout　PS5 / PS4: 1=□　2=△　3=×　4=○　·　"
+            "Xbox: 1=X　2=Y　3=A　4=B　·　the Pad switch above prints these on "
+            "the buttons</span>"
+        ),
         "pageKind": "TEKKEN 8 move list",
         "bioCountry": "COUNTRY",
         "bioStyle": "STYLE",

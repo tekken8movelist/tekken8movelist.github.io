@@ -83,10 +83,10 @@ def swap_copy(markup: str, locale: str) -> str:
         markup, r'(?<=<span class="cap">).*?(?=</span>)', s["demoCap"], "demo caption"
     )
     for key, chinese in (
-        ("keyLP", "左拳 LP"),
-        ("keyRP", "右拳 RP"),
-        ("keyLK", "左脚 LK"),
-        ("keyRK", "右脚 RK"),
+        ("keyLP", "左拳 LP · □ / X"),
+        ("keyRP", "右拳 RP · △ / Y"),
+        ("keyLK", "左脚 LK · × / A"),
+        ("keyRK", "右脚 RK · ○ / B"),
     ):
         markup = replace_once(
             markup, rf"(?<=</span>){re.escape(chinese)}(?=</div>)", s[key], key

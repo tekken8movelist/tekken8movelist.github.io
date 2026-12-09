@@ -501,6 +501,51 @@ CSS 451 KB→12 KB。门禁 `test_hub_font_subset_covers_every_rendered_characte
 生成器的 PAGE_CSS 与记法组件、管线页注入的 `legacy-chrome` 块都走它；管线页自己
 手写的样式不动。**注释照常写在源文件里**，页面上看不到是预期行为。
 
+## 16. 站名、派生页与手柄标注的教训（2026-12-08）
+
+### 搜索结果旁印的是「GitHub」，而且谁都没注意
+GSC 报表里没有「站名」这一列，Lighthouse 也不查 favicon 之外的东西——是去看真实 SERP 才发现的：
+竞品旁边是 Tekken Wiki / Okizeme.gg / EventHubs，我们旁边是 GitHub 和空白地球。原因有两层：
+1. **全站没有 favicon**（43 页 × 3 语系 + 3 个主页，一个 `<link rel="icon">` 都没有）。
+2. **站名有四种写法**。Google 一个主机只认一个站名，只从**根首页**的 `WebSite` 读；子目录主页
+   （`/en/`、`/zh-Hant/`）自己带一份指向子目录的 `WebSite` 没有意义，只会让它更拿不准，
+   拿不准就退回域名级的名字。`*.github.io` 的域名级名字就是 GitHub。
+修法是 `site_identity.py` 一个常量走天下。**不要因为「英文页想要个带关键词的站名」再分叉**：
+那个需求属于 `<title>`，不属于站名。Google 重新抓根首页并更新站名要数天到数周，急不来。
+
+### 「存在一个节点」不是「节点是对的」
+管线页的繁體/英文副本是从已发布的简体页派生的，`<link rel="canonical">`、`og:url`、hreflang 都改了，
+唯独 ld+json 里的 `url` / `inLanguage` / 面包屑还指着简体页——十个页面、几个月。门禁一直绿，因为断言是
+`'"@type":"WebPage"' in html`。**派生页上每一处写着 URL 或语言的地方都要单独断言**；
+现在 `test_structured_data_describes_the_page_it_is_on` 逐页拿 canonical 对。顺带发现繁體标题后补的
+「招式表」没进结构化数据的 `name`——重定向必须排在最后一次改标题之后。
+
+### 转换器只为语料验证过，chrome 文案是另一回事
+`verify_zh_hant.py` 对拍的是招式名语料（6924 条 0 不一致）。5 个管线页的 chrome 也走同一个转换器，
+而 s2twp 认得「全角」（排版术语 → 全形），于是「返回全角色选择」变成「返回全形色選擇」。
+不含简体专用字，字形门禁看不见；另外 38 页的 chrome 是手写三列，所以只有这 5 页中招。
+修在 `build_legacy_hant.CHROME_FIXES`（转换后的词级修正），**不要去动 `zh_hant.py`**——它与真 OpenCC
+的等价性是验证过的，改了就得重跑全语料对拍。给管线页加新的中文 chrome 之前，先 `convert()` 一下看结果
+（「按键图标注」会变成「按鍵圖示註」：图标→圖示，剩一个「注」）。
+
+### 图例解释了一个表格里没有的记号
+「!=不可防御」在每页图例里，生成器页的单元格却只印「中」，`!` 藏在 title 里。管线页一直是 `中!`，
+两套页面不一致也没人发现——因为每个断言都只看自己那一套。**图例里每解释一个记号，就该有一条测试
+证明表格里真的出现过它。** `ub(m)` 是反例：看着显然是 unblockable mid，但 Wavu 的 Notation 页没有定义，
+招式备注也没写，所以不翻译、不加 `!`，保持原样。
+
+### 手柄标注：先看门禁里哪条断言会反过来
+加 `body.pad-ps` 时数字变透明，而门禁里有一条 `graphicalColorsValid`（按键图模式下数字**必须**不透明）。
+新状态不是「多测一点」，而是让一条旧断言的预期取反。**加任何改变既有元素样式的模式之前，先 grep 门禁里
+量这个元素的地方。** 另外做了一次变异测试（把页面里的 `content:"X"` 改成 `"Q"`、`--pad-shape` 改名），
+两个手柄状态都按预期失败——新断言要先证明自己会红。
+
+### 用 worktree 给上一批提交跑完整门禁
+门禁会重建 `docs/`，跑的时候不能动 `tools/`。上一批提交好之后
+`git worktree add --detach <临时目录> HEAD`，在那边跑 `validate_season2.ps1`，主目录接着做下一件事。
+门禁不依赖任何未跟踪文件（`workbench/` 只被 `build_avatars_webp.py` 的非 `--check` 路径用到）。
+跑完看一眼 worktree 的 `git status`：干净说明提交进去的页面与重建结果逐字节一致。
+
 ## Phone layout (added 2026-07)
 
 - All 41 movelist pages reflow at `@media (max-width: 640px)`: line 1 = move name +

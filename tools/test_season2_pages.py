@@ -1135,6 +1135,10 @@ class Season2BuildTests(unittest.TestCase):
                     "clgl",
                     "cdm",
                     "cfd",
+                    "pdgl",
+                    "pdn",
+                    "pdp",
+                    "pdx",
                 ):
                     self.assertIn(f'id="{control_id}"', html)
                 self.assertIn("localStorage", html)

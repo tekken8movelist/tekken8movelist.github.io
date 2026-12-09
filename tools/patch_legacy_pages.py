@@ -14,6 +14,8 @@ script owns two of those things:
                       (`frame_columns.css` / `.js`, `wavu_{key}_adv.txt`)
 * site identity    -- the favicon links, `og:site_name` and the `WebSite` node
                       the page says it belongs to (`site_identity.py`)
+* pad labels       -- the switch that prints PlayStation / Xbox buttons on the
+                      button grids, and its legend line (`pad_labels.*`)
 
 Both stylesheets are the single source of truth for all 41 pages; this script
 only injects them and rewrites the markup around them. Anything visual belongs
@@ -55,6 +57,7 @@ from locales import (  # noqa: E402
 from official_profile_zh import localized_profile  # noqa: E402
 from pipeline import CONFIG as PIPELINE_CONFIG  # noqa: E402
 from pipeline import candidates  # noqa: E402
+from pad_labels import pad_legend, pad_switch  # noqa: E402
 from roster import ROSTER_BLOCK, render_roster  # noqa: E402
 from site_identity import with_icon_links, with_site_name  # noqa: E402
 
@@ -235,8 +238,12 @@ def build_header(key: str, block: str, slug: str) -> tuple[str, str]:
     # legacy small text is "CANONICAL · 铁拳 8 出招表"; keep the canonical only
     canonical = title.group(2).split("·")[0].strip()
 
-    # the columns switch is this script's own output, not one to carry over
-    toggles = [t for t in TOGGLE.findall(block) if 'id="clgl"' not in t]
+    # the columns and pad switches are this script's own output, not ones to
+    # carry over
+    toggles = [
+        t for t in TOGGLE.findall(block)
+        if 'id="clgl"' not in t and 'id="pdgl"' not in t
+    ]
     if len(toggles) != 2:
         raise ValueError(f"{key}: expected 2 .ntgl toggles, found {len(toggles)}")
 
@@ -264,6 +271,7 @@ def build_header(key: str, block: str, slug: str) -> tuple[str, str]:
         '      <div class="hdrctl">\n'
         f"        {toggles[0]}\n"
         f"        {toggles[1]}\n"
+        f"        {pad_switch(strings(DEFAULT_LOCALE))}\n"
         f"        {column_switch(strings(DEFAULT_LOCALE))}\n"
         "      </div>\n"
         "    </div>\n"
@@ -283,6 +291,7 @@ def build_legend(key: str) -> str:
         f'  <div class="lgsub fd-only">{strings(DEFAULT_LOCALE)["legendFrames"]}</div>\n'
         f'  <div class="lgsub txt-only">{LEGEND_KEYS}{LEGEND_EXTRA[key]}</div>\n'
         f'  <div class="lgsub gfx-only">{LEGEND_GFX}</div>\n'
+        f"  {pad_legend(strings(DEFAULT_LOCALE))}\n"
         "</div>"
     )
 
@@ -497,6 +506,7 @@ def main(argv: list[str] | None = None) -> int:
             "header_card.css",
             "legend_card.css",
             "frame_columns.css",
+            "pad_labels.css",
             "back_nav.css",
             # pipeline-only: the generator's 1280px stacking breakpoint
             "legacy_layout.css",
@@ -504,7 +514,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     script = "".join(
         (TOOLS / name).read_text(encoding="utf-8")
-        for name in ("back_nav.js", "frame_columns.js")
+        for name in ("back_nav.js", "frame_columns.js", "pad_labels.js")
     )
 
     stale: list[str] = []

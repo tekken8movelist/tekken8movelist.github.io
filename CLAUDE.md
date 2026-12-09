@@ -59,6 +59,22 @@ QA：`workbench/qa/flux-check.mjs`（28 断言）+ `flux-perception.mjs`（多�
   页面上没有；每个角色页 gzip 29→21 KB。
 - **主页 hreflang** 由 `hub_i18n.with_alternates()` 统一生成（简体主页此前漏了，门禁现覆盖主页）。
 - **工具**：`tools/indexnow_submit.py`（发布后推 Bing 等）；Google 只能靠 Search Console。
+- **站名与图标**（2026-12-08）：Google 在每条结果旁印站名和图标，此前印的是 **「GitHub」加一个空白地球**。
+  全站没有任何 `<link rel="icon">`；站名则有四种写法——三个主页各带一份 `WebSite`（两份指向子目录），
+  英文角色页的 `og:site_name` 干脆是一整句标题。Google **每个主机只认一个站名、只读根首页的 `WebSite`**，
+  拿不准就退回域名级的名字（github.io → GitHub）。现在唯一真值是 `tools/site_identity.py`：
+  `SITE_NAME = "TEKKEN 8 Movelist"`；`alternateName` = 两个中文站名 + 小写主机名（Google 文档写明的最后兜底），
+  **只挂在根首页**；其余 131 页的 `isPartOf`、两个派生主页的 `WebSite` 同名、同 `@id`、同根 URL、不带别名
+  （英文页不能出现中文）。`locales.py` 与 `hub_i18n.py` **不再有 `siteName`**，不要加回去；主页页脚 kicker
+  是站名唯一的可见出处。图标 `docs/favicon.ico`（16/32/48）/ `favicon.svg` / `apple-touch-icon.png` 由
+  `tools/build_favicon.py` 画出（2×2 按键方阵；需要 Pillow，产物签入，门禁不重画），页面用相对路径引用，
+  404 用完整 URL。
+- **派生页的结构化数据要跟着页面走**：管线页的繁體/英文副本曾把 `url` / `inLanguage` / 面包屑留在简体页上
+  （十页、数月，因为唯一的断言是「有一个 WebPage 节点」）。`site_identity.retarget_structured_data()` 必须在
+  **最后一次改标题之后**调用——繁體标题后补的「招式表」此前也没进 `name`。
+- **`build_legacy_hant.CHROME_FIXES`**：转换器在 chrome 文案上的已知问题。`全角色→全形色`（s2twp 把「全角」
+  当排版术语「全形」，面包屑和顶栏里挂了几个月，不含简体专用字所以字形门禁看不见）；`手柄→手把` 是用词不是错字。
+  另外 38 页的 chrome 是 `locales.py` 手写三列，不经过转换器，所以只有这 5 页会中招。
 
 ## 角色页标题带（2026-07-25 改版，Claude Design 方案 A「铭牌」）
 
@@ -104,6 +120,32 @@ treatment A）：
 - 共用文件：`frame_columns.css` / `.js`、`frame_advantage.py`。38 个生成器页读
   `source/{key}.json` 的 block/hit/counter_hit；5 个管线页读 `wavu_{key}_adv.txt`
   （`tools/wavu_frames.py` 从保存的 Wavu 页面提取）。
+
+## 手柄键位标注（2026-12-08）
+
+标题带第四组开关「手柄 / 手把 / Pad」：`数字 · PS · Xbox`（`body.pad-ps` / `body.pad-xb`，localStorage `tk-pad`）。
+按下的格子不印 1–4，改印该键在手柄上的名字——游戏默认键位 1=□/X、2=△/Y、3=×/A、4=○/B。
+起因：GSC 28 天里带 ps5 / controller 的可见查询 181 次展示（`tekken 8 king move list controller` 排第 3.5、
+0 点击），而页面从头到尾没出现过 PS5 或 Xbox；只看过游戏内出招表的玩家认的是手柄键，不是 1234。
+（带 xbox 的查询只有 1 次展示——需求几乎全在 PS5，Xbox 是顺手带上的。）
+
+- **纯 CSS 叠加，标记不变**：方阵永远是 4 个 `<i>`、顺序 1234，标什么只看 `nth-child`。数字留在 DOM 里
+  （复制、文字记法、`.cmd-a11y` 都读它），只是变透明，标签画在 `::after` 上，所以几何与数字模式逐像素相同。
+  不要改成替换文本节点。
+- **PS 图形是 mask 不是字符**：□ △ ✕ ○ 在多数系统上来自四套字体、四种大小粗细，9px 下总有一个糊成一团。
+  mask 是同一种笔画，用 `--tk-bg`（数字原来的颜色）填色，两种主题与所有主题色都不需要单独规则。
+  图例与主页的**文字**里用 `×`（U+00D7，任何字体都有）而不是 `✕`（U+2715，会回退到符号字体）。
+- **选了就得看得见**：在「文字」或「无数字」记法下点手柄选项，会把记法切回按键图（`pad_labels.js` 点 `#ng`）。
+  「无数字」仍是什么都不标，优先于手柄开关。
+- **图例行 `.lgsub.lgpad` 不绑定记法**：文字记法里同样是 1234，读者同样想知道按哪个键。
+- **映射写在三处**（样式表、三语图例、三个主页的键位说明），
+  `test_the_pad_mapping_is_the_same_everywhere_it_is_stated` 要求三处一致——教人按错键比什么都不说更糟。
+- **两套页面同一份标记**：`pad_labels.py` 的 `pad_switch()` / `pad_legend()` 由生成器、管线页补丁、英文管线
+  构建三处共用；英文管线页与帧数开关同一机制（`swap_frame_chrome` 拿 `locales` 的两列互换），不进 `PHRASES`；
+  繁體管线页靠转换 + `CHROME_FIXES` 得到与生成器逐字相同的「手把」。
+- 浏览器门禁：每语系一个桌面手柄状态 + 简体一个手机状态，另验「从文字/无数字点 PS 会切回按键图」与刷新保持；
+  **带手柄标注时 `graphicalColorsValid` 的预期要反过来**（数字必须透明），这是加状态时第一个会撞上的断言。
+- 标题没动（12-03 刚改过，等 12 月中旬的对比）。`(PS5 & Xbox)` 进标题是下一步可选项，不是这次的内容。
 
 ## 角色页 → 主页 返回导航
 
@@ -363,8 +405,8 @@ S3 末位范马勇次郎尚未发售，主页保留其占位卡。
    （期望值用分区/覆盖率脚本推导，勿手算）→ 构建 → 门禁。
 3. 运行 `pwsh -File tools\validate_season2.ps1`：单一入口会重建全部自包含 HTML，
    执行生成器与 Law 回归，并用 Playwright 按每角色 10 状态（桌面 6 + 响应式 4）
-   校验 UI、几何、裁切、状态恢复与 console 错误（38 角色 × 3 语系共 988 状态，含帧数视图），另跑
-   5 个管线页 × 3 语系 ×（3 记法 + 帧数视图）共 60 状态的检查（这些页不在 988 状态门禁内），并检查
+   校验 UI、几何、裁切、状态恢复与 console 错误（38 角色 × 3 语系共 1140 状态，含帧数视图与手柄标注），另跑
+   5 个管线页 × 3 语系 ×（3 记法 + 帧数视图 + 手柄标注）共 75 状态的检查（这些页不在 1140 状态门禁内），并检查
    `docs/` 发布边界、主页链接、头像清单、免责声明与本地资源完整性。
    仅做非浏览器快速检查时可加 `-SkipBrowser`；最终交付不应跳过浏览器门禁。
    `$env:CHARACTERS='jin,king'` 可过滤角色，`$env:SCREENSHOT_DIR` 保留全页截图。
@@ -382,6 +424,10 @@ S3 末位范马勇次郎尚未发售，主页保留其占位卡。
 - 指令保留通用记号:f/b/u/d、d/f、WS、FC、SS、qcf、+、~F;架势名在指令列用中文。
 - 判定:High=上、Mid=中、Low=下、Throw=投、!=不可防御;
   Wavu target 列 sl/sm=特下/特中、大写=可击中倒地。
+  `!` **印在单元格里**(`中!` / `Mid!` / `M!`,2026-12-08):图例一直在解释 `!`,而 38 个生成器页
+  只把它放进 tooltip——115 招、33 个角色的不可防技在表里读起来就是普通的上/中段。
+  脚注号(`l[2]`、`m![3]`)不是判定的一部分,先剥掉再查表。
+  `ub(m)` / `ub!(m)`(9 招)**保持原样**:Wavu 用了这个记号,但 Notation 页没有定义,招式备注里也没说。
 - 页脚署名:`数据来源:Wavu Wiki (wavu.wiki/t/{X}_movelist · {X}_combos) · 打法参考:{来源} · 招式名为中文意译,供参考`
 
 ## 排版与主题要点
@@ -467,6 +513,10 @@ S3 末位范马勇次郎尚未发售，主页保留其占位卡。
   `--tables`（`TK8.grabTens` 抓的表格），否则这些角色的十连技会被静默删光。
   表格合成按「每个 10 Hit Combo N 一条链」，表头行不是一击（见 KNOWLEDGE §15）。
 - `frame_advantage.py` / `frame_columns.css` / `frame_columns.js` / `wavu_frames.py` — 帧数视图（见上，43 页共用）
+- `pad_labels.css` / `pad_labels.js` / `pad_labels.py` — 手柄键位标注（见上，43 页共用）：样式、开关脚本、
+  开关与图例行的标记
+- `site_identity.py` / `build_favicon.py` — 站名、`WebSite` 结构化数据、图标链接的唯一真值；图标绘制脚本
+  （需要 Pillow，产物签入 `docs/`）
 - `roster.py` — 页脚角色名单（解析主页卡片，两套页面共用；样式在 `back_nav.css`）
 - `build_404.py` — 生成 `docs/404.html`（门禁重建）；`build_sitemap.py` 含按内容哈希的 lastmod
 - `carry_translations.py` — Wavu 刷新后承接中文名、十连技按位次命名、列出待人工翻译（流程见 KNOWLEDGE §15）
@@ -477,10 +527,10 @@ S3 末位范马勇次郎尚未发售，主页保留其占位卡。
 - `scan_gfx_fallbacks.py` — 扫描 41 页 td.cmd 未图形化格子（主表回退快查）
 - `scan_combo_literals.py` — 连招区 combo-literal 回退清单（分类统计英文残句/架势码/伤害标注；不含 COMBO_STANCE_ALIASES 合并，eddy 的 MD 类别名在构建页生效）
 - `test_season2_pages.py` — 数据、分区、DOM 与幂等回归测试(38 角色)
-- `validate_season2.ps1` / `validate_season2.mjs` — 重建、回归测试与 988 状态 Playwright 几何门禁的单一入口(支持 CHARACTERS 过滤)
+- `validate_season2.ps1` / `validate_season2.mjs` — 重建、回归测试与 1140 状态 Playwright 几何门禁的单一入口(支持 CHARACTERS 过滤)
 - `validate_site_sweep.mjs` — 门禁的「宽而浅」一步(2026-11-19):**全部 133 页**(含主页、404、5 个管线页)
   × 360/768/1024/1480 查横向溢出、脚本错误、坏图、表格文字截断,两种主题下查页脚与徽标对比度;
-  `SITE_ROOT=` 可指向旧构建证明它会失败。上面那 988 状态是「深而窄」,两者互补
+  `SITE_ROOT=` 可指向旧构建证明它会失败。上面那 1140 状态是「深而窄」,两者互补
 - `legacy_layout.css` — 只注入管线页:与生成器相同的 1280px 单栏断点(此前 768px 平板横向溢出最多 251px)
 - `source/{key}.json` / `{key}_zh.json` / `{key}_combos.json` — 结构化源快照
 - `wavu_{char}.txt` — 各角色 input|startup 帧数据(浏览器抓取存档)

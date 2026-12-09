@@ -1,0 +1,73 @@
+/* ---- pad labels ---------------------------------------------------------
+   Shared verbatim by both page families (the generator pages via
+   build_season2.py, the five pipeline pages via patch_legacy_pages.py).
+
+   A lit cell of a button grid carries Tekken's own 1-4. Someone who has only
+   ever read the game's command list knows those four as the face buttons of
+   their pad, and searches that way -- "king move list ps5", "move list
+   controller" -- so `body.pad-ps` and `body.pad-xb` print the pad's own
+   labels instead. On default controls:
+
+       1 = □ / X     2 = △ / Y     3 = ✕ / A     4 = ○ / B
+
+   The digit stays in the markup: it is what a copy, the text notation and
+   `.cmd-a11y` read. It is only made transparent and the label drawn over it.
+   A grid is always four <i> in the order 1,2,3,4, so which label a cell gets
+   is its position and no markup changes.
+
+   The PlayStation shapes are masks rather than characters. □ △ ✕ ○ come out
+   of four different fonts on most systems, at four sizes and weights, and at
+   9px one of them is always a smudge; a mask is one stroke for all four. It
+   is filled with --tk-bg, the colour the digit had, so both themes and every
+   accent work without a rule of their own.
+   ---------------------------------------------------------------------- */
+
+body.pad-ps .tk-b i.on,
+body.pad-xb .tk-b i.on {
+  position: relative;
+  color: transparent;
+}
+
+body.pad-ps .tk-b i.on::after,
+body.pad-xb .tk-b i.on::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tk-bg);
+}
+
+body.pad-xb .tk-b i.on:nth-child(1)::after { content: "X"; }
+body.pad-xb .tk-b i.on:nth-child(2)::after { content: "Y"; }
+body.pad-xb .tk-b i.on:nth-child(3)::after { content: "A"; }
+body.pad-xb .tk-b i.on:nth-child(4)::after { content: "B"; }
+
+body.pad-ps .tk-b i.on::after {
+  content: "";
+  inset: 15%;
+  background: var(--tk-bg);
+  -webkit-mask: var(--pad-shape) center / contain no-repeat;
+  mask: var(--pad-shape) center / contain no-repeat;
+}
+
+body.pad-ps .tk-b i:nth-child(1) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.6' y='2.6' width='10.8' height='10.8' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+
+body.pad-ps .tk-b i:nth-child(2) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.4 14.2 13.2H1.8z' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.pad-ps .tk-b i:nth-child(3) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3 3 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+body.pad-ps .tk-b i:nth-child(4) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.6' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+
+/* "no digits" means no label of any kind, whatever the pad switch says */
+body.nn-mode td.cmd .tk-b i.on::after {
+  display: none;
+}

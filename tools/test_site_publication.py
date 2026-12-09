@@ -16,7 +16,8 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from accent_contrast import AA_NORMAL_TEXT, WHITE, contrast_ratio  # noqa: E402
-from locales import DEFAULT_LOCALE, LOCALES, public_url  # noqa: E402
+from locales import DEFAULT_LOCALE, LOCALES, public_url, strings  # noqa: E402
+from pad_labels import pad_legend, pad_switch  # noqa: E402
 from season2_config import CHARACTERS as GENERATOR_CHARACTERS  # noqa: E402
 from site_identity import (  # noqa: E402
     ALTERNATE_NAMES,
@@ -875,6 +876,72 @@ class SitePublicationContractTest(unittest.TestCase):
         for page in sorted(tree.glob("*.html")):
             with self.subTest(page=page.name):
                 self.assertNotIn("全形色", page.read_text(encoding="utf-8"))
+
+    def test_every_character_page_carries_the_pad_switch(self) -> None:
+        """Lit cells can be labelled with a pad's own buttons (2026-12).
+
+        People search "king move list ps5" and "move list controller"; the
+        pages drew 1-4 and nowhere said which button that is. Both page
+        families print the same switch and the same legend line from
+        `locales`, so a locale's 43 pages cannot disagree -- including the
+        five Traditional ones that are converted rather than generated.
+        """
+        for code, meta in LOCALES.items():
+            tree = SITE / meta["dir"] if meta["dir"] else SITE
+            s = strings(code)
+            pages = sorted(tree.glob("*_tk8_movelist.html"))
+            self.assertEqual(len(pages), EXPECTED_CHARACTER_PAGES)
+            for page in pages:
+                with self.subTest(locale=code, page=page.name):
+                    markup = page.read_text(encoding="utf-8")
+                    self.assertEqual(markup.count(pad_switch(s)), 1)
+                    self.assertEqual(markup.count(pad_legend(s)), 1)
+                    # between the notation it relabels and the columns switch
+                    order = [markup.index(f'id="{name}"') for name in ("ntgl", "pdgl", "clgl")]
+                    self.assertEqual(order, sorted(order))
+                    self.assertIn("body.pad-ps .tk-b i.on", markup)
+                    self.assertIn("'tk-pad'", markup)
+
+    def test_the_pad_mapping_is_the_same_everywhere_it_is_stated(self) -> None:
+        """1 = □ / X, 2 = △ / Y, 3 = × / A, 4 = ○ / B: the default controls.
+
+        The mapping is written down three times -- drawn by the stylesheet,
+        spelled out in each legend, and listed on each hub -- and a page that
+        told a reader to press the wrong button would be worse than one that
+        said nothing.
+        """
+        shapes = ("□", "△", "×", "○")
+        letters = ("X", "Y", "A", "B")
+        css = (TOOLS / "pad_labels.css").read_text(encoding="utf-8")
+        drawn = dict(re.findall(
+            r'body\.pad-xb \.tk-b i\.on:nth-child\((\d)\)::after \{ content: "(\w)"; \}', css
+        ))
+        self.assertEqual(drawn, {str(n + 1): letter for n, letter in enumerate(letters)})
+        # the four masks are, in order, a rect, a triangle path, a cross path
+        # and a circle
+        masks = re.findall(r"body\.pad-ps \.tk-b i:nth-child\((\d)\) \{\s*--pad-shape: url\(\"([^\"]+)\"\)", css)
+        self.assertEqual([number for number, _ in masks], ["1", "2", "3", "4"])
+        for (_, uri), element in zip(masks, ("rect", "path", "path", "circle")):
+            self.assertIn(f"%3C{element} ", uri)
+        self.assertIn("M8 2.4", masks[1][1])   # the triangle's apex
+        self.assertIn("M3 3l10 10", masks[2][1])  # the cross's first stroke
+
+        for code in LOCALES:
+            legend = strings(code)["legendPad"]
+            with self.subTest(locale=code):
+                for number, (shape, letter) in enumerate(zip(shapes, letters), start=1):
+                    self.assertIn(f"{number}={shape}", legend)
+                    self.assertIn(f"{number}={letter}", legend)
+        for code, meta in LOCALES.items():
+            hub = (SITE / meta["dir"] / "index.html").read_text(encoding="utf-8")
+            keys = re.findall(
+                r'<i class="on">(\d)</i>(?:<i>\d</i>)*</span></span>[^<]*· (\S) / (\w)</div>', hub
+            )
+            with self.subTest(hub=code):
+                self.assertEqual(
+                    keys,
+                    [(str(n + 1), shape, letter) for n, (shape, letter) in enumerate(zip(shapes, letters))],
+                )
 
     def test_character_pages_have_seo_contract(self) -> None:
         for page in sorted(SITE.glob("*_tk8_movelist.html")):

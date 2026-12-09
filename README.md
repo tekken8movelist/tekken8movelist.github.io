@@ -21,6 +21,7 @@
 ![同一招式的带数字按键图、无数字按键图与标准文字视图](docs/assets/notation-modes-preview.png)
 
 带数字认键位，无数字看位置，`d/f+2, 3` 对照训练模式与社区资料。三种视图一键切换，偏好自动保留。
+按键图还能直接标成手柄键位：PS 的 □ △ × ○ 或 Xbox 的 X Y A B（游戏默认键位）。
 
 ![译其名，亦解其招——白鹭之舞、最速风神拳与翻滚死亡摇篮固示例](docs/assets/chinese-move-names-preview.png)
 
@@ -52,7 +53,7 @@ pwsh -File tools\validate_season2.ps1
 
 ## English
 
-A Chinese-first TEKKEN 8 reference built for fast practice: 43 published character pages, contextual Chinese move-name translations, graphical four-button input maps, switchable numbered, number-free, and standard text notation, plus frame data, throws, stances, Heat moves, and sample combos.
+A Chinese-first TEKKEN 8 reference built for fast practice: 43 published character pages, contextual Chinese move-name translations, graphical four-button input maps, switchable numbered, number-free, and standard text notation, button maps that can be labelled with PS5 or Xbox controller buttons, plus frame data, throws, stances, Heat moves, and sample combos.
 
 [**Open the live movelist →**](https://tekken8movelist.github.io/)
 

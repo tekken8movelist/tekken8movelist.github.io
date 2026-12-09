@@ -843,6 +843,46 @@ body.fd-mode table.move-table col:nth-child(5) { width: 13% !important; }
     margin-left: 6px;
   }
 }
+body.pad-ps .tk-b i.on,
+body.pad-xb .tk-b i.on {
+  position: relative;
+  color: transparent;
+}
+body.pad-ps .tk-b i.on::after,
+body.pad-xb .tk-b i.on::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tk-bg);
+}
+body.pad-xb .tk-b i.on:nth-child(1)::after { content: "X"; }
+body.pad-xb .tk-b i.on:nth-child(2)::after { content: "Y"; }
+body.pad-xb .tk-b i.on:nth-child(3)::after { content: "A"; }
+body.pad-xb .tk-b i.on:nth-child(4)::after { content: "B"; }
+body.pad-ps .tk-b i.on::after {
+  content: "";
+  inset: 15%;
+  background: var(--tk-bg);
+  -webkit-mask: var(--pad-shape) center / contain no-repeat;
+  mask: var(--pad-shape) center / contain no-repeat;
+}
+body.pad-ps .tk-b i:nth-child(1) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.6' y='2.6' width='10.8' height='10.8' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+body.pad-ps .tk-b i:nth-child(2) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.4 14.2 13.2H1.8z' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body.pad-ps .tk-b i:nth-child(3) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3 3 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+body.pad-ps .tk-b i:nth-child(4) {
+  --pad-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.6' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");
+}
+body.nn-mode td.cmd .tk-b i.on::after {
+  display: none;
+}
 header .homerow {
   flex: 0 0 100%;
   margin-bottom: 2px;
@@ -996,6 +1036,7 @@ html.dark footer { color: #98a4b1; }
       <div class="hdrctl">
         <div class="ntgl" id="thgl">主题<span class="seg"><button type="button" id="thd" class="on">夜间</button><button type="button" id="thl">浅色</button></span></div>
         <div class="ntgl" id="ntgl">记法<span class="seg"><button type="button" id="ng" class="on">按键图</button><button type="button" id="nn">无数字</button><button type="button" id="nt">文字</button></span></div>
+        <div class="ntgl" id="pdgl" aria-label="手柄按键">手柄<span class="seg"><button type="button" id="pdn" class="on" aria-pressed="true">数字</button><button type="button" id="pdp" aria-pressed="false">PS</button><button type="button" id="pdx" aria-pressed="false">Xbox</button></span></div>
         <div class="ntgl" id="clgl" aria-label="数据列">数据<span class="seg"><button type="button" id="cdm" class="on" aria-pressed="true">伤害</button><button type="button" id="cfd" aria-pressed="false">帧数</button></span></div>
       </div>
     </div>
@@ -1010,6 +1051,7 @@ html.dark footer { color: #98a4b1; }
   <div class="lgsub fd-only"><span><b>被防 · 命中</b>　+ 我方先动　− 对方先动　<span class="sp-plus">蓝</span>=防住也有利　<span class="sp-punish">红</span>=−10 或更差　CH=康特时</span><span><b>后缀（对手状态）</b>　a=浮空　d=倒地　c=蹲姿　g=可防御　s=踉跄　b=背身　w=撞墙　括号=可受身的帧　大写代码=架势/状态</span></div>
   <div class="lgsub txt-only"><span><b>按键 · 方向</b>　1=左拳　2=右拳　3=左脚　4=右脚　|　f=前　b=后　u=上　d=下　d/f=前下　d/b=后下　u/f=前上　u/b=后上</span><span><b>状态 · 分隔</b>　f,f=前冲　WS=起身中　FC=蹲伏中　SS=横移中　+=同时按　~=紧接　＊蓄力</span><span><b>架势</b>　龙构=龙构架势(DSS)　背身=背身状态(BT)</span></div>
   <div class="lgsub gfx-only"><b>图形记法</b>　<span class="tk-in tk-sm"><span class="tk-b"><i>1</i><i>2</i><i>3</i><i>4</i></span></span> 四键方阵（左上1 右上2 左下3 右下4，亮=按下）　<span class="tk-in tk-sm"><span class="tk-dir f"></span></span>=轻点方向　<span class="tk-in tk-sm"><span class="tk-dir f hold"></span></span>=按住　<span class="tk-in tk-sm"><span class="tk-n">N</span></span>=回中　<span class="tk-in tk-sm"><span class="tk-state">架势中</span></span>=状态前缀　|　<b>分隔</b>　› 接续　+ 方向＋键　~ 紧接　＊蓄力　→ 下一招　<span class="tk-tbang">T!</span> 回旋</div>
+  <div class="lgsub lgpad"><span><b>手柄</b>　默认键位　PS5 / PS4：1=□　2=△　3=×　4=○　·　Xbox：1=X　2=Y　3=A　4=B　·　上方「手柄」开关可把它们标在按键图上</span></div>
 </div>
 
 <section>
@@ -1626,6 +1668,38 @@ html.dark footer { color: #98a4b1; }
   setColumns(columns);
   Object.entries(columnButtons).forEach(([mode, id]) => {
     document.getElementById(id).addEventListener('click', () => setColumns(mode));
+  });
+})();
+(() => {
+  // what a lit cell of a button grid is labelled with: Tekken's 1-4, or the
+  // face buttons of a PlayStation or Xbox pad on default controls. The labels
+  // are drawn by CSS from these two body classes; nothing in the tables moves.
+  const padButtons = {num: 'pdn', ps: 'pdp', xb: 'pdx'};
+  function setPad(mode) {
+    if (!padButtons[mode]) mode = 'num';
+    document.body.classList.toggle('pad-ps', mode === 'ps');
+    document.body.classList.toggle('pad-xb', mode === 'xb');
+    Object.entries(padButtons).forEach(([key, id]) => {
+      const active = key === mode;
+      const button = document.getElementById(id);
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    try { localStorage.setItem('tk-pad', mode); } catch (_) {}
+  }
+  let pad = 'num';
+  try { pad = localStorage.getItem('tk-pad') || 'num'; } catch (_) {}
+  setPad(pad);
+  Object.entries(padButtons).forEach(([mode, id]) => {
+    document.getElementById(id).addEventListener('click', () => {
+      setPad(mode);
+      // the labels live on the button grids. Picking one while the grids are
+      // replaced by text, or have their labels turned off, would change
+      // nothing the reader can see -- so the pick brings the grids back.
+      if (document.body.matches('.txt-mode, .nn-mode')) {
+        document.getElementById('ng').click();
+      }
+    });
   });
 })();
 </script>

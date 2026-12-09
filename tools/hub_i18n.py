@@ -62,11 +62,12 @@ HUB_STRINGS = {
         "en": "Move List for Every Fighter",
     },
     "hubSub": {
-        "hans": "选择角色查看完整出招表 · 图形化按键记法 · 逐招发生帧 · 数据源自 Wavu Wiki",
-        "hant": "選擇角色查看完整出招表 · 圖形化按鍵記法 · 逐招發生幀 · 資料源自 Wavu Wiki",
+        "hans": "选择角色查看完整出招表 · 图形化按键记法（可标 PS / Xbox 键位） · 逐招发生帧 · 数据源自 Wavu Wiki",
+        "hant": "選擇角色查看完整出招表 · 圖形化按鍵記法（可標 PS / Xbox 鍵位） · 逐招發生幀 · 資料源自 Wavu Wiki",
         "en": (
-            "Pick a fighter for the full movelist — graphical input notation, "
-            "startup, block and hit frames, data from Wavu Wiki"
+            "Pick a fighter for the full movelist — button notation in 1234, "
+            "PS5 or Xbox labels, startup, block and hit frames, data from "
+            "Wavu Wiki"
         ),
     },
     "notationLabel": {"hans": "记法", "hant": "記法", "en": "Notation"},
@@ -94,10 +95,13 @@ HUB_STRINGS = {
         "hant": "範例 · 月燕（凌曉雨）",
         "en": "Example · Rainbow Kick (Xiaoyu)",
     },
-    "keyLP": {"hans": "左拳 LP", "hant": "左拳 LP", "en": "Left punch LP"},
-    "keyRP": {"hans": "右拳 RP", "hant": "右拳 RP", "en": "Right punch RP"},
-    "keyLK": {"hans": "左脚 LK", "hant": "左腳 LK", "en": "Left kick LK"},
-    "keyRK": {"hans": "右脚 RK", "hant": "右腳 RK", "en": "Right kick RK"},
+    # each of the four with its pad button on default controls, PlayStation
+    # then Xbox -- people search "move list ps5", and this is the one place on
+    # the hub that says what 1-4 are on a pad (tools/pad_labels.css)
+    "keyLP": {"hans": "左拳 LP · □ / X", "hant": "左拳 LP · □ / X", "en": "Left punch LP · □ / X"},
+    "keyRP": {"hans": "右拳 RP · △ / Y", "hant": "右拳 RP · △ / Y", "en": "Right punch RP · △ / Y"},
+    "keyLK": {"hans": "左脚 LK · × / A", "hant": "左腳 LK · × / A", "en": "Left kick LK · × / A"},
+    "keyRK": {"hans": "右脚 RK · ○ / B", "hant": "右腳 RK · ○ / B", "en": "Right kick RK · ○ / B"},
     "footerTitle": {
         "hans": "非官方《铁拳 8》中文出招参考",
         "hant": "非官方《鐵拳 8》中文出招參考",
@@ -167,8 +171,8 @@ HUB_STRINGS = {
             '一鍵切換，逐招發生幀、判定、傷害、投技掙脫、架勢、熱能技、十連技與 Wavu 連招。TEKKEN 8 movelist and frame data for every fighter.'
         ),
         "en": (
-            "The complete TEKKEN 8 movelist for every fighter: graphical "
-            "button notation, startup, block and hit frames, damage, throws, "
+            "TEKKEN 8 movelist for every fighter: button notation with PS5 "
+            "and Xbox labels, startup, block and hit frames, damage, throws, "
             "stances, Heat moves and combos."
         ),
     },

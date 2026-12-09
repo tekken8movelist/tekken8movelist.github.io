@@ -44,6 +44,7 @@ from locales import (  # noqa: E402
     strings,
 )
 from official_profile_zh import localized_profile  # noqa: E402
+from pad_labels import pad_legend, pad_switch  # noqa: E402
 from move_name_en import english_name  # noqa: E402
 from zh_hant import convert, convert_translation  # noqa: E402
 from pipeline import first_step, parse_cmd  # noqa: E402
@@ -89,6 +90,7 @@ PAGE_CSS = strip_css_comments("".join(
         "header_card.css",
         "legend_card.css",
         "frame_columns.css",
+        "pad_labels.css",
         "back_nav.css",
     )
 ))
@@ -96,6 +98,7 @@ PAGE_SCRIPT = (
     "\n"
     + (TOOLS / "season2_page.js").read_text(encoding="utf-8")
     + (TOOLS / "frame_columns.js").read_text(encoding="utf-8")
+    + (TOOLS / "pad_labels.js").read_text(encoding="utf-8")
     + (TOOLS / "back_nav.js").read_text(encoding="utf-8")
 )
 
@@ -2232,6 +2235,7 @@ def build_page(
       <div class="hdrctl">
         <div class="ntgl" id="thgl" aria-label="{escape(s["themeAria"], quote=True)}">{s["themeLabel"]}<span class="seg"><button type="button" id="thd" class="on" aria-pressed="true">{s["themeDark"]}</button><button type="button" id="thl" aria-pressed="false">{s["themeLight"]}</button></span></div>
         <div class="ntgl" id="ntgl" aria-label="{escape(s["notationAria"], quote=True)}">{s["notationLabel"]}<span class="seg"><button type="button" id="ng" class="on" aria-pressed="true">{s["ntGfx"]}</button><button type="button" id="nn" aria-pressed="false">{s["ntNn"]}</button><button type="button" id="nt" aria-pressed="false">{s["ntTxt"]}</button></span></div>
+        {pad_switch(s)}
         {column_switch(s)}
       </div>
     </div>
@@ -2244,6 +2248,7 @@ def build_page(
   <div class="lgsub fd-only">{s["legendFrames"]}</div>
   <div class="lgsub txt-only">{s["legendKeys"]}</div>
   <div class="lgsub gfx-only">{legend_gfx}</div>
+  {pad_legend(s)}
 </div>
 <main>
   <div id="movelist" data-source-record-count="{move_count}" data-visible-record-count="{visible_move_count}">{sections}</div>
