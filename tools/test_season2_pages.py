@@ -1411,7 +1411,17 @@ class Season2BuildTests(unittest.TestCase):
                     self.assertTrue(label)
                     self.assertTrue(title)
         zh = module.strings("hans")
-        self.assertEqual(module.target_descriptor("h!", zh), ("hi", "上", "上（不可防）"))
+        # the unblockable mark is in the cell, not only in the tooltip: the
+        # legend explains `!`, so the table has to show one
+        self.assertEqual(module.target_descriptor("h!", zh), ("hi", "上!", "上（不可防）"))
+        self.assertEqual(module.target_descriptor("l!", zh), ("lo", "下!", "下（不可防）"))
+        # a Wavu footnote marker is not part of the level
+        self.assertEqual(module.target_descriptor("m![3]", zh), ("md", "中!", "中（不可防）"))
+        self.assertEqual(module.target_descriptor("l[2]", zh), ("lo", "下", "下"))
+        # `ub(m)` is not defined on Wavu's Notation page, so it is not read
+        # as an unblockable mid -- it stays the raw token it always was
+        self.assertEqual(module.target_descriptor("ub(m)", zh), ("sp", "特", "ub(m)"))
+        self.assertEqual(module.target_descriptor("ub!(m)", zh), ("sp", "特", "ub!(m)"))
         self.assertEqual(module.target_descriptor("th(g)", zh), ("sp", "投", "地面投"))
         self.assertEqual(
             module.target_descriptor("SM", zh),
@@ -1420,7 +1430,11 @@ class Season2BuildTests(unittest.TestCase):
         self.assertEqual(module.target_descriptor("t(w)", zh), ("sp", "投", "墙边投"))
         en = module.strings("en")
         self.assertEqual(
-            module.target_descriptor("h!", en), ("hi", "High", "High (unblockable)")
+            module.target_descriptor("h!", en), ("hi", "High!", "High (unblockable)")
+        )
+        self.assertEqual(
+            module.target_descriptor("M!", en, compact=True),
+            ("md", "M!", "Mid (unblockable) (hits grounded)"),
         )
         self.assertEqual(
             module.target_descriptor("SM", en),

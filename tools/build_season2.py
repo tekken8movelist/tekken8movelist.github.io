@@ -503,11 +503,19 @@ def render_command(
     )
 
 
+# Wavu hangs a footnote marker on some levels (`l[2]`, `m![3]`). The note it
+# points at is not on these pages, and with the marker attached the token
+# missed every title, so the tooltip was the raw token.
+TARGET_FOOTNOTE = re.compile(r"\[\d+\]")
+
+
 def target_descriptor(
     token: str, s: dict, compact: bool = False
 ) -> tuple[str, str, str]:
+    token = TARGET_FOOTNOTE.sub("", token)
     lowered = token.lower()
     labels = s["targetLabelsCompact" if compact else "targetLabels"]
+    level = True
     if lowered.startswith("sm"):
         css_class, label = "sp", labels["sm"]
     elif lowered.startswith("sl"):
@@ -522,6 +530,15 @@ def target_descriptor(
         css_class, label = "sp", labels["t"]
     else:
         css_class, label = "sp", labels["sp"]
+        level = False
+    # `!` is Wavu's unblockable modifier (wavu.wiki/t/Notation: "m!,m!" is an
+    # "unblockable mid with two hits"), and the legend on every page explains
+    # it -- but until 2026-12 the cell printed the bare level and kept the
+    # fact in a tooltip, so the legend described a mark the table never
+    # showed. Only on a real level: `ub(m)` is a token Wavu uses and its
+    # Notation page does not define, so it stays as it was.
+    if level and "!" in lowered:
+        label += "!"
     titles = s["targetTitles"]
     title = titles.get(token, titles.get(lowered, token))
     # an uppercase Wavu target means the move also hits a grounded opponent
