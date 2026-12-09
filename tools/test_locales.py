@@ -189,7 +189,6 @@ class VocabularyTests(unittest.TestCase):
         self.assertEqual(s["breakUnknownTitle"], "Wavu 未注明挣脱键")
         self.assertEqual(s["throwFront"], "正面")
         self.assertEqual(s["throwWall"], "墙边")
-        self.assertEqual(s["siteName"], "铁拳8 全角色中文出招表")
         self.assertEqual(s["footSource"], "数据来源：")
         self.assertEqual(s["footOfficial"], "TEKKEN 8 官方网站")
         self.assertEqual(
@@ -232,10 +231,23 @@ class VocabularyTests(unittest.TestCase):
                         self.assertTrue(alt)
                         self.assertNotEqual(strings(code)[f"sec{key}"], alt)
 
-    def test_the_english_site_name_drops_chinese_and_keeps_the_search_term(self) -> None:
-        name = strings("en")["siteName"]
-        self.assertNotIn("中文", name)
-        self.assertEqual(name, "TEKKEN 8 Movelist · Frame Data & Command List")
+    def test_the_site_name_is_not_a_locale_string(self) -> None:
+        """One name per host is Google's rule, so no locale may carry its own.
+
+        Until 2026-12 each column had a `siteName` and the three disagreed
+        (the English one was a title, not a name); search results answered by
+        calling the site "GitHub". The name now lives in site_identity.
+        """
+        from site_identity import ALTERNATE_NAMES, SITE_NAME
+
+        for code in LOCALES:
+            self.assertNotIn("siteName", strings(code))
+        self.assertEqual(SITE_NAME, "TEKKEN 8 Movelist")
+        # the hostname is the last resort Google documents, and it only reads
+        # it as a hostname in lower case
+        self.assertEqual(ALTERNATE_NAMES[-1], "tekken8movelist.github.io")
+
+    def test_english_copy_never_claims_to_be_chinese(self) -> None:
         self.assertNotIn("中文", strings("en")["titleTemplate"])
         for key in ("descLead", "descStances", "descTail"):
             self.assertNotIn("中文", strings("en")[key])

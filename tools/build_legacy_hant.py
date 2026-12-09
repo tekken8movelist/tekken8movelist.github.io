@@ -42,7 +42,8 @@ if str(TOOLS) not in sys.path:
 
 from locales import LOCALES, alternate_links, public_url  # noqa: E402
 from patch_legacy_pages import LEGACY_PAGES  # noqa: E402
-from zh_hant import convert  # noqa: E402
+from site_identity import retarget_structured_data, with_icon_links  # noqa: E402
+from zh_hant import convert as convert_corpus  # noqa: E402
 
 SITE = TOOLS.parent / "docs"
 LOCALE = "hant"
@@ -56,6 +57,21 @@ COPY_ATTRIBUTE = re.compile(
 )
 TEXT_NODE = re.compile(r">([^<]+)<")
 CHINESE = re.compile(r"[一-鿿]")
+
+# Chrome the converter gets wrong. `zh_hant.convert` is s2twp, and s2twp knows
+# 全角 as a typography term -- full-width -- which Taiwan calls 全形. These pages
+# say 全角色 ("every fighter"), so 返回全角色选择 came out as 返回全形色選擇 in two
+# aria-labels and in the site name, on all five pages, for months. The other 38
+# pages never hit this: their chrome is written per locale (tools/locales.py)
+# and only their corpus goes through the converter.
+CHROME_FIXES = {"全形色": "全角色"}
+
+
+def convert(text: str) -> str:
+    converted = convert_corpus(text)
+    for wrong, right in CHROME_FIXES.items():
+        converted = converted.replace(wrong, right)
+    return converted
 
 
 def convert_json_strings(value):
@@ -117,6 +133,7 @@ def retarget(markup: str, filename: str) -> str:
     """One directory down: assets move up, the hub link stays put."""
     markup = markup.replace('src="avatars/', 'src="../avatars/')
     markup = markup.replace('href="avatars/', 'href="../avatars/')
+    markup = with_icon_links(markup, "../")
     meta = LOCALES[LOCALE]
     markup = re.sub(r'(?<=<html lang=")[^"]*(?=")', meta["lang"], markup, count=1)
     markup = re.sub(
@@ -165,7 +182,14 @@ def build(filename: str) -> str:
     )
     if count != 3:
         raise SystemExit(f"{filename}: expected 3 head titles, rewrote {count}")
-    return markup
+    # last, so the node's name is the title as it now reads: the structured
+    # data has to stop describing the Simplified page
+    return retarget_structured_data(
+        markup,
+        page_url=public_url(LOCALE, filename),
+        hub_url=public_url(LOCALE, "index.html"),
+        language=LOCALES[LOCALE]["lang"],
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

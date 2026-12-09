@@ -13,7 +13,6 @@ Idempotent: re-running writes byte-identical output.
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -38,6 +37,11 @@ from locales import (  # noqa: E402
     public_url,
 )
 from hub_fonts import apply_hub_fonts  # noqa: E402
+from site_identity import (  # noqa: E402
+    dump_structured,
+    website_node,
+    with_icon_links,
+)
 from zh_hant import convert  # noqa: E402
 
 
@@ -284,8 +288,6 @@ def swap_head(markup: str, locale: str) -> str:
     for pattern, value, what in (
         (r'(?<=<meta name="description" content=")[^"]*(?=")',
          s["metaDescription"], "meta description"),
-        (r'(?<=<meta property="og:site_name" content=")[^"]*(?=")',
-         s["siteName"], "og:site_name"),
         (r'(?<=<meta property="og:title" content=")[^"]*(?=")',
          s["pageTitle"], "og:title"),
         (r'(?<=<meta property="og:description" content=")[^"]*(?=")',
@@ -298,25 +300,18 @@ def swap_head(markup: str, locale: str) -> str:
          s["shareDescription"], "twitter:description"),
     ):
         markup = replace_once(markup, pattern, value, what)
-    # the structured-data block is rewritten whole rather than field by field:
-    # a lookbehind cannot span the fields in front of the one being replaced
-    structured = json.dumps(
-        {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": s["siteName"],
-            "alternateName": "TEKKEN 8 Movelist",
-            "url": public_url(locale, "index.html"),
-            "inLanguage": meta["lang"],
-            "description": s["shareDescription"],
-        },
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
+    # og:site_name is NOT swapped, and the WebSite node keeps its name and
+    # its root URL: they name the site, which is one site at the root of the
+    # host whatever language this hub is in. The derived hubs used to rewrite
+    # both with their own name and their own subdirectory URL, and Google --
+    # which reads one name per host -- ended up printing "GitHub"
+    # (tools/site_identity.py). Only the alternate names stay behind on the
+    # root hub: two of them are Chinese, which an English page may not carry,
+    # and the root is the only page Google reads them from anyway.
     markup = replace_once(
         markup,
         r'(?<=<script type="application/ld\+json">).*?(?=</script>)',
-        structured,
+        dump_structured({"@context": "https://schema.org", **website_node()}),
         "ld+json block",
     )
     # the alternates block goes in once, right after canonical (the authored
@@ -360,7 +355,8 @@ def swap_paths(markup: str, locale: str) -> str:
     markup = markup.replace('href="avatars/', f'href="{depth}avatars/')
     markup = markup.replace('content="' + PUBLIC_ROOT + 'avatars/',
                             'content="' + PUBLIC_ROOT + 'avatars/')
-    return markup
+    # the favicon lives once at the publish root too
+    return with_icon_links(markup, depth)
 
 
 def derive(markup: str, locale: str) -> str:

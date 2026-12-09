@@ -57,6 +57,7 @@ from locales import (  # noqa: E402
 from move_name_en import english_name  # noqa: E402
 from patch_legacy_pages import LEGACY_PAGES  # noqa: E402
 from roster import ROSTER_BLOCK, render_roster  # noqa: E402
+from site_identity import retarget_structured_data, with_icon_links  # noqa: E402
 
 SITE = TOOLS.parent / "docs"
 LOCALE = "en"
@@ -433,7 +434,17 @@ def retarget(markup: str, filename: str) -> str:
     """One directory down, and pointing at the English canonical."""
     markup = markup.replace('src="avatars/', 'src="../avatars/')
     markup = markup.replace('href="avatars/', 'href="../avatars/')
+    markup = with_icon_links(markup, "../")
     meta = LOCALES[LOCALE]
+    # the structured data has to stop describing the Simplified page: until
+    # 2026-12 its url, inLanguage and both breadcrumb items were still the
+    # Simplified page's, contradicting the canonical two lines above them
+    markup = retarget_structured_data(
+        markup,
+        page_url=public_url(LOCALE, filename),
+        hub_url=public_url(LOCALE, "index.html"),
+        language=meta["lang"],
+    )
     markup = re.sub(r'(?<=<html lang=")[^"]*(?=")', meta["lang"], markup, count=1)
     body_class = meta["body_class"]
     if body_class:

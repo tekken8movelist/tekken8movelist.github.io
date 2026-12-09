@@ -12,6 +12,8 @@ script owns two of those things:
                       notation (`legend_card.css`)
 * the frames view  -- on-block / on-hit cells and the switch that shows them
                       (`frame_columns.css` / `.js`, `wavu_{key}_adv.txt`)
+* site identity    -- the favicon links, `og:site_name` and the `WebSite` node
+                      the page says it belongs to (`site_identity.py`)
 
 Both stylesheets are the single source of truth for all 41 pages; this script
 only injects them and rewrites the markup around them. Anything visual belongs
@@ -54,6 +56,7 @@ from official_profile_zh import localized_profile  # noqa: E402
 from pipeline import CONFIG as PIPELINE_CONFIG  # noqa: E402
 from pipeline import candidates  # noqa: E402
 from roster import ROSTER_BLOCK, render_roster  # noqa: E402
+from site_identity import with_icon_links, with_site_name  # noqa: E402
 
 ROOT = TOOLS.parent
 SITE = ROOT / "docs"
@@ -458,6 +461,9 @@ def patch(key: str, text: str, css: str, script: str) -> str:
         )
 
     text = add_frame_columns(key, text)
+
+    # the one site name and the favicon, as on every generator page
+    text = with_icon_links(with_site_name(text))
 
     text = STYLE_BLOCK.sub("", text)
     text = SCRIPT_BLOCK.sub("", text)

@@ -64,6 +64,7 @@ from site_analytics import (  # noqa: E402
     CLOUDFLARE_WEB_ANALYTICS_TOKEN,
     inject_cloudflare_web_analytics,
 )
+from site_identity import SITE_NAME, icon_links, website_node  # noqa: E402
 
 
 # The command column's state-capsule vocabulary, per locale. Cached because
@@ -2096,11 +2097,9 @@ def build_page(
             "description": page_description,
             "url": page_url,
             "inLanguage": LOCALES[locale]["lang"],
-            "isPartOf": {
-                "@type": "WebSite",
-                "name": s["siteName"],
-                "url": public_url(locale, "index.html"),
-            },
+            # one site, one name, at the root of the host -- whichever
+            # locale this page is in (tools/site_identity.py)
+            "isPartOf": website_node(),
             "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
@@ -2182,11 +2181,11 @@ def build_page(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(page_title)}</title>
 <meta name="description" content="{escape(page_description, quote=True)}">
-<link rel="canonical" href="{page_url}">
+{icon_links(asset_href(locale, ""))}<link rel="canonical" href="{page_url}">
 {alternates}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{LOCALES[locale]["og"]}">
-<meta property="og:site_name" content="{escape(s["siteName"], quote=True)}">
+<meta property="og:site_name" content="{escape(SITE_NAME, quote=True)}">
 <meta property="og:title" content="{escape(page_title, quote=True)}">
 <meta property="og:description" content="{escape(page_description, quote=True)}">
 <meta property="og:url" content="{page_url}">

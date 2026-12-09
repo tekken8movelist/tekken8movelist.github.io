@@ -271,7 +271,6 @@ PHRASES = {
     "快速导航": "Quick navigation",
     "首页": "Home",
     "铁拳 8 出招表": "TEKKEN 8 move list",
-    "铁拳8 全角色中文出招表": "TEKKEN 8 Move List · Frame Data & Command List",
     "主题": "Theme",
     "夜间": "Dark",
     "浅色": "Light",

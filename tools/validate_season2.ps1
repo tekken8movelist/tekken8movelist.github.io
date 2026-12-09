@@ -104,6 +104,8 @@ try {
             (Join-Path $PSScriptRoot 'official_profile_zh.py'),
             (Join-Path $PSScriptRoot 'season2_config.py'),
             (Join-Path $PSScriptRoot 'site_analytics.py'),
+            (Join-Path $PSScriptRoot 'site_identity.py'),
+            (Join-Path $PSScriptRoot 'build_favicon.py'),
             (Join-Path $PSScriptRoot 'locales.py'),
             (Join-Path $PSScriptRoot 'hub_i18n.py'),
             (Join-Path $PSScriptRoot 'build_hub.py'),

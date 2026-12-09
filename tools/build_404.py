@@ -24,6 +24,7 @@ from site_analytics import (  # noqa: E402
     CLOUDFLARE_WEB_ANALYTICS_TOKEN,
     inject_cloudflare_web_analytics,
 )
+from site_identity import PUBLIC_ROOT, icon_links  # noqa: E402
 
 PAGE = """<!doctype html>
 <html lang="zh-CN">
@@ -33,7 +34,7 @@ PAGE = """<!doctype html>
 <meta name="robots" content="noindex">
 <title>页面不存在 · Page not found｜TEKKEN 8 Move List</title>
 <meta name="description" content="这个地址没有页面：链接可能已失效或拼写有误。从铁拳8全角色出招表重新选择角色，或前往繁體、English 版本。This page does not exist; pick a fighter from the TEKKEN 8 move list hub.">
-<style>
+<!--icons--><style>
 :root{color-scheme:dark;--bg:#0e1116;--panel:#161c24;--ink:#dce3ea;--muted:#8b98a5;--line:#242c37;--acc:#6fb3ff}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
@@ -70,7 +71,10 @@ nav a:hover,nav a:focus-visible{border-color:var(--acc)}
 
 def main() -> int:
     target = SITE / "404.html"
-    html = inject_cloudflare_web_analytics(PAGE, CLOUDFLARE_WEB_ANALYTICS_TOKEN)
+    # this page is served at whatever path was asked for, so the icons are
+    # full URLs for the same reason the links are
+    page = PAGE.replace("<!--icons-->", icon_links(PUBLIC_ROOT), 1)
+    html = inject_cloudflare_web_analytics(page, CLOUDFLARE_WEB_ANALYTICS_TOKEN)
     current = target.read_text(encoding="utf-8") if target.is_file() else None
     if current != html:
         target.write_text(html, encoding="utf-8", newline="\n")

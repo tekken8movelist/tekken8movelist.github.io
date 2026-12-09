@@ -172,11 +172,6 @@ HUB_STRINGS = {
             "stances, Heat moves and combos."
         ),
     },
-    "siteName": {
-        "hans": "铁拳8 全角色中文出招表",
-        "hant": "鐵拳8 全角色中文出招表",
-        "en": "TEKKEN 8 Movelist",
-    },
     "shareDescription": {
         "hans": "高质量中文招式名、图形化四键映射与三种输入记法，一页查看完整招式与帧数资料。",
         "hant": "高品質中文招式名、圖形化四鍵對應與三種輸入記法，一頁查看完整招式與幀數資料。",

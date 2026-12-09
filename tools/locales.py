@@ -330,7 +330,8 @@ STRINGS: dict[str, dict[str, object]] = {
         "legendSeps": "› 接续　+ 方向＋键　~ 紧接　＊蓄力　→ 下一招",
         "legendTornado": "回旋",
         # --- SEO, footer, intro ---
-        "siteName": "铁拳8 全角色中文出招表",
+        # (the site's name is not here: it is one name for every locale, in
+        # tools/site_identity.py -- Google reads one per host)
         "titleTemplate": "铁拳8 {display}（{canonical}）出招表 | TEKKEN 8 {canonical} Move List",
         # meta description, composed per character by page_description():
         # lead + whichever parts the page actually has + close + tail, trimmed
@@ -488,7 +489,6 @@ STRINGS: dict[str, dict[str, object]] = {
         "legendSepLabel": "分隔",
         "legendSeps": "› 接續　+ 方向＋鍵　~ 緊接　＊蓄力　→ 下一招",
         "legendTornado": "迴旋",
-        "siteName": "鐵拳8 全角色中文出招表",
         "titleTemplate": "鐵拳8 {display}（{canonical}）出招表・招式表 | TEKKEN 8 {canonical} Move List",
         "descLead": (
             "{display}（{canonical}）《鐵拳8》中文出招表：{moves} 招指令與圖形化按鍵，"
@@ -658,9 +658,6 @@ STRINGS: dict[str, dict[str, object]] = {
         "legendSepLabel": "Separators",
         "legendSeps": "› follow-up　+ direction & button　~ immediately after　＊ charge　→ next move",
         "legendTornado": "tornado",
-        # the site name in English is also the search term; "中文" would be a
-        # lie here and costs the phrase people actually type
-        "siteName": "TEKKEN 8 Movelist · Frame Data & Command List",
         "titleTemplate": "TEKKEN 8 {canonical} Move List · Combos & Frame Data",
         "descLead": (
             "TEKKEN 8 {canonical} move list: all {moves} moves with inputs, "

@@ -18,6 +18,13 @@ if str(TOOLS) not in sys.path:
 from accent_contrast import AA_NORMAL_TEXT, WHITE, contrast_ratio  # noqa: E402
 from locales import DEFAULT_LOCALE, LOCALES, public_url  # noqa: E402
 from season2_config import CHARACTERS as GENERATOR_CHARACTERS  # noqa: E402
+from site_identity import (  # noqa: E402
+    ALTERNATE_NAMES,
+    ICON_FILES,
+    SITE_NAME,
+    WEBSITE_ID,
+    icon_links,
+)
 from zh_hant import simplified_only_codepoints  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -760,6 +767,114 @@ class SitePublicationContractTest(unittest.TestCase):
                     self.assertLessEqual(len(description), 160, description)
                     self.assertNotIn(description, seen, seen.get(description))
                     seen[description] = page.name
+
+    def test_every_page_carries_the_one_site_name(self) -> None:
+        """Google prints a site name beside every result, and reads one per host.
+
+        It printed "GitHub" for this one until 2026-12: three hubs and four
+        page families each named the site their own way, two of them pointing
+        the `WebSite` node at a subdirectory, which Google does not accept as
+        a site. Every page now says the same name about the same root URL, and
+        only the page at that root lists the alternates.
+        """
+        for page in published_pages():
+            relative = page.relative_to(SITE).as_posix()
+            if relative == "404.html":
+                continue
+            markup = page.read_text(encoding="utf-8")
+            with self.subTest(page=relative):
+                self.assertEqual(
+                    re.findall(r'<meta property="og:site_name" content="([^"]*)">', markup),
+                    [SITE_NAME],
+                )
+                blocks = re.findall(
+                    r'<script type="application/ld\+json">(.*?)</script>', markup, re.S
+                )
+                self.assertEqual(len(blocks), 1)
+                data = json.loads(blocks[0])
+                site = data if data["@type"] == "WebSite" else data["isPartOf"]
+                self.assertEqual(site["@type"], "WebSite")
+                self.assertEqual(site["@id"], WEBSITE_ID)
+                self.assertEqual(site["name"], SITE_NAME)
+                self.assertEqual(site["url"], PUBLIC_ROOT)
+                if relative == "index.html":
+                    # the last resort Google documents: the hostname itself
+                    self.assertEqual(site["alternateName"], list(ALTERNATE_NAMES))
+                    self.assertEqual(site["alternateName"][-1], "tekken8movelist.github.io")
+                else:
+                    self.assertNotIn("alternateName", site)
+        # and the name is somewhere a reader of the root hub can see it
+        hub_body = _CODE_BLOCK.sub(" ", INDEX.read_text(encoding="utf-8"))
+        self.assertIn(f">{SITE_NAME}<", hub_body)
+
+    def test_structured_data_describes_the_page_it_is_on(self) -> None:
+        """`url`, language and breadcrumb agree with the canonical beside them.
+
+        The Traditional and English pipeline pages are derived from the
+        published Simplified page, and their structured data went on naming
+        the Simplified URL and `zh-CN` -- on ten pages, unnoticed, because the
+        only assertion was that a WebPage node existed.
+        """
+        for code, meta in LOCALES.items():
+            tree = SITE / meta["dir"] if meta["dir"] else SITE
+            for page in sorted(tree.glob("*_tk8_movelist.html")):
+                with self.subTest(locale=code, page=page.name):
+                    markup = page.read_text(encoding="utf-8")
+                    data = json.loads(re.search(
+                        r'<script type="application/ld\+json">(.*?)</script>', markup, re.S
+                    ).group(1))
+                    own = public_url(code, page.name)
+                    self.assertEqual(data["@type"], "WebPage")
+                    self.assertEqual(data["url"], own)
+                    self.assertEqual(data["inLanguage"], meta["lang"])
+                    title = re.search(r"<title>(.*?)</title>", markup, re.S).group(1)
+                    self.assertEqual(data["name"], title.replace("&amp;", "&"))
+                    self.assertEqual(
+                        [step["item"] for step in data["breadcrumb"]["itemListElement"]],
+                        [public_url(code, "index.html"), own],
+                    )
+
+    def test_every_page_links_the_site_icon(self) -> None:
+        """A favicon is the other half of how a result looks; there was none.
+
+        Relative like every other asset, so a `file://` copy of the tree
+        shows it too -- except on the 404 page, which is served at whatever
+        path was asked for and so links the full URL.
+        """
+        for name in ICON_FILES:
+            self.assertTrue((SITE / name).is_file(), name)
+        # Google wants a multiple of 48px; the .ico must really contain one.
+        # ICONDIR: reserved, type 1, count; then 16-byte entries, width first
+        icon = (SITE / "favicon.ico").read_bytes()
+        self.assertEqual(icon[:4], bytes([0, 0, 1, 0]))
+        count = int.from_bytes(icon[4:6], "little")
+        widths = {icon[6 + 16 * index] for index in range(count)}
+        self.assertIn(48, widths)
+        self.assertIn("<svg", (SITE / "favicon.svg").read_text(encoding="utf-8"))
+
+        for page in published_pages():
+            relative = page.relative_to(SITE).as_posix()
+            if relative == "404.html":
+                prefix = PUBLIC_ROOT
+            else:
+                prefix = "../" * relative.count("/")
+            with self.subTest(page=relative):
+                markup = page.read_text(encoding="utf-8")
+                self.assertEqual(markup.count(icon_links(prefix)), 1)
+                self.assertEqual(markup.count('rel="icon"'), 2)
+                self.assertEqual(markup.count('rel="apple-touch-icon"'), 1)
+
+    def test_the_traditional_chrome_is_not_typography_vocabulary(self) -> None:
+        """全角色 is "every fighter"; the converter reads 全角 as "full-width".
+
+        s2twp turned 返回全角色选择 into 返回全形色選擇 on the five converted
+        pipeline pages -- visible in the breadcrumb and the reveal bar. No
+        Simplified-only glyph is involved, so the glyph gate could not see it.
+        """
+        tree = SITE / LOCALES["hant"]["dir"]
+        for page in sorted(tree.glob("*.html")):
+            with self.subTest(page=page.name):
+                self.assertNotIn("全形色", page.read_text(encoding="utf-8"))
 
     def test_character_pages_have_seo_contract(self) -> None:
         for page in sorted(SITE.glob("*_tk8_movelist.html")):
