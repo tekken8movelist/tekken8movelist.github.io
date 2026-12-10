@@ -540,24 +540,29 @@ PHRASES = {
         'TEKKEN 8 Marshall Law move list: every command with frame data, throws, Dragon Charge stance, Heat moves, the 10-hit combo, combos, punishers and tips.',
     "本页收录《铁拳8》（TEKKEN 8）风间准（Jun Kazama）的完整出招表与帧数表"
     "（frame data），并整理进阶连招与实战技巧，供对局间隙快速查阅。":
-        "The complete TEKKEN 8 Jun Kazama move list and frame data, with combo "
-        "routes and practical notes, laid out to be read between matches.",
+        "The complete TEKKEN 8 Jun Kazama move list and frame data, with "
+        "inputs (1234, PS5 or Xbox buttons), combo routes and practical "
+        "notes, laid out to be read between matches.",
     "本页收录《铁拳8》（TEKKEN 8）凌晓雨（Ling Xiaoyu）的完整出招表与帧数表"
     "（frame data），并整理进阶连招与实战技巧，供对局间隙快速查阅。":
-        "The complete TEKKEN 8 Ling Xiaoyu move list and frame data, with combo "
-        "routes and practical notes, laid out to be read between matches.",
+        "The complete TEKKEN 8 Ling Xiaoyu move list and frame data, with "
+        "inputs (1234, PS5 or Xbox buttons), combo routes and practical "
+        "notes, laid out to be read between matches.",
     "本页收录《铁拳8》（TEKKEN 8）国光二世（Kunimitsu II）的完整出招表与帧数表"
     "（frame data），并整理进阶连招与实战技巧，供对局间隙快速查阅。":
-        "The complete TEKKEN 8 Kunimitsu II move list and frame data, with combo "
-        "routes and practical notes, laid out to be read between matches.",
+        "The complete TEKKEN 8 Kunimitsu II move list and frame data, with "
+        "inputs (1234, PS5 or Xbox buttons), combo routes and practical "
+        "notes, laid out to be read between matches.",
     "本页收录《铁拳8》（TEKKEN 8）克莱夫·罗兹菲尔德（Clive Rosfield）的完整出招表"
     "与帧数表（frame data），并整理进阶连招与实战技巧，供对局间隙快速查阅。":
         "The complete TEKKEN 8 Clive Rosfield move list and frame data, with "
-        "combo routes and practical notes, laid out to be read between matches.",
+        "inputs (1234, PS5 or Xbox buttons), combo routes and practical "
+        "notes, laid out to be read between matches.",
     "本页收录《铁拳8》（TEKKEN 8）马歇尔·洛（Marshall Law）的完整出招表与帧数表"
     "（frame data），并整理进阶连招与实战技巧，供对局间隙快速查阅。":
-        "The complete TEKKEN 8 Marshall Law move list and frame data, with combo "
-        "routes and practical notes, laid out to be read between matches.",
+        "The complete TEKKEN 8 Marshall Law move list and frame data, with "
+        "inputs (1234, PS5 or Xbox buttons), combo routes and practical "
+        "notes, laid out to be read between matches.",
 
     # -- footers ----------------------------------------------------------
     "数据来源：Wavu Wiki (wavu.wiki/t/Jun_movelist · Jun_combos) · "

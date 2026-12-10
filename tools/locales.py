@@ -702,10 +702,16 @@ STRINGS: dict[str, dict[str, object]] = {
         "ogImageAltTemplate": "TEKKEN 8 {canonical} portrait",
         "breadcrumbHome": "Home",
         "breadcrumbPageTemplate": "{canonical} move list",
+        # Google prints this sentence, not the meta description, as the result
+        # snippet (seen on the King and Yoshimitsu results, 2026-12-09), so it
+        # is written as one: the pad labels come before the frame columns
+        # because a snippet is cut near 160 characters and the title already
+        # says "Combos & Frame Data".
         "introPrimaryTemplate": (
             "The complete TEKKEN 8 {canonical} move list. {canonical} has "
-            "{moves} moves listed here, with inputs, damage, hit levels and "
-            "startup, block and hit frames, plus {count} combo routes."
+            "{moves} moves listed here, with inputs (1234, PS5 or Xbox "
+            "buttons), damage, hit levels and startup, block and hit frames, "
+            "plus {count} combo routes."
         ),
         # same rule as the section headings: the Chinese pages carry an English
         # summary that a Chinese reader can use, the reverse helps nobody
