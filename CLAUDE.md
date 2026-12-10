@@ -75,6 +75,12 @@ QA：`workbench/qa/flux-check.mjs`（28 断言）+ `flux-perception.mjs`（多�
 - **`build_legacy_hant.CHROME_FIXES`**：转换器在 chrome 文案上的已知问题。`全角色→全形色`（s2twp 把「全角」
   当排版术语「全形」，面包屑和顶栏里挂了几个月，不含简体专用字所以字形门禁看不见）；`手柄→手把` 是用词不是错字。
   另外 38 页的 chrome 是 `locales.py` 手写三列，不经过转换器，所以只有这 5 页会中招。
+- **搜索摘要是页脚 intro，不是 meta description**（2026-12-09 在金、吉光的英文结果上逐字对上）：
+  `introPrimaryTemplate`（管线页在 `legacy_en.PHRASES`）要当摘要来写——约 160 字符处截断，重要的词靠前；
+  `<name> has N moves listed here` 这半句别删，它让页面在 "how many moves does X have" 上排第 1。
+- **先看抓取日期，再谈改动有没有效**：GSC「设置 → 抓取统计信息 → HTML」逐条列出抓取时间。全站 90 天约 550 次
+  HTML 抓取（平均每页三周一次），sitemap 从未被取过；12-09 时 42 个英文角色页里有 24 页自 12-03 发布后没被重抓。
+  没被重抓的页面不可能体现改动，前后对比要按每页的抓取日期拆开。
 
 ## 角色页标题带（2026-07-25 改版，Claude Design 方案 A「铭牌」）
 
