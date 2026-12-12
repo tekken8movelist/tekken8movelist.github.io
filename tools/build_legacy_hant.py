@@ -40,7 +40,8 @@ TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from locales import LOCALES, alternate_links, public_url  # noqa: E402
+from locales import LOCALES, public_url, with_alternate_links  # noqa: E402
+from move_guide import strip_guide, with_guide  # noqa: E402
 from patch_legacy_pages import LEGACY_PAGES  # noqa: E402
 from site_identity import retarget_structured_data, with_icon_links  # noqa: E402
 from zh_hant import convert as convert_corpus  # noqa: E402
@@ -151,23 +152,11 @@ def retarget(markup: str, filename: str) -> str:
             else r'(?<=<meta property="og:url" content=")[^"]*(?=")'
         )
         markup = re.sub(pattern, public_url(LOCALE, filename), markup, count=1)
-    # alternates go in once, right after canonical
-    canonical = (
-        f'<link rel="canonical" href="{public_url(LOCALE, filename)}">'
-    )
-    if canonical not in markup:
-        raise SystemExit(f"{filename}: canonical not rewritten")
-    # `hreflang=` alone is the wrong guard: the locale control carries one on
-    # every link, so it is always present and the block was never inserted
-    if 'rel="alternate"' not in markup:
-        markup = markup.replace(
-            canonical, canonical + "\n" + alternate_links(filename), 1
-        )
-    return markup
+    return with_alternate_links(markup, LOCALE, filename)
 
 
 def build(filename: str) -> str:
-    source = (SITE / filename).read_text(encoding="utf-8")
+    source = strip_guide((SITE / filename).read_text(encoding="utf-8"))
     markup = convert_markup(source)
     markup = retarget(markup, filename)
     # the Simplified page's control was written for a page with no twin
@@ -189,7 +178,7 @@ def build(filename: str) -> str:
     # last, so the node's name is the title as it now reads: the structured
     # data has to stop describing the Simplified page
     return retarget_structured_data(
-        markup,
+        with_guide(markup, LOCALE),
         page_url=public_url(LOCALE, filename),
         hub_url=public_url(LOCALE, "index.html"),
         language=LOCALES[LOCALE]["lang"],

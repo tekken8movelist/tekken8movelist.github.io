@@ -46,6 +46,7 @@ from locales import (  # noqa: E402
 from official_profile_zh import localized_profile  # noqa: E402
 from pad_labels import pad_legend, pad_switch  # noqa: E402
 from move_name_en import english_name  # noqa: E402
+from move_guide import with_guide  # noqa: E402
 from zh_hant import convert, convert_translation  # noqa: E402
 from pipeline import first_step, parse_cmd  # noqa: E402
 from roster import render_roster  # noqa: E402
@@ -729,9 +730,15 @@ def render_move_row(
         f'data-command="{escape(move["command"], quote=True)}" '
         f'data-startup="{escape(startup, quote=True)}" data-kind="{kind}"'
     )
+    # Wavu's card ID omits the charge marks on Asuka's Rage Art. A displayed
+    # input can also be only a string suffix, so require the entire command.
+    command = move["command"]
+    displayed = move.get("displayed_input", "")
+    if command and re.fullmatch(re.escape(command) + r"\*+", displayed):
+        command = displayed
     cells = [
         f'<td class="name">{name_html}</td>',
-        f'<td class="cmd">{render_command(move["command"], config["css_class"], stance_names, command_cap, 5, 4.0 if kind == "throw" else 4.8, 5.8, notation_for(s["locale"]))}</td>',
+        f'<td class="cmd">{render_command(command, config["css_class"], stance_names, command_cap, 5, 4.0 if kind == "throw" else 4.8, 5.8, notation_for(s["locale"]))}</td>',
         render_startup_cell(startup),
     ]
     damage_cell = render_damage_cell(move.get("damage", ""))
@@ -855,10 +862,12 @@ def render_stance_matrix(
 ) -> str:
     cells = []
     for index, (section, records) in enumerate(stance_groups.items(), start=1):
+        name = translation["section_names"][section]
+        code = section_code(section)
+        suffix = "" if code.casefold() == name.casefold() else heading_alt(code)
         cells.append(
             f'<td class="ltc stance-cell" id="stance-{index}">'
-            f'<h2>{escape(translation["section_names"][section])}'
-            f' <span class="en">{escape(section_code(section))}</span></h2>'
+            f'<h2>{escape(name)}{suffix}</h2>'
             f'{render_table(records, translation, resolver, config, "move", s, 6)}</td>'
         )
     rows = []
@@ -1680,9 +1689,9 @@ def render_system_sections(
         heat_table = render_table(heat, translation, resolver, config, "move", s)
         return (
             '<section class="sheet-section keep" id="systems"><div class="colsRow">'
-            f'<div><h2>{s["secHeat"]}{heading_alt(s["secHeatAlt"])}</h2>'
+            f'<div id="heat"><h2>{s["secHeat"]}{heading_alt(s["secHeatAlt"])}</h2>'
             f"{heat_table}</div>"
-            f'<div><h2>{s["secTen"]}{heading_alt(s["secTenAlt"])}</h2>'
+            f'<div id="ten-strings"><h2>{s["secTen"]}{heading_alt(s["secTenAlt"])}</h2>'
             f"{ten_table}</div></div></section>"
         )
     heat_section = render_sheet_section(
@@ -1827,7 +1836,7 @@ def render_locale_control(locale: str, filename: str, s: dict) -> str:
     """
     items = []
     for code, meta in LOCALES.items():
-        label = escape(meta["short"])
+        label = escape(meta["endonym"] if code == "en" else meta["short"])
         if code == locale:
             items.append(f'<span aria-current="true">{label}</span>')
         else:
@@ -1912,7 +1921,7 @@ def page_description_for(
     """
     lead = s["descLead"].format(moves=moves, **names)
     tail = s["descTail"].format(**names)
-    keep_stances = 3
+    keep_stances = 1 if locale == "en" else 3
     optional = {
         "throws": throws,
         "heat": heat,
@@ -1934,12 +1943,14 @@ def page_description_for(
         if optional["ten"]:
             parts.append(s["descTen"])
         if optional["combos"]:
-            parts.append(s["descCombos"].format(count=combos))
+            parts.append(s["descCombo"] if combos == 1 else s["descCombos"].format(count=combos))
         return lead + "".join(parts) + s["descClose"] + (tail if with_tail else "")
 
     text = build()
     # least distinctive first: every page has Heat moves and throws
-    for drop in ("heat", "throws", "stances-2", "stances-1", "ten", "combos", "tail"):
+    drops = ["heat", "throws"]
+    drops += [f"stances-{n}" for n in range(keep_stances - 1, 0, -1)]
+    for drop in (*drops, "ten", "stances", "combos", "tail"):
         if len(text) <= DESCRIPTION_LIMIT:
             break
         if drop == "tail":
@@ -1952,24 +1963,15 @@ def page_description_for(
     return text
 
 
-def stance_summary(config: dict, translation: dict) -> str:
-    """Chinese stance names plus their Wavu codes, for the header bio row.
-
-    Derived from data the page already carries, so it states nothing that the
-    move tables below do not already show.
-    """
-    names = translation.get("section_names", {})
+def stance_links(stances: OrderedDict, translation: dict) -> str:
+    """Use the same order as render_stance_matrix, including on mobile."""
     chips = []
-    for section in config["stance_sections"]:
-        chinese = names.get(section)
-        if not chinese:
-            continue
-        # keep the short Wavu code (CD, ZEN, AOP) but not sections whose name
-        # simply starts with an English word ("Mist Step", "Wind God Step") --
-        # this row is Chinese, and a stray "Mist" reads as a translation miss
+    for index, section in enumerate(stances, start=1):
+        label = translation["section_names"][section]
         head = section.split(" ", 1)[0].strip()
-        code = head if re.fullmatch(r"[A-Z0-9]{2,5}", head) else ""
-        chips.append(f"{chinese} {code}" if code else chinese)
+        if re.fullmatch(r"[A-Z0-9]{2,5}", head) and head.casefold() != label.casefold():
+            label += " " + head
+        chips.append(f'<a href="#stance-{index}">{escape(label)}</a>')
     return " · ".join(chips)
 
 
@@ -2099,10 +2101,14 @@ def build_page(
         for label, value in (
             (s["bioCountry"], country),
             (s["bioStyle"], style),
-            (s["bioStances"], stance_summary(config, translation)),
         )
         if value
     )
+    if stances:
+        bio_rows += (
+            f'<div><dt>{s["bioStances"]}</dt>'
+            f'<dd>{stance_links(stances, translation)}</dd></div>'
+        )
     header_bio = f'<dl class="hdrbio">{bio_rows}</dl>' if bio_rows else ""
     hero = (
         f'<div class="hero"><img src="{asset_href(locale, f"avatars/{avatar_slug}.webp")}" '
@@ -2223,12 +2229,12 @@ def build_page(
 <style id="tk-notation">{strip_css_comments(component_css)}</style>
 </head>
 <body style="--accent:{config['accent']};--accent-ink:{config['accent_ink']};--accent-band:{band_color(config['accent'], config['accent_ink'])}">
-<nav class="revealbar" aria-label="{escape(s["quickNav"], quote=True)}"><a href="index.html" data-home aria-label="{escape(s["crumbAria"], quote=True)}"><span aria-hidden="true">←</span> {s["crumbShort"]}</a><b>{escape(display)}{secondary_bar}</b></nav>
+<nav class="revealbar" aria-label="{escape(s["quickNav"], quote=True)}"><a href="./" data-home aria-label="{escape(s["crumbAria"], quote=True)}"><span aria-hidden="true">←</span> {s["crumbShort"]}</a><b>{escape(display)}{secondary_bar}</b></nav>
 <header id="top">
 {hero}
   <div class="hdrmain">
     <div class="hdrtop">
-      <a class="home" href="index.html" data-home aria-label="{escape(s["crumbAria"], quote=True)}"><span aria-hidden="true">←</span>{s["crumb"]}</a>
+      <a class="home" href="./" data-home aria-label="{escape(s["crumbAria"], quote=True)}"><span aria-hidden="true">←</span>{s["crumb"]}</a>
       {locale_control}
     </div>
     <div class="hdrtop hdrtop2">
@@ -2264,7 +2270,7 @@ def build_page(
 </html>
 """
     return inject_cloudflare_web_analytics(
-        html, CLOUDFLARE_WEB_ANALYTICS_TOKEN
+        with_guide(html, locale), CLOUDFLARE_WEB_ANALYTICS_TOKEN
     )
 
 

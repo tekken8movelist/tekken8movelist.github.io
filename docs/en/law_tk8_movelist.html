@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TEKKEN 8 Marshall Law Move List · Combos & Frame Data</title>
-<meta name="description" content="TEKKEN 8 Marshall Law move list: every command with frame data, throws, Dragon Charge stance, Heat moves, the 10-hit combo, combos, punishers and tips.">
+<meta name="description" content="TEKKEN 8 Marshall Law move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Dragon Charge and Heat.">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -12,12 +12,13 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://tekken8movelist.github.io/law_tk8_movelist.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://tekken8movelist.github.io/zh-Hant/law_tk8_movelist.html">
 <link rel="alternate" hreflang="en" href="https://tekken8movelist.github.io/en/law_tk8_movelist.html">
-<link rel="alternate" hreflang="x-default" href="https://tekken8movelist.github.io/law_tk8_movelist.html">
+<link rel="alternate" hreflang="zh-TW" href="https://tekken8movelist.github.io/zh-Hant/law_tk8_movelist.html">
+<link rel="alternate" hreflang="x-default" href="https://tekken8movelist.github.io/en/law_tk8_movelist.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="TEKKEN 8 Movelist">
 <meta property="og:title" content="TEKKEN 8 Marshall Law Move List · Combos & Frame Data">
-<meta property="og:description" content="TEKKEN 8 Marshall Law move list: every command with frame data, throws, Dragon Charge stance, Heat moves, the 10-hit combo, combos, punishers and tips.">
+<meta property="og:description" content="TEKKEN 8 Marshall Law move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Dragon Charge and Heat.">
 <meta property="og:url" content="https://tekken8movelist.github.io/en/law_tk8_movelist.html">
 <meta property="og:image" content="https://tekken8movelist.github.io/avatars/law.png">
 <meta property="og:image:width" content="512">
@@ -25,9 +26,9 @@
 <meta property="og:image:alt" content="TEKKEN 8 Marshall Law portrait">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TEKKEN 8 Marshall Law Move List · Combos & Frame Data">
-<meta name="twitter:description" content="TEKKEN 8 Marshall Law move list: every command with frame data, throws, Dragon Charge stance, Heat moves, the 10-hit combo, combos, punishers and tips.">
+<meta name="twitter:description" content="TEKKEN 8 Marshall Law move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Dragon Charge and Heat.">
 <meta name="twitter:image" content="https://tekken8movelist.github.io/avatars/law.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TEKKEN 8 Marshall Law Move List · Combos & Frame Data","description":"TEKKEN 8 Marshall Law move list: every command with frame data, throws, Dragon Charge stance, Heat moves, the 10-hit combo, combos, punishers and tips.","url":"https://tekken8movelist.github.io/en/law_tk8_movelist.html","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://tekken8movelist.github.io/#website","name":"TEKKEN 8 Movelist","url":"https://tekken8movelist.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tekken8movelist.github.io/en/"},{"@type":"ListItem","position":2,"name":"Marshall Law move list","item":"https://tekken8movelist.github.io/en/law_tk8_movelist.html"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TEKKEN 8 Marshall Law Move List · Combos & Frame Data","description":"TEKKEN 8 Marshall Law move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Dragon Charge and Heat.","url":"https://tekken8movelist.github.io/en/law_tk8_movelist.html","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://tekken8movelist.github.io/#website","name":"TEKKEN 8 Movelist","url":"https://tekken8movelist.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tekken8movelist.github.io/en/"},{"@type":"ListItem","position":2,"name":"Marshall Law move list","item":"https://tekken8movelist.github.io/en/law_tk8_movelist.html"}]}}</script>
 <style>
   :root {
     --jade: #b88900; --jade-dark: #6e5200; --jade-light: #fff6d2;
@@ -660,12 +661,20 @@ header .hdrbio dt {
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 2.4px;
-  color: rgba(255, 255, 255, .58);
+  color: #fff;
 }
 header .hdrbio dd {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .5px;
+}
+header .hdrbio dd a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, .55);
+}
+header .hdrbio dd a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 .page-intro {
   margin: 0 0 6px;
@@ -795,6 +804,104 @@ td.ohit .adch {
 }
 td.ohit .nb,
 td.blk .nb { white-space: nowrap; }
+.move-jumps,
+#frame-data {
+  --guide-line: #c9d0d6;
+  --guide-tint: #f1f4f7;
+  --guide-ink: #233344;
+  color: var(--guide-ink);
+}
+html.dark .move-jumps,
+html.dark #frame-data {
+  --guide-line: #36414f;
+  --guide-tint: #19212b;
+  --guide-ink: #e1e9f3;
+}
+.move-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+  font-size: 11px;
+}
+.move-jumps a,
+#frame-data a {
+  color: inherit;
+  padding: 6px 11px;
+  background: var(--guide-tint);
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.move-jumps a:hover,
+#frame-data a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(section, h2, .stance-cell, #heat, #ten-strings):target {
+  scroll-margin-top: 38px;
+}
+#frame-data { margin: 12px 0; font-size: 11px; }
+#frame-data .frame-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 8px 0;
+}
+#frame-data input {
+  border: 1px solid var(--guide-line);
+  color: inherit;
+  background: transparent;
+  border-radius: 4px;
+  padding: 6px 9px;
+  font: inherit;
+  width: min(100%, 32ch);
+}
+#frame-data input::placeholder { color: inherit; opacity: .8; }
+#frame-data a { margin-left: auto; }
+#frame-data table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; }
+#frame-data thead { display: table-header-group; }
+#frame-data tbody { display: table-row-group; }
+#frame-data th,
+#frame-data td {
+  color: inherit;
+  font-size: inherit;
+  padding: 6px 9px;
+  text-align: left;
+  white-space: normal;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--guide-line);
+}
+#frame-data th { background: var(--guide-tint); letter-spacing: 0; }
+#frame-data th:first-child { width: 49%; }
+#frame-data td:not(:first-child), #frame-data code {
+  font-family: Consolas, "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+#frame-data td span { white-space: nowrap; }
+#frame-data code {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 7ch;
+  font-weight: 700;
+  white-space: normal;
+}
+#frame-data p { margin: 7px 0 0; line-height: 1.5; }
+@media (max-width: 640px) {
+  .move-jumps { font-size: 12px; }
+  .move-jumps a { flex: 1 0 auto; padding: 8px; text-align: center; }
+  #frame-data { font-size: 12px; }
+  #frame-data input { width: 100%; font-size: 16px; }
+  #frame-data th, #frame-data td { padding: 7px 3px; }
+  #frame-data td:not(:first-child) { font-size: clamp(10.5px, 3.3vw, 12px); }
+  #frame-data th:first-child { width: 36%; }
+  #frame-data th:last-child { width: 25%; }
+  #frame-data code { display: block; }
+}
 .adl { display: none; }
 .legend .lgsub.fd-only { display: none; }
 body.fd-mode .legend .lgsub.fd-only { display: flex; }
@@ -1024,13 +1131,13 @@ html.dark footer { color: #98a4b1; }
 </head>
 
 <body>
-<nav class="revealbar" aria-label="Quick navigation"><a href="index.html" data-home aria-label="Back to the fighter list"><span aria-hidden="true">←</span> All fighters</a><b>Marshall Law<small>MARSHALL LAW</small></b></nav>
+<nav class="revealbar" aria-label="Quick navigation"><a href="./" data-home aria-label="All fighters"><span aria-hidden="true">←</span> All fighters</a><b>Marshall Law<small>MARSHALL LAW</small></b></nav>
 <header id="top">
 <div class="hero"><img src="../avatars/law.webp" alt="Marshall Law · flying-white outline portrait" decoding="async"></div>
   <div class="hdrmain">
     <div class="hdrtop">
-      <a class="home" href="index.html" data-home aria-label="Back to the fighter list"><span aria-hidden="true">←</span>All movelists</a>
-      <div class="lcgl"><span class="lcl" aria-hidden="true">Language</span><span class="lcseg" role="group" aria-label="Language"><a href="../law_tk8_movelist.html" lang="zh-CN" hreflang="zh-Hans">简</a><a href="../zh-Hant/law_tk8_movelist.html" lang="zh-Hant" hreflang="zh-Hant">繁</a><span aria-current="true">EN</span></span></div>
+      <a class="home" href="./" data-home aria-label="All fighters"><span aria-hidden="true">←</span>All fighters</a>
+      <div class="lcgl"><span class="lcl" aria-hidden="true">Language</span><span class="lcseg" role="group" aria-label="Language"><a href="../law_tk8_movelist.html" lang="zh-CN" hreflang="zh-Hans">简</a><a href="../zh-Hant/law_tk8_movelist.html" lang="zh-Hant" hreflang="zh-Hant">繁</a><span aria-current="true">English</span></span></div>
     </div>
     <div class="hdrtop hdrtop2">
       <div class="hdrctl">
@@ -1044,17 +1151,18 @@ html.dark footer { color: #98a4b1; }
     <dl class="hdrbio"><div><dt>COUNTRY</dt><dd>USA</dd></div><div><dt>STYLE</dt><dd>Martial arts</dd></div></dl>
   </div>
 </header>
+<nav class="move-jumps" aria-label="Move list sections"><a href="#throws">Throws</a><a href="#attacks">Attacks</a><a href="#stances">Stances</a><a href="#heat">Heat</a><a href="#ten-strings">10-hit combo</a><a href="#frame-data">Frame data</a><a href="#combos">Combos</a><a href="#punishers">Punishers</a></nav>
 <main>
 
 <div class="legend" id="notation-legend">
-  <div class="lgtop"><b>Hit level</b><span><span class="hi">High</span>=high　<span class="md">Mid</span>=mid　<span class="lo">Low</span>=low　<span class="sp">Sp.</span>=special　<span class="sp">Throw</span>=throw　<span class="sp">!</span>=unblockable</span><b>i</b><span>startup frames to first impact — lower is faster, per Wavu</span><span class="lgref">about a fifth of all moves have no name on Wavu — those take the project&#x27;s own description, and say so on hover</span></div>
+  <div class="lgtop"><b>Hit level</b><span><span class="hi">High</span>=high　<span class="md">Mid</span>=mid　<span class="lo">Low</span>=low　<span class="sp">Sp.</span>=special　<span class="sp">Throw</span>=throw　<span class="sp">!</span>=unblockable</span><b>i</b><span>startup frames to first impact — lower is faster, per Wavu</span><span class="lgref">Where Wavu lists no move name, this guide uses a description. Hover over a name to check.</span></div>
   <div class="lgsub fd-only"><span><b>Block · Hit</b>　+ you move first　− they move first　<span class="sp-plus">blue</span> = plus on block　<span class="sp-punish">red</span> = −10 or worse　CH = on counter hit</span><span><b>Suffix (opponent)</b>　a = airborne　d = downed　c = crouching　g = can guard　s = stagger　b = back turned　w = wall crush　( ) = frame they can tech　capitals = stance or state</span></div>
   <div class="lgsub txt-only"><span><b>Buttons · directions</b>　1=left punch　2=right punch　3=left kick　4=right kick　|　f=forward　b=back　u=up　d=down　d/f=down-forward　d/b=down-back　u/f=up-forward　u/b=up-back</span><span><b>States · separators</b>　f,f=dash　WS=while standing　FC=full crouch　SS=sidestep　+=together　~=immediately after　＊=charge</span><span><b>STANCES</b>　DSS=Dragon Charge stance　BT=back-turned</span></div>
   <div class="lgsub gfx-only"><b>Notation</b>　<span class="tk-in tk-sm"><span class="tk-b"><i>1</i><i>2</i><i>3</i><i>4</i></span></span> four-button grid (1 LP, 2 RP, 3 LK, 4 RK — lit = pressed)　<span class="tk-in tk-sm"><span class="tk-dir f"></span></span>= tap direction　<span class="tk-in tk-sm"><span class="tk-dir f hold"></span></span>= hold　<span class="tk-in tk-sm"><span class="tk-n">N</span></span>= neutral　<span class="tk-in tk-sm"><span class="tk-state">STANCE</span></span>= state prefix　|　<b>Separators</b>　› follow-up　+ direction & button　~ immediately after　＊ charge　→ next move　<span class="tk-tbang">T!</span> tornado</div>
   <div class="lgsub lgpad"><span><b>Pad</b>　default controller layout　PS5 / PS4: 1=□　2=△　3=×　4=○　·　Xbox: 1=X　2=Y　3=A　4=B　·　the Pad switch above prints these on the buttons</span></div>
 </div>
 
-<section>
+<section id="throws">
   <h2>Throws</h2>
     <div class="cols2 balanced-movelists">
     <table class="movelist balanced-list throws-list">
@@ -1079,7 +1187,7 @@ html.dark footer { color: #98a4b1; }
   </div>
 </section>
 
-<section>
+<section id="attacks">
   <h2>Attacks</h2>
     <div class="cols2 balanced-movelists">
     <table class="movelist balanced-list attacks-list">
@@ -1211,7 +1319,7 @@ html.dark footer { color: #98a4b1; }
   </div>
 </section>
 
-<section class="keep">
+<section class="keep" id="stances">
   <table class="lt synced-lists"><tbody><tr>
     <td class="ltc" style="width:50%"><h2>Dragon Charge</h2><table class="movelist">
 <tr><th>Move</th><th>Input</th><th>i</th><th class="c-dmg">Dmg</th><th class="c-lvl">Hit</th><th class="c-blk">Block</th><th class="c-hit">On hit</th></tr>
@@ -1261,7 +1369,7 @@ html.dark footer { color: #98a4b1; }
 <tr><td class="name">Taunt</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-b"><i>1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i></span></span></span><span class="cmd-txt">2+3+4</span></td><td class="fr">—</td><td class="dmg">—</td><td class="rng">—</td><td class="blk"><i class="adl">Block</i>—</td><td class="ohit"><i class="adl">Hit</i>—</td></tr>
 <tr><td class="name">Wall Jump Divekick</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-state">WALL</span><span class="tk-dir b"></span><span class="tk-dir b"></span><span class="tk-dir ub"></span></span></span><span class="cmd-txt">WALL b,b,u/b</span></td><td class="fr">i29~33</td><td class="dmg">25</td><td class="rng"><span class="md">Mid</span></td><td class="blk"><i class="adl">Block</i>-1</td><td class="ohit"><i class="adl">Hit</i>+19cg</td></tr>
 </table></td>
-    <td class="ltc" style="width:50%"><h2>Heat</h2><table class="movelist">
+    <td class="ltc" style="width:50%"><h2 id="heat">Heat</h2><table class="movelist">
 <tr><th>Move</th><th>Input</th><th>i</th><th class="c-dmg">Dmg</th><th class="c-lvl">Hit</th><th class="c-blk">Block</th><th class="c-hit">On hit</th></tr>
 <tr class="grp"><th colspan="5">Heat-only and Heat-boosted</th></tr>
 <tr><td class="name">Heat Burst</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-b"><i>1</i><i class="on">2</i><i class="on">3</i><i>4</i></span></span></span><span class="cmd-txt">2+3</span></td><td class="fr">i16</td><td class="dmg">[12;12]</td><td class="rng"><span class="md">Mid</span></td><td class="blk plus"><i class="adl">Block</i>+1</td><td class="ohit"><i class="adl">Hit</i>+2c</td></tr>
@@ -1447,7 +1555,7 @@ html.dark footer { color: #98a4b1; }
 
 </table></td>
   </tr></tbody></table>
-  <h2>10-hit combo</h2>
+  <h2 id="ten-strings">10-hit combo</h2>
   <table class="movelist">
 <tr><th>Move</th><th>Input</th><th>i</th><th class="c-dmg">Dmg</th><th class="c-lvl">Hit</th><th class="c-blk">Block</th><th class="c-hit">On hit</th></tr>
 <tr class="grp"><th colspan="5">10-hit combo</th></tr>
@@ -1455,10 +1563,11 @@ html.dark footer { color: #98a4b1; }
 </table>
 </section>
 
+<section id="frame-data" aria-labelledby="frame-heading"><h2 id="frame-heading">Marshall Law frame data</h2><div class="frame-tools"><input hidden type="search" aria-label="Search attacks by name or input" placeholder="Search attacks by name or input" autocomplete="off" spellcheck="false" autocapitalize="off" aria-controls="frame-results"><span role="status" data-matches="Matching moves">Sample inputs</span><a hidden href="#attacks">All attack frames ↑</a></div><table aria-labelledby="frame-heading"><thead><tr><th scope="col">Move</th><th scope="col">Startup</th><th scope="col">Block</th><th scope="col">On hit</th></tr></thead><tbody id="frame-results"><tr><td><code>1</code> Jab</td><td><span>i10</span></td><td><span>+1</span></td><td><span>+8</span></td></tr><tr><td><code>d/f+1</code> Front Low Left Punch</td><td><span>i13</span></td><td><span>-1</span></td><td><span>+5</span></td></tr><tr><td><code>d/f+2</code> Dragon Raise</td><td><span>i15~</span><wbr><span>16</span></td><td><span>-7</span></td><td><span>+34a </span><wbr><span>(+24)</span></td></tr><tr><td><code>d+4</code> Low Kick</td><td><span>i15</span></td><td><span>-11</span></td><td><span>+0</span></td></tr><tr><td><code>b+1</code> Rear Hand Punch</td><td><span>i14</span></td><td><span>-9</span></td><td><span>+2</span></td></tr></tbody></table><p>Startup counts frames to the first impact. On block or hit, a positive number means you can act first. A negative number gives your opponent the advantage.</p></section>
 <section class="tipsPage">
   <header>
     <h2>Marshall Law<small>Practical guide</small></h2>
-    <div class="sub">Combos from Wavu Wiki (current page) · gameplay notes from TekkenDocs Season 2 Law Guide by Landon D</div>
+    <div class="sub">Combos from Wavu Wiki · gameplay notes from TekkenDocs Season 2 Law Guide by Landon D</div>
   </header>
   <div class="tipsLead">Game plan: close-range pressure and rhythm control. Use jabs, d/f+1, Dragon Hammer and low kicks to make the opponent press a button, then cash in with d/f+2, counter hits and the Dragon Charge branches.</div>
 
@@ -1477,7 +1586,7 @@ html.dark footer { color: #98a4b1; }
   </div>
 
   <div class="tpFull">
-    <h2>Combos</h2>
+    <h2 id="combos">Combos</h2>
     <table class="cb">
       <tr><th style="width:225px">Starter</th><th>Route (T!=tornado · ~F=hold forward · →=next move)</th></tr>
       <tr><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-dir df"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-txt">/</span><span class="tk-dir uf"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-txt">/</span><span class="tk-state">WS</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-txt">/</span><span class="tk-tbang">CH</span><span class="tk-dir f"></span><span class="tk-sep">+</span><span class="tk-b"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i></span></span></span><span class="cmd-txt">d/f+2 / u/f+4 / WS 2 / CH f+1+2</span></td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep">›</span><span class="tk-dir u"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i class="on">3</i><i>4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-dir df"></span><span class="tk-sep">+</span><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-dir f"></span><span class="tk-dir f hold"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-b"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-tbang">T!</span><span class="tk-sep tk-arw">→</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i>2</i><i class="on">3</i><i>4</i></span><span class="tk-sep">~</span><span class="tk-dir f hold"></span><span class="tk-sep tk-arw">→</span><span class="tk-state">DSS</span><span class="tk-dir f"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span></span></span><span class="cmd-txt">4,u+3 → d/f+1,2 → f,F+4 → 1+2 T! → 4,3~F → DSS f+4</span></td></tr>
@@ -1490,7 +1599,7 @@ html.dark footer { color: #98a4b1; }
 
   <table class="lt"><tbody><tr>
     <td class="ltc" style="width:50%">
-      <h2>Punishers</h2>
+      <h2 id="punishers">Punishers</h2>
       <table>
         <tr><th>Frames</th><th>Input</th><th>Notes</th></tr>
         <tr><td>Standing 10f</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span></span></span><span class="cmd-txt">1,1,2</span></td><td>The standard punish, and it goes into Dragon Charge.</td></tr>
@@ -1563,24 +1672,29 @@ html.dark footer { color: #98a4b1; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b712855303a44c2ab09217bf6703fe1"}'></script><!-- End Cloudflare Web Analytics -->
-<script id="back-nav-script">/* ---- back navigation: character page -> hub -------------------------
-   Shared verbatim by both page families (36 generator pages via
-   build_season2.py, 5 legacy pipeline pages via patch_legacy_back_nav.py).
-   Nothing here is required for the breadcrumb to work -- that is a plain
-   <a>, and the reveal bar stays parked off-screen when this never runs.
-   ------------------------------------------------------------------- */
+<script id="back-nav-script">/* Shared by generated and legacy character pages. */
 (() => {
   const HOME = 'index.html';
+  const sections = new Set([
+    'top', 'throws', 'attacks', 'stances', 'frame-data',
+    'heat', 'ten-strings', 'combos', 'punishers',
+  ]);
+
+  // Only carry shared section IDs across translations. Keep the links
+  // relative, including when the user copies one or opens it in a new tab.
+  function syncSection() {
+    const id = location.hash.slice(1);
+    const shared = sections.has(id) || /^stance-\d+$/.test(id);
+    const hash = shared && document.getElementById(id) ? location.hash : '';
+    document.querySelectorAll('.lcseg a[hreflang]').forEach((link) => {
+      const path = link.getAttribute('href').split('#')[0];
+      link.setAttribute('href', path + hash);
+    });
+  }
 
   // Only when the visitor actually arrived from the hub: going back instead of
   // navigating restores its scroll position and search term. A fresh visit
   // (bookmark, search result, shared link) still needs a real navigation.
-  //
-  // Any same-origin index.html counts, not just one in this page's own
-  // directory. The site has exactly three and they are all hubs, and the five
-  // Simplified-only pipeline pages are reached from /en/ and /zh-Hant/ as
-  // ../name.html -- requiring the same directory sent those visitors back to
-  // the Simplified hub, losing both their language and their scroll position.
   function cameFromHub() {
     if (!document.referrer) return false;
     let referrer;
@@ -1590,16 +1704,26 @@ html.dark footer { color: #98a4b1; }
       return false;
     }
     if (referrer.origin !== location.origin) return false;
-    const leaf = referrer.pathname.slice(referrer.pathname.lastIndexOf('/') + 1);
-    return leaf === '' || leaf === HOME;
+    const directory = new URL('./', location.href).pathname;
+    return referrer.pathname === directory || referrer.pathname === directory + HOME;
   }
 
+  // A fragment jump adds a history entry on this same page. Once that has
+  // happened, even clearing the hash cannot guarantee Back leads to the hub.
+  let useBack = !location.hash && cameFromHub();
+  if (location.hash) syncSection();
+  addEventListener('hashchange', () => {
+    useBack = false;
+    syncSection();
+  });
+
   document.querySelectorAll('[data-home]').forEach((link) => {
+    if (location.protocol === 'file:') link.setAttribute('href', HOME);
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
       // never hijack open-in-new-tab / new-window
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (history.length < 2 || !cameFromHub()) return;
+      if (!useBack || location.hash || history.length < 2) return;
       event.preventDefault();
       history.back();
     });
@@ -1669,6 +1793,88 @@ html.dark footer { color: #98a4b1; }
   Object.entries(columnButtons).forEach(([mode, id]) => {
     document.getElementById(id).addEventListener('click', () => setColumns(mode));
   });
+
+  const guide = document.getElementById('frame-data');
+  if (!guide) return;
+  const search = guide.querySelector('input');
+  const status = guide.querySelector('[role="status"]');
+  const sampleLabel = status.textContent;
+  const results = document.getElementById('frame-results');
+  const examples = Array.from(results.children);
+  const allFrames = guide.querySelector('a[href="#attacks"]');
+  allFrames.hidden = search.hidden = false;
+  allFrames.addEventListener('click', (event) => {
+    if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      setColumns('fd');
+    }
+  });
+
+  // Index only on first use. The cells are the source for both the samples
+  // and live results. Counter hit is a different value from a normal hit.
+  let moves;
+  function value(cell) {
+    const copy = cell.cloneNode(true);
+    copy.querySelectorAll('.tag,.adl,.adch').forEach(node => node.remove());
+    return copy.textContent.trim();
+  }
+  function normalized(text) {
+    return text.replace(/([du])\/([fb])/gi, '$1$2').replace(/\s+/g, '');
+  }
+  function readMoves() {
+    // Kunimitsu's Heat summary lists several commands in one row. It has no
+    // startup cell and is not a move, unlike an attack with a printed dash.
+    const unique = new Map();
+    for (const block of document.querySelectorAll('td.fr ~ td.blk')) {
+      const row = block.parentElement;
+      const cmd = row.querySelector('.cmd-txt') || row.querySelector('td.cmd');
+      const input = value(cmd);
+      const name = value(row.querySelector('td.name'));
+      const hit = row.querySelector('td.ohit');
+      const stats = [value(row.querySelector('td.fr')), block.title || value(block), hit.title || value(hit)];
+      // Heat and stance tables can repeat the exact same attack.
+      unique.set(JSON.stringify([input, name, ...stats]), {
+        input, name, stats, key: normalized(input), label: normalized(name).toLowerCase(),
+      });
+    }
+    return Array.from(unique.values());
+  }
+  function resultRow(move) {
+    const row = document.createElement('tr');
+    const command = document.createElement('code');
+    command.textContent = move.input;
+    row.insertCell().append(command, ' ', move.name);
+    move.stats.forEach(stat => {
+      const cell = row.insertCell();
+      for (const part of stat.split(/(?<=[~/ ])/)) {
+        if (cell.firstChild) cell.appendChild(document.createElement('wbr'));
+        const token = document.createElement('span');
+        token.textContent = part;
+        cell.appendChild(token);
+      }
+    });
+    return row;
+  }
+  function find() {
+    const key = normalized(search.value);
+    if (!key) {
+      status.textContent = sampleLabel;
+      results.replaceChildren(...examples);
+      return;
+    }
+    if (!moves) moves = readMoves();
+    const query = key.toLowerCase();
+    const matches = moves.filter(move =>
+      move.key.toLowerCase().includes(query) || move.label.includes(query)
+    );
+    // Preserve the distinction between tapping and holding a direction.
+    const rank = move => move.key === key || move.label === query ? 0
+      : move.key.startsWith(key) || move.label.startsWith(query) ? 1 : 2;
+    matches.sort((a, b) => rank(a) - rank(b));
+    status.textContent = status.dataset.matches + ' · ' + matches.length;
+    results.replaceChildren(...matches.map(resultRow));
+  }
+  search.addEventListener('input', find);
+  window.addEventListener('pageshow', () => { if (search.value) find(); });
 })();
 (() => {
   // what a lit cell of a button grid is labelled with: Tekken's 1-4, or the

@@ -6,7 +6,7 @@
 
 **高质量中文招式名 · 图形化四键映射 · 三种记法一键切换**
 
-[**进入全角色出招表 →**](https://tekken8movelist.github.io/)
+[**简体中文出招表**](https://tekken8movelist.github.io/) · [**繁體中文招式表**](https://tekken8movelist.github.io/zh-Hant/) · [**English move lists**](https://tekken8movelist.github.io/en/)
 
 <sub>当前已发布 43 份角色出招表</sub>
 
@@ -33,6 +33,8 @@
 
 无需安装，手机与桌面浏览器都能直接打开；深浅主题与记法偏好会跨角色保留。
 
+点角色页顶部的「帧数表」，输入招式名或指令，即可对照发生帧、被防和命中帧差。[试查金的帧数表](https://tekken8movelist.github.io/king_tk8_movelist.html#frame-data)，`df+2` 和 `d/f+2` 都能匹配。也可以直接跳到[三岛一八的架势](https://tekken8movelist.github.io/kazuya_tk8_movelist.html#stances)或[小罗杰的连招](https://tekken8movelist.github.io/rogerjr_tk8_movelist.html#combos)。
+
 <div align="center">
 
 [**选择你的角色 →**](https://tekken8movelist.github.io/)
@@ -53,9 +55,11 @@ pwsh -File tools\validate_season2.ps1
 
 ## English
 
-A Chinese-first TEKKEN 8 reference built for fast practice: 43 published character pages, contextual Chinese move-name translations, graphical four-button input maps, switchable numbered, number-free, and standard text notation, button maps that can be labelled with PS5 or Xbox controller buttons, plus frame data, throws, stances, Heat moves, and sample combos.
+Find moves, throws, stances, Heat moves and combos for 43 TEKKEN 8 fighters in English, Simplified Chinese or Traditional Chinese. Switch between button diagrams and text notation, or show the default PS5 and Xbox buttons.
 
-[**Open the live movelist →**](https://tekken8movelist.github.io/)
+Search [King’s frame data](https://tekken8movelist.github.io/en/king_tk8_movelist.html#frame-data) by attack name or command. Try `df+2` or `d/f+2` to compare startup and frame advantage on block and hit. You can also jump straight to [Kazuya’s stances](https://tekken8movelist.github.io/en/kazuya_tk8_movelist.html#stances) or [Roger Jr.’s combos](https://tekken8movelist.github.io/en/rogerjr_tk8_movelist.html#combos).
+
+[**Open the English move lists →**](https://tekken8movelist.github.io/en/)
 
 ## 来源与声明 / Credits
 

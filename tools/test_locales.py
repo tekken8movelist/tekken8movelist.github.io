@@ -15,10 +15,12 @@ from locales import (  # noqa: E402
     LOCALES,
     PUBLIC_ROOT,
     alternate_links,
+    alternate_urls,
     asset_href,
     page_href,
     public_url,
     strings,
+    with_alternate_links,
 )
 from zh_hant import simplified_only_codepoints  # noqa: E402
 
@@ -94,16 +96,54 @@ class PathTests(unittest.TestCase):
         self.assertEqual(public_url("hans", "index.html"), PUBLIC_ROOT)
         self.assertEqual(public_url("en", "index.html"), f"{PUBLIC_ROOT}en/")
 
-    def test_alternate_block_covers_three_locales_plus_x_default(self) -> None:
-        block = alternate_links(PAGE)
-        self.assertEqual(block.count("<link rel=\"alternate\""), len(LOCALES) + 1)
-        for meta in LOCALES.values():
-            self.assertIn(f'hreflang="{meta["hreflang"]}"', block)
-        self.assertIn(
-            '<link rel="alternate" hreflang="x-default" '
-            f'href="{PUBLIC_ROOT}{PAGE}">',
-            block,
+    def test_alternates_target_taiwan_and_fall_back_to_english(self) -> None:
+        for name, suffix in ((PAGE, PAGE), ("index.html", "")):
+            with self.subTest(page=name):
+                expected = {
+                    "zh-Hans": f"{PUBLIC_ROOT}{suffix}",
+                    "zh-Hant": f"{PUBLIC_ROOT}zh-Hant/{suffix}",
+                    "zh-TW": f"{PUBLIC_ROOT}zh-Hant/{suffix}",
+                    "en": f"{PUBLIC_ROOT}en/{suffix}",
+                    "x-default": f"{PUBLIC_ROOT}en/{suffix}",
+                }
+                self.assertCountEqual(
+                    alternate_links(name).splitlines(),
+                    [f'<link rel="alternate" hreflang="{lang}" href="{target}">'
+                     for lang, target in expected.items()],
+                )
+
+    def test_incomplete_groups_never_advertise_an_unbuilt_translation(self) -> None:
+        source = public_url("hans", PAGE)
+        traditional = public_url("hant", PAGE)
+        english = public_url("en", PAGE)
+        self.assertEqual(
+            alternate_urls(PAGE, ["hans", "hant"]),
+            {"zh-Hans": source, "zh-Hant": traditional,
+             "zh-TW": traditional, "x-default": source},
         )
+        self.assertEqual(
+            alternate_urls(PAGE, ["hans", "en"]),
+            {"zh-Hans": source, "en": english, "x-default": english},
+        )
+        self.assertEqual(
+            alternate_urls(PAGE, ["hans"]),
+            {"zh-Hans": source, "x-default": source},
+        )
+
+    def test_refresh_alternates_replaces_old_blocks_and_preserves_navigation(self) -> None:
+        canonical = f'<link rel="canonical" href="{PUBLIC_ROOT}{PAGE}">'
+        old = f'<link rel="alternate" hreflang="x-default" href="{PUBLIC_ROOT}{PAGE}">'
+        nav = f'<a href="en/{PAGE}" hreflang="en">EN</a>'
+        markup = f"<head>{canonical}\n{old}\n{old}</head><body>{nav}</body>"
+        refreshed = with_alternate_links(markup, "hans", PAGE)
+        self.assertEqual(
+            refreshed, f"<head>{canonical}\n{alternate_links(PAGE)}</head><body>{nav}</body>"
+        )
+        self.assertEqual(with_alternate_links(refreshed, "hans", PAGE), refreshed)
+        with self.assertRaises(ValueError):
+            with_alternate_links(markup, "en", PAGE)
+        with self.assertRaises(ValueError):
+            with_alternate_links(markup + canonical, "hans", PAGE)
 
 
 class VocabularyTests(unittest.TestCase):
@@ -155,7 +195,7 @@ class VocabularyTests(unittest.TestCase):
         s = strings("hans")
         self.assertEqual(s["crumb"], "全角色出招表")
         self.assertEqual(s["crumbShort"], "全角色")
-        self.assertEqual(s["crumbAria"], "返回全角色选择")
+        self.assertEqual(s["crumbAria"], "返回全角色出招表")
         self.assertEqual(s["quickNav"], "快速导航")
         self.assertEqual(s["themeLabel"], "主题")
         self.assertEqual(s["themeDark"], "夜间")

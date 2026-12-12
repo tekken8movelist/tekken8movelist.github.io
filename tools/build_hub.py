@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from html import escape
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -25,8 +26,10 @@ from hub_i18n import (  # noqa: E402
     COUNT_LINE,
     GROUP_HEADINGS,
     HUB,
-    HUB_STRINGS,
+    LANGUAGE_GROUP,
     SITE,
+    hub_strings,
+    label_portraits,
     locale_control,
     with_alternates,
 )
@@ -51,14 +54,14 @@ def replace_once(markup: str, pattern: str, replacement: str, what: str) -> str:
     A silent no-op here is the failure mode that matters: the derived hub would
     ship with a Simplified string in it and nothing would say so.
     """
-    updated, count = re.subn(pattern, lambda _: replacement, markup, count=1, flags=re.S)
+    updated, count = re.subn(pattern, lambda _: replacement, markup, flags=re.S)
     if count != 1:
         raise SystemExit(f"hub: {what} matched {count} times, expected 1")
     return updated
 
 
 def swap_copy(markup: str, locale: str) -> str:
-    s = {key: value[locale] for key, value in HUB_STRINGS.items()}
+    s = hub_strings(markup, locale)
     markup = replace_once(markup, r"(?<=<h1>).*?(?=</h1>)", s["hubTitle"], "h1")
     markup = replace_once(
         markup, r'(?<=<p class="sub">).*?(?=</p>)', s["hubSub"], "sub"
@@ -78,6 +81,12 @@ def swap_copy(markup: str, locale: str) -> str:
         r'(?<=<input id="q" type="search" placeholder=")[^"]*(?=")',
         s["searchPlaceholder"],
         "search placeholder",
+    )
+    markup = replace_once(
+        markup,
+        r'(?<=aria-label=")搜索角色 · 中文名 / English(?=")',
+        s["searchPlaceholder"],
+        "search accessible name",
     )
     markup = replace_once(
         markup, r'(?<=<span class="cap">).*?(?=</span>)', s["demoCap"], "demo caption"
@@ -100,29 +109,29 @@ def swap_copy(markup: str, locale: str) -> str:
     markup = replace_once(
         markup, r'(?<=<footer aria-label=")[^"]*(?=")', s["footerAria"], "footer aria"
     )
-    # the disclaimer wraps two links; swap the text around them and leave the
-    # anchors exactly as authored
+    # Stop at the first tag. A wildcard matches across paragraphs and lets
+    # the Bandai lead-in erase the previous Wavu attribution.
     markup = replace_once(
         markup,
-        r'(?<=<p class="footer-copy">).*?(?=<a href="https://wavu\.wiki/")',
+        r'(?<=<p class="footer-copy">)[^<]*(?=<a href="https://wavu\.wiki/")',
         s["footerSource"],
         "source lead-in",
     )
     markup = replace_once(
         markup,
-        r'(?<=>Wavu Wiki</a>).*?(?=</p>)',
+        r'(?<=>Wavu Wiki</a>)[^<]*(?=</p>)',
         s["footerSourceTail"],
         "source tail",
     )
     markup = replace_once(
         markup,
-        r'(?<=<p class="footer-copy">).*?(?=<a href="https://www\.bandainamcoent\.com)',
+        r'(?<=<p class="footer-copy">)[^<]*(?=<a href="https://www\.bandainamcoent\.com)',
         s["footerFan"],
         "fan lead-in",
     )
     markup = replace_once(
         markup,
-        r'(?<=Bandai Namco Entertainment Inc\.</a>).*?(?=</p>)',
+        r'(?<=Bandai Namco Entertainment Inc\.</a>)[^<]*(?=</p>)',
         s["footerFanTail"],
         "fan tail",
     )
@@ -167,28 +176,14 @@ def swap_copy(markup: str, locale: str) -> str:
 
 def swap_counts(markup: str, locale: str) -> str:
     """The count line and every group heading."""
-    numbers = re.search(
-        r'<span class="cnt" id="cnt">(\d+)[^<]*?(\d+)[^<]*</span>', markup
-    )
-    if not numbers:
-        raise SystemExit("hub: count line not found")
+    pages = markup.count('<a class="card"')
     markup = replace_once(
         markup,
-        r'(?<=<span class="cnt" id="cnt">).*?(?=</span>)',
+        r'(?<=<span class="cnt" id="cnt" aria-live="polite">)[^<]*(?=</span>)',
         COUNT_LINE[locale].format(
-            pages=numbers.group(1), fighters=numbers.group(2)
+            pages=pages, fighters=pages + markup.count('<div class="card soon"')
         ),
         "count line",
-    )
-
-    # the script restores the same line when the search box is cleared
-    markup = replace_once(
-        markup,
-        r"(?<=: ')(\d+)[^']*?(\d+)[^']*(?=';)",
-        COUNT_LINE[locale].format(
-            pages=numbers.group(1), fighters=numbers.group(2)
-        ),
-        "count line reset",
     )
 
     def heading(match: re.Match[str]) -> str:
@@ -202,13 +197,13 @@ def swap_counts(markup: str, locale: str) -> str:
             raise SystemExit(f"hub: no count in {count!r}")
         return (
             f'<div class="ghead"><span class="gk">{new_kicker}</span>'
-            f'<span class="gt">{new_title}</span><span class="sp"></span>'
+            f'<h2 class="gt">{new_title}</h2><span class="sp"></span>'
             f'<span class="gc">{count_template.format(n=number.group(0))}</span></div>'
         )
 
     return re.sub(
         r'<div class="ghead"><span class="gk">(?P<k>[^<]*)</span>'
-        r'<span class="gt">(?P<t>[^<]*)</span><span class="sp"></span>'
+        r'<h2 class="gt">(?P<t>[^<]*)</h2><span class="sp"></span>'
         r'<span class="gc">(?P<c>[^<]*)</span></div>',
         heading,
         markup,
@@ -237,20 +232,14 @@ def swap_card_names(markup: str, locale: str) -> str:
     )
 
 
-SOON_LABEL = re.compile(r'(<span class="(?:p|soonpill)">)即将上线(</span>)')
-
-
 def swap_soon_labels(markup: str, locale: str) -> str:
-    """"Coming soon" on the unreleased S3 cards.
-
-    Twice per card -- once over the portrait, once on the plate -- so this is
-    the one copy slot that legitimately matches more than once. The expected
-    count follows the placeholder cards actually on the page, so releasing a
-    character (turning its `card soon` div into a link) needs no edit here.
-    """
-    label = HUB_STRINGS["soonLabel"][locale]
-    expected = 2 * markup.count('<div class="card soon"')
-    markup, count = SOON_LABEL.subn(rf"\g<1>{label}\g<2>", markup)
+    """Only a fighter with a published release window gets a date."""
+    s = hub_strings(markup, locale)
+    markup, count = re.subn(
+        r'(?<=<span class="p" data-release="yujiro">)[^<]*(?=</span>)',
+        s["yujiroRelease"], markup,
+    )
+    expected = markup.count('<div class="card soon"')
     if count != expected:
         raise SystemExit(f"hub: soon label matched {count} times, expected {expected}")
     return markup
@@ -258,11 +247,12 @@ def swap_soon_labels(markup: str, locale: str) -> str:
 
 def swap_head(markup: str, locale: str) -> str:
     meta = LOCALES[locale]
+    s = hub_strings(markup, locale)
     markup = replace_once(
         markup, r'(?<=<html lang=")[^"]*(?=")', meta["lang"], "html lang"
     )
     markup = replace_once(
-        markup, r"(?<=<title>).*?(?=</title>)", HUB_STRINGS["pageTitle"][locale],
+        markup, r"(?<=<title>).*?(?=</title>)", escape(s["pageTitle"]),
         "title",
     )
     markup = replace_once(
@@ -284,7 +274,6 @@ def swap_head(markup: str, locale: str) -> str:
         "og:url",
     )
     # everything else in the head that carries copy rather than a URL
-    s = {key: value[locale] for key, value in HUB_STRINGS.items()}
     for pattern, value, what in (
         (r'(?<=<meta name="description" content=")[^"]*(?=")',
          s["metaDescription"], "meta description"),
@@ -299,7 +288,7 @@ def swap_head(markup: str, locale: str) -> str:
         (r'(?<=<meta name="twitter:description" content=")[^"]*(?=")',
          s["shareDescription"], "twitter:description"),
     ):
-        markup = replace_once(markup, pattern, value, what)
+        markup = replace_once(markup, pattern, escape(value), what)
     # og:site_name is NOT swapped, and the WebSite node keeps its name and
     # its root URL: they name the site, which is one site at the root of the
     # host whatever language this hub is in. The derived hubs used to rewrite
@@ -364,13 +353,14 @@ def derive(markup: str, locale: str) -> str:
     markup = swap_copy(markup, locale)
     markup = swap_counts(markup, locale)
     markup = swap_card_names(markup, locale)
+    markup = label_portraits(markup, locale)
     markup = swap_soon_labels(markup, locale)
     markup = swap_paths(markup, locale)
     markup = retarget_missing_pages(markup, locale)
     # the language control has to point back out of this tree
     markup = replace_once(
         markup,
-        r'<div class="grp"><span class="lbl">语言</span>.*?</span></div>',
+        LANGUAGE_GROUP.pattern,
         locale_control(locale),
         "language control",
     )

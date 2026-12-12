@@ -49,12 +49,12 @@ from frame_advantage import (  # noqa: E402
 from locales import (  # noqa: E402
     DEFAULT_LOCALE,
     LOCALES,
-    PUBLIC_ROOT,
-    alternate_links,
     page_href,
     strings,
+    with_alternate_links,
 )
 from official_profile_zh import localized_profile  # noqa: E402
+from move_guide import legacy_targets, strip_guide, with_guide  # noqa: E402
 from pipeline import CONFIG as PIPELINE_CONFIG  # noqa: E402
 from pipeline import candidates  # noqa: E402
 from pad_labels import pad_legend, pad_switch  # noqa: E402
@@ -205,7 +205,7 @@ def locale_control(filename: str, current: str = DEFAULT_LOCALE) -> str:
     available = built_locales(filename)
     items = []
     for code, meta in LOCALES.items():
-        label = escape(meta["short"])
+        label = escape(meta["endonym"] if code == "en" else meta["short"])
         if code == current:
             items.append(f'<span aria-current="true">{label}</span>')
         elif code in available:
@@ -258,13 +258,14 @@ def build_header(key: str, block: str, slug: str) -> tuple[str, str]:
     )
     bio = f'<dl class="hdrbio">{rows}</dl>' if rows else ""
 
+    s = strings(DEFAULT_LOCALE)
     header = (
         f'<div class="hero"><img src="avatars/{slug}.webp" '
         f'alt="{escape(display, quote=True)} · 飞白轮廓角色像" decoding="async"></div>\n'
         '  <div class="hdrmain">\n'
         '    <div class="hdrtop">\n'
-        '      <a class="home" href="index.html" data-home aria-label="返回全角色选择">'
-        '<span aria-hidden="true">←</span>全角色出招表</a>\n'
+        f'      <a class="home" href="./" data-home aria-label="{escape(s["crumbAria"])}">'
+        f'<span aria-hidden="true">←</span>{escape(s["crumb"])}</a>\n'
         f"      {locale_control(LEGACY_PAGES[key])}\n"
         "    </div>\n"
         '    <div class="hdrtop hdrtop2">\n'
@@ -297,10 +298,11 @@ def build_legend(key: str) -> str:
 
 
 def reveal_bar(display: str, canonical: str) -> str:
+    s = strings(DEFAULT_LOCALE)
     return (
-        '<nav class="revealbar" aria-label="快速导航">'
-        '<a href="index.html" data-home aria-label="返回全角色选择">'
-        '<span aria-hidden="true">←</span> 全角色</a>'
+        f'<nav class="revealbar" aria-label="{escape(s["quickNav"])}">'
+        f'<a href="./" data-home aria-label="{escape(s["crumbAria"])}">'
+        f'<span aria-hidden="true">←</span> {escape(s["crumbShort"])}</a>'
         f"<b>{display}<small>{canonical}</small></b></nav>\n"
     )
 
@@ -406,6 +408,11 @@ def add_frame_columns(key: str, text: str) -> str:
 
 
 def patch(key: str, text: str, css: str, script: str) -> str:
+    text = strip_guide(text)
+    # The original Wavu snapshots are not guaranteed to match the latest patch.
+    text = text.replace("连招 (Wavu 现版本)", "连招 (Wavu)")
+    text = text.replace("连招依据 Wavu Wiki (现行版本)", "连招依据 Wavu Wiki")
+    text = text.replace("连招依据 Wavu Wiki 当前页面", "连招依据 Wavu Wiki")
     slug = LEGACY_PAGES[key].removesuffix("_tk8_movelist.html")
 
     match = HEADER_BLOCK.search(text)
@@ -421,30 +428,22 @@ def patch(key: str, text: str, css: str, script: str) -> str:
         + text[match.end() :]
     )
 
-    # now that these pages have a Traditional twin, tell crawlers about it
-    if 'rel="alternate"' not in text:
-        canonical_link = (
-            f'<link rel="canonical" href="{PUBLIC_ROOT}{LEGACY_PAGES[key]}">'
-        )
-        if canonical_link not in text:
-            raise ValueError(f"{key}: canonical link not found")
-        text = text.replace(
-            canonical_link,
-            canonical_link + "\n" + alternate_links(LEGACY_PAGES[key]),
-            1,
-        )
+    text = with_alternate_links(text, DEFAULT_LOCALE, LEGACY_PAGES[key])
 
     legend = LEGEND.search(text)
     if not legend:
         raise ValueError(f"{key}: notation legend not found")
     text = text[: legend.start()] + build_legend(key) + text[legend.end() :]
 
-    # the reveal bar sits before the header, matching the tab order it has once
-    # revealed
-    if 'class="revealbar"' not in text:
-        opening = "<body>\n"
-        index = text.index(opening) + len(opening)
-        text = text[:index] + reveal_bar(display, canonical) + text[index:]
+    # Refresh the existing bar as well as inserting it on unpatched pages.
+    text, bars = re.subn(
+        r'(<body>\n)(?:<nav class="revealbar"[^>]*>.*?</nav>\n)?(?=\s*<header id="top">)',
+        lambda m: m.group(1) + reveal_bar(display, canonical),
+        text,
+        flags=re.S,
+    )
+    if bars != 1:
+        raise ValueError(f"{key}: expected one location for the reveal bar")
 
     # the intro paragraph now belongs to the footer, as on the generator pages
     if intro_html and 'class="page-intro"' not in text:
@@ -469,7 +468,7 @@ def patch(key: str, text: str, css: str, script: str) -> str:
             + "\n</main>" + text[section_end:]
         )
 
-    text = add_frame_columns(key, text)
+    text = with_guide(legacy_targets(add_frame_columns(key, text)), DEFAULT_LOCALE)
 
     # the one site name and the favicon, as on every generator page
     text = with_icon_links(with_site_name(text))

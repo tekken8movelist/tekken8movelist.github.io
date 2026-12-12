@@ -21,10 +21,15 @@ column to every table below, and the generator picks it up.
 
 from __future__ import annotations
 
+import re
 from collections import OrderedDict
+from collections.abc import Collection
 
 PUBLIC_ROOT = "https://tekken8movelist.github.io/"
+# Simplified owns the existing root URLs. Search can fall back to a different
+# language without changing any URL or redirecting visitors.
 DEFAULT_LOCALE = "hans"
+SEARCH_FALLBACK_LOCALE = "en"
 
 
 LOCALES = OrderedDict(
@@ -211,7 +216,18 @@ STRINGS: dict[str, dict[str, object]] = {
         # --- navigation and the title band ---
         "crumb": "全角色出招表",
         "crumbShort": "全角色",
-        "crumbAria": "返回全角色选择",
+        "crumbAria": "返回全角色出招表",
+        "sectionNav": "本页导航",
+        "frameData": "帧数表",
+        "frameStartup": "发生",
+        "frameHeading": "{display}帧数表",
+        "frameSearch": "搜索打击技名称或指令",
+        "frameSample": "常用指令示例",
+        "frameMatches": "匹配招式",
+        "frameAll": "查看打击技帧数",
+        "frameNote": "发生为首击帧数。被防、命中后的帧差为正时你先行动，为负时对手先行动。",
+        "jumpHeat": "热能",
+        "jumpPunish": "确反",
         "quickNav": "快速导航",
         "localeAria": "语言 / Language",
         "languageLabel": "语言",
@@ -350,13 +366,14 @@ STRINGS: dict[str, dict[str, object]] = {
         # to 160 characters. Bing flags anything under ~100 as too short, and
         # the old one-line template claimed punish data no table carries.
         "descLead": (
-            "{display}（{canonical}）《铁拳8》中文出招表：{moves} 招指令与图形化按键，"
-            "逐招发生帧、判定与伤害"
+            "{display}（{canonical}）《铁拳8》中文出招表：{moves} 招，支持 PS5 与 Xbox 键位。"
+            "按招式名或指令查发生帧、被防和命中帧差，另有伤害与判定"
         ),
         "descThrows": "，投技挣脱键",
         "descStances": "，架势：{value}",
         "descHeat": "，热能技",
         "descTen": "，十连技",
+        "descCombo": "，1 条 Wavu 连招",
         "descCombos": "，{count} 条 Wavu 连招",
         "descClose": "。",
         "descTail": "TEKKEN 8 {canonical} move list & frame data.",
@@ -365,8 +382,8 @@ STRINGS: dict[str, dict[str, object]] = {
         "breadcrumbPageTemplate": "{display}出招表",
         "introPrimaryTemplate": (
             "本页收录《铁拳8》（TEKKEN 8）{display}（{canonical}）"
-            "的完整出招表与帧数表（frame data），并整理进阶连招与实战技巧，"
-            "供对局间隙快速查阅。"
+            "的 {moves} 招和 {count} 条连招。可切换数字、PS5 和 Xbox 键位，"
+            "按招式名或指令查打击技的发生帧、被防和命中帧差。"
         ),
         "introSecondaryTemplate": (
             "The complete TEKKEN 8 {canonical} move list — "
@@ -388,7 +405,18 @@ STRINGS: dict[str, dict[str, object]] = {
         "locale": "hant",
         "crumb": "全角色出招表",
         "crumbShort": "全角色",
-        "crumbAria": "返回全角色選擇",
+        "crumbAria": "返回全角色出招表",
+        "sectionNav": "本頁導覽",
+        "frameData": "幀數表",
+        "frameStartup": "發生",
+        "frameHeading": "{display}幀數表",
+        "frameSearch": "搜尋打擊技名稱或指令",
+        "frameSample": "常用指令範例",
+        "frameMatches": "符合的招式",
+        "frameAll": "查看打擊技幀數",
+        "frameNote": "發生為首擊幀數。被防、命中後的幀差為正時你先行動，為負時對手先行動。",
+        "jumpHeat": "熱能",
+        "jumpPunish": "確反",
         "quickNav": "快速導航",
         "localeAria": "語言 / Language",
         "languageLabel": "語言",
@@ -512,13 +540,14 @@ STRINGS: dict[str, dict[str, object]] = {
         "legendTornado": "迴旋",
         "titleTemplate": "鐵拳8 {display}（{canonical}）出招表・招式表 | TEKKEN 8 {canonical} Move List",
         "descLead": (
-            "{display}（{canonical}）《鐵拳8》中文出招表：{moves} 招指令與圖形化按鍵，"
-            "逐招發生幀、判定與傷害"
+            "{display}（{canonical}）《鐵拳8》繁體中文出招表：{moves} 招，支援 PS5 與 Xbox 按鍵。"
+            "依招式名稱或指令查發生幀、被防與命中幀差，另有傷害與判定"
         ),
         "descThrows": "，投技掙脫鍵",
         "descStances": "，架勢：{value}",
         "descHeat": "，熱能技",
         "descTen": "，十連技",
+        "descCombo": "，1 條 Wavu 連招",
         "descCombos": "，{count} 條 Wavu 連招",
         "descClose": "。",
         "descTail": "TEKKEN 8 {canonical} move list & frame data.",
@@ -527,8 +556,8 @@ STRINGS: dict[str, dict[str, object]] = {
         "breadcrumbPageTemplate": "{display}出招表",
         "introPrimaryTemplate": (
             "本頁收錄《鐵拳8》（TEKKEN 8）{display}（{canonical}）"
-            "的完整出招表與幀數表（frame data），並整理進階連招與實戰技巧，"
-            "供對局間隙快速查閱。"
+            "的 {moves} 招與 {count} 條連招。可切換數字、PS5 與 Xbox 按鍵，"
+            "依招式名稱或指令查打擊技的發生幀、被防與命中幀差。"
         ),
         "introSecondaryTemplate": (
             "The complete TEKKEN 8 {canonical} move list — "
@@ -550,7 +579,18 @@ STRINGS: dict[str, dict[str, object]] = {
         "locale": "en",
         "crumb": "All fighters",
         "crumbShort": "All fighters",
-        "crumbAria": "Back to the fighter list",
+        "crumbAria": "All fighters",
+        "sectionNav": "Move list sections",
+        "frameData": "Frame data",
+        "frameStartup": "Startup",
+        "frameHeading": "{display} frame data",
+        "frameSearch": "Search attacks by name or input",
+        "frameSample": "Sample inputs",
+        "frameMatches": "Matching moves",
+        "frameAll": "All attack frames",
+        "frameNote": "Startup counts frames to the first impact. On block or hit, a positive number means you can act first. A negative number gives your opponent the advantage.",
+        "jumpHeat": "Heat",
+        "jumpPunish": "Punishers",
         "quickNav": "Quick navigation",
         "localeAria": "Language",
         "languageLabel": "Language",
@@ -644,10 +684,8 @@ STRINGS: dict[str, dict[str, object]] = {
             "in to fill the gap."
         ),
         "comboNote": (
-            "Only the {count} routes Wavu's combo page actually lists. Wavu's "
-            "own notation and damage annotations are unchanged (a bracketed "
-            "number is that hit's damage, e.g. [25]); placeholder content is "
-            "stripped and nothing unsourced is added."
+            "Combo routes from Wavu Wiki ({count}). Follow the inputs from left "
+            "to right. A number in brackets, such as [25], gives that hit's damage."
         ),
         "legendJudgementLabel": "Hit level",
         "legendJudgement": (
@@ -667,8 +705,8 @@ STRINGS: dict[str, dict[str, object]] = {
             "w = wall crush　( ) = frame they can tech　"
             "capitals = stance or state</span>"
         ),
-        "legendCount": "{moves} source records / {visible} listed moves / {frames} with startup{collapsed}",
-        "legendCollapsed": "; the 10-hit string's {count} progressive source cards are merged into whole moves",
+        "legendCount": "{visible} listed moves · {frames} of {moves} source records have startup data{collapsed}",
+        "legendCollapsed": " · {count} partial 10-hit records grouped into full strings",
         "legendKeys": (
             "<span><b>Buttons · directions</b>　1=left punch　2=right punch　"
             "3=left kick　4=right kick　|　f=forward　b=back　u=up　d=down　"
@@ -688,17 +726,15 @@ STRINGS: dict[str, dict[str, object]] = {
         "legendSeps": "› follow-up　+ direction & button　~ immediately after　＊ charge　→ next move",
         "legendTornado": "tornado",
         "titleTemplate": "TEKKEN 8 {canonical} Move List · Combos & Frame Data",
-        "descLead": (
-            "TEKKEN 8 {canonical} move list: all {moves} moves with inputs, "
-            "damage, startup, block and hit frames"
-        ),
+        "descLead": "TEKKEN 8 {canonical} move list with {moves} moves",
         "descThrows": ", throw breaks",
-        "descStances": ", {value} stances",
+        "descStances": ", attacks from {value}",
         "descHeat": ", Heat moves",
-        "descTen": ", 10-hit combos",
-        "descCombos": ", {count} combo routes",
+        "descTen": ", 10-hit strings",
+        "descCombo": " and 1 combo route",
+        "descCombos": " and {count} combo routes",
         "descClose": ".",
-        "descTail": " Data from Wavu Wiki.",
+        "descTail": " Search frame data by name or command and see PS5 or Xbox inputs.",
         "ogImageAltTemplate": "TEKKEN 8 {canonical} portrait",
         "breadcrumbHome": "Home",
         "breadcrumbPageTemplate": "{canonical} move list",
@@ -708,10 +744,9 @@ STRINGS: dict[str, dict[str, object]] = {
         # because a snippet is cut near 160 characters and the title already
         # says "Combos & Frame Data".
         "introPrimaryTemplate": (
-            "The complete TEKKEN 8 {canonical} move list. {canonical} has "
-            "{moves} moves listed here, with inputs (1234, PS5 or Xbox "
-            "buttons), damage, hit levels and startup, block and hit frames, "
-            "plus {count} combo routes."
+            "In TEKKEN 8, {canonical} has {moves} moves listed here. Switch between "
+            "1234, PS5 and Xbox inputs. Search frame data by name or command, "
+            "or browse the combo routes ({count})."
         ),
         # same rule as the section headings: the Chinese pages carry an English
         # summary that a Chinese reader can use, the reverse helps nobody
@@ -737,8 +772,8 @@ STRINGS: dict[str, dict[str, object]] = {
             "own description of it, not an official name"
         ),
         "legendRefNames": (
-            "about a fifth of all moves have no name on Wavu — those take the "
-            "project's own description, and say so on hover"
+            "Where Wavu lists no move name, this guide uses a description. "
+            "Hover over a name to check."
         ),
     },
 }
@@ -1058,20 +1093,33 @@ def public_url(locale: str, filename: str) -> str:
     return f"{PUBLIC_ROOT}{prefix}{filename}"
 
 
-def alternate_links(filename: str) -> str:
-    """The hreflang block every page in every locale carries.
+def alternate_urls(filename: str, present: Collection[str] = LOCALES) -> dict[str, str]:
+    """One hreflang cluster for the HTML head and the XML sitemap."""
+    urls = {code: public_url(code, filename) for code in LOCALES if code in present}
+    targets = {LOCALES[code]["hreflang"]: url for code, url in urls.items()}
+    if "hant" in urls:
+        targets["zh-TW"] = urls["hant"]
+    for code in (SEARCH_FALLBACK_LOCALE, DEFAULT_LOCALE):
+        if code in urls:
+            targets["x-default"] = urls[code]
+            break
+    return targets
 
-    Identical across locales by design: a search engine that lands on any one
-    of the three has to be able to see the other two, and x-default points at
-    Simplified because that is where the existing rankings live.
-    """
-    links = [
-        f'<link rel="alternate" hreflang="{meta["hreflang"]}" '
-        f'href="{public_url(code, filename)}">'
-        for code, meta in LOCALES.items()
-    ]
-    links.append(
-        '<link rel="alternate" hreflang="x-default" '
-        f'href="{public_url(DEFAULT_LOCALE, filename)}">'
+
+def alternate_links(filename: str) -> str:
+    """The same head links on every translation of a page."""
+    return "\n".join(
+        f'<link rel="alternate" hreflang="{language}" href="{url}">'
+        for language, url in alternate_urls(filename).items()
     )
-    return "\n".join(links)
+
+
+def with_alternate_links(markup: str, locale: str, filename: str) -> str:
+    """Refresh previously generated links, including stale or duplicated ones."""
+    canonical = f'<link rel="canonical" href="{public_url(locale, filename)}">'
+    if markup.count(canonical) != 1:
+        raise ValueError(f"{locale}/{filename}: expected exactly one canonical link")
+    markup = re.sub(
+        r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", markup
+    )
+    return markup.replace(canonical, canonical + "\n" + alternate_links(filename))

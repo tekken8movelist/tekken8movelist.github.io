@@ -238,13 +238,23 @@ header .hdrbio dt {
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 2.4px;
-  color: rgba(255, 255, 255, .58);
+  color: #fff;
 }
 
 header .hdrbio dd {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .5px;
+}
+
+header .hdrbio dd a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, .55);
+}
+
+header .hdrbio dd a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 
 

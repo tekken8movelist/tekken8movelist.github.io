@@ -415,6 +415,7 @@ async function collectMetrics(page, expected) {
     } catch (_) {}
 
     const homeLinks = [...document.querySelectorAll('[data-home]')];
+    const languageChoices = [...document.querySelectorAll('header#top .lcseg > *')];
     const breadcrumb = document.querySelector('header#top .home');
     const revealbar = document.querySelector('.revealbar');
     const banner = document.querySelector('header#top');
@@ -474,6 +475,8 @@ async function collectMetrics(page, expected) {
       },
       backNav: {
         homeHrefs: homeLinks.map((link) => link.getAttribute('href')),
+        expectedHome: location.protocol === 'file:' ? 'index.html' : './',
+        visibleLanguages: languageChoices.filter(isVisibleContent).map((node) => node.textContent),
         breadcrumbVisible: Boolean(breadcrumb) && isVisibleContent(breadcrumb),
         revealbarVisibility: revealbar ? getComputedStyle(revealbar).visibility : null,
         // fixed positioning under `zoom: 1.25` must still resolve to the
@@ -607,8 +610,11 @@ function analyzeMetrics(metrics, expected, runtimeErrors) {
   }
 
   const backNav = metrics.backNav;
-  if (backNav.homeHrefs.length !== 2 || backNav.homeHrefs.some((href) => href !== 'index.html')) {
+  if (backNav.homeHrefs.length !== 2 || backNav.homeHrefs.some((href) => href !== backNav.expectedHome)) {
     problems.push(`back nav home links: ${JSON.stringify(backNav.homeHrefs)}`);
+  }
+  if (backNav.visibleLanguages.join() !== '简,繁,English') {
+    problems.push(`language options: ${JSON.stringify(backNav.visibleLanguages)}`);
   }
   if (!backNav.breadcrumbVisible) problems.push('back nav breadcrumb not visible');
   if (backNav.revealbarVisibility !== 'hidden') {

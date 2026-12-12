@@ -16,13 +16,14 @@ from __future__ import annotations
 
 import re
 import sys
+from html import escape, unescape
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from locales import LOCALES, alternate_links, page_href, public_url, strings  # noqa: E402
+from locales import LOCALES, page_href, strings, with_alternate_links  # noqa: E402
 
 SITE = TOOLS.parent / "docs"
 HUB = SITE / "index.html"
@@ -57,24 +58,28 @@ GROUP_HEADINGS = {
 # Each value is the per-locale replacement.
 HUB_STRINGS = {
     "hubTitle": {
-        "hans": "全角色出招表",
-        "hant": "全角色出招表",
-        "en": "Move List for Every Fighter",
+        "hans": "铁拳8 全角色出招表",
+        "hant": "鐵拳8 全角色出招表",
+        "en": "TEKKEN 8 Move List",
     },
     "hubSub": {
-        "hans": "选择角色查看完整出招表 · 图形化按键记法（可标 PS / Xbox 键位） · 逐招发生帧 · 数据源自 Wavu Wiki",
-        "hant": "選擇角色查看完整出招表 · 圖形化按鍵記法（可標 PS / Xbox 鍵位） · 逐招發生幀 · 資料源自 Wavu Wiki",
+        "hans": "查看 {pages} 名角色的招式、连招和帧数。按键图可切换数字、PS5 或 Xbox 键位。",
+        "hant": "查看 {pages} 名角色的招式表、連段與幀數。按鍵圖可切換數字、PS5 或 Xbox 按鍵標示。",
         "en": (
-            "Pick a fighter for the full movelist — button notation in 1234, "
-            "PS5 or Xbox labels, startup, block and hit frames, data from "
-            "Wavu Wiki"
+            "Choose from {pages} fighters to see PS5 or Xbox inputs, combos "
+            "and frame data for startup, block and hit."
         ),
     },
     "notationLabel": {"hans": "记法", "hant": "記法", "en": "Notation"},
     "ntGfx": {"hans": "按键图", "hant": "按鍵圖", "en": "Buttons"},
     "ntTxt": {"hans": "文字", "hant": "文字", "en": "Text"},
     "languageLabel": {"hans": "语言", "hant": "語言", "en": "Language"},
-    "soonLabel": {"hans": "即将上线", "hant": "即將上線", "en": "Coming soon"},
+    # Season 3 Character Pass: https://en.bandainamcoent.eu/tekken/tekken-8
+    "yujiroRelease": {
+        "hans": "预计 2027 年 1–3 月",
+        "hant": "預計 2027 年 1–3 月",
+        "en": "Jan–Mar 2027",
+    },
     # the empty-search state, half of it built by the inline search script
     "noneTitle": {"hans": "未找到", "hant": "未找到", "en": "No matches"},
     "noneHint": {
@@ -84,7 +89,7 @@ HUB_STRINGS = {
     },
     "noneQueryOpen": {"hans": "未找到「", "hant": "未找到「", "en": "No match for \""},
     "noneQueryClose": {"hans": "」", "hant": "」", "en": "\""},
-    "matchCount": {"hans": " 名匹配", "hant": " 名符合", "en": " matches"},
+    "matchCount": {"hans": " 名匹配", "hant": " 名符合", "en": " found"},
     "searchPlaceholder": {
         "hans": "搜索角色 · 中文名 / English",
         "hant": "搜尋角色 · 中文名 / English",
@@ -155,7 +160,7 @@ HUB_STRINGS = {
     "pageTitle": {
         "hans": "铁拳8 全角色中文出招表｜TEKKEN 8 Move List",
         "hant": "鐵拳8 全角色中文出招表・招式表｜TEKKEN 8 Move List",
-        "en": "TEKKEN 8 Move List · Frame Data & Command List",
+        "en": "TEKKEN 8 Move List · Combos & Frame Data for {pages} Fighters",
     },
     # The head block: everything a crawler, a link preview or a screen reader
     # reads before the page renders. Missed in the first pass because it is
@@ -163,26 +168,25 @@ HUB_STRINGS = {
     "metaDescription": {
         # Bing flagged the old 88-character line as too short (2026-11)
         "hans": (
-            '铁拳8（TEKKEN 8）全角色中文出招表：每位角色一页，高质量中文招式名与图形化四键映射，带数字、无数字、原文三种记法'
-            '一键切换，逐招发生帧、判定、伤害、投技挣脱、架势、热能技、十连技与 Wavu 连招。TEKKEN 8 movelist and frame data for every fighter.'
+            "铁拳8（TEKKEN 8）全角色中文出招表，收录 {pages} 名角色的招式、连招和帧数。"
+            "按中文名或英文名搜索角色，切换 PS5、Xbox 键位或数字记法，查看招式伤害、判定、"
+            "发生帧、被防和命中帧差、投技挣脱与架势变化。数据来自 Wavu Wiki。"
         ),
         "hant": (
-            '鐵拳8（TEKKEN 8）全角色中文出招表：每位角色一頁，高品質中文招式名與圖形化四鍵對應，帶數字、無數字、原文三種記法'
-            '一鍵切換，逐招發生幀、判定、傷害、投技掙脫、架勢、熱能技、十連技與 Wavu 連招。TEKKEN 8 movelist and frame data for every fighter.'
+            "鐵拳8（TEKKEN 8）繁體中文出招表，收錄 {pages} 名角色的招式表、連段與幀數。"
+            "用中文或英文搜尋角色，切換 PS5、Xbox 按鍵或數字記法，查看招式傷害、判定、"
+            "發生幀、被防與命中幀差、投技掙脫及架勢變化。資料來自 Wavu Wiki。"
         ),
         "en": (
-            "TEKKEN 8 movelist for every fighter: button notation with PS5 "
-            "and Xbox labels, startup, block and hit frames, damage, throws, "
-            "stances, Heat moves and combos."
+            "Browse the TEKKEN 8 move list for {pages} fighters. See PS5 and Xbox "
+            "controller inputs, combos, throw breaks, startup frames and frame "
+            "advantage on block and hit."
         ),
     },
     "shareDescription": {
-        "hans": "高质量中文招式名、图形化四键映射与三种输入记法，一页查看完整招式与帧数资料。",
-        "hant": "高品質中文招式名、圖形化四鍵對應與三種輸入記法，一頁查看完整招式與幀數資料。",
-        "en": (
-            "Graphical button notation with startup, block and hit frames "
-            "for all 43 fighters, one page each."
-        ),
+        "hans": "查看 {pages} 名角色的出招表、连招与帧数，支持 PS5 和 Xbox 手柄键位。",
+        "hant": "查看 {pages} 名角色的招式表、連段與幀數，支援 PS5 和 Xbox 手把按鍵。",
+        "en": "PS5 and Xbox inputs, combos and frame data for {pages} TEKKEN 8 fighters.",
     },
     "imageAlt": {
         "hans": "铁拳8 全角色中文出招表角色选择页",
@@ -191,13 +195,65 @@ HUB_STRINGS = {
     },
 }
 
+PORTRAIT_ALT = {
+    "hans": "{name}的线描头像",
+    "hant": "{name}的線描頭像",
+    "en": "Outline portrait of {name}",
+}
+ROSTER_CARD = re.compile(r'<(?P<tag>a|div) class="card(?: soon)?"[^>]*>.*?</(?P=tag)>', re.S)
+PORTRAIT = re.compile(
+    r'(<img src="(?:\.\./)?avatars/(?P<slug>[a-z0-9_]+)\.webp")'
+    r'(?: alt="[^"]*")?(?: aria-hidden="true")?'
+)
+
+
+def label_portraits(markup: str, locale: str) -> str:
+    """Describe each image using its localized plate, the link's sole name."""
+    def label(match: re.Match[str]) -> str:
+        card = match.group()
+        image = PORTRAIT.search(card)
+        caption = re.search(r'<span class="cnm"><b>([^<]+)</b>', card)
+        if not image or not caption:
+            raise ValueError("expected a portrait and a visible name on every fighter card")
+        alt = escape(PORTRAIT_ALT[locale].format(name=unescape(caption[1])))
+        live = match["tag"] == "a"
+        # An unlinked placeholder already presents the fighter's name as text.
+        hidden = "" if live else ' aria-hidden="true"'
+        card = card[:image.end(1)] + f' alt="{alt}"{hidden}' + card[image.end():]
+        if live:
+            target = f'fighter-{image["slug"]}'
+            card = re.sub(
+                r'(?: aria-labelledby="[^"]*")? href="',
+                f' aria-labelledby="{target}" href="', card, count=1,
+            )
+            card = re.sub(
+                r'<span class="cplate"(?: id="[^"]*")?>',
+                f'<span class="cplate" id="{target}">', card, count=1,
+            )
+        return card
+
+    return ROSTER_CARD.sub(label, markup)
+
+
 # The count line carries two numbers the build knows; keep them substituted
 # rather than hard-coded so a new character does not need this file edited.
 COUNT_LINE = {
-    "hans": "{pages} 页出招表 · 共 {fighters} 名角色",
-    "hant": "{pages} 頁出招表 · 共 {fighters} 名角色",
-    "en": "{pages} movelists · {fighters} fighters",
+    "hans": "{pages} 页出招表 · 已公布 {fighters} 名角色",
+    "hant": "{pages} 頁出招表 · 已公布 {fighters} 名角色",
+    "en": "{pages} move lists · {fighters} announced fighters",
 }
+
+
+def hub_strings(markup: str, locale: str) -> dict[str, str]:
+    """Only linked cards have move lists. Unreleased fighters are divs."""
+    pages = markup.count('<a class="card"')
+    return {key: value[locale].format(pages=pages) for key, value in HUB_STRINGS.items()}
+
+
+LANGUAGE_GROUP = re.compile(
+    r'<div class="grp"><span class="lbl">语言</span><span class="seg lseg"[^>]*>'
+    r'.*?</span></div>', re.S
+)
 
 
 def locale_control(locale: str) -> str:
@@ -205,7 +261,13 @@ def locale_control(locale: str) -> str:
     items = []
     for code, meta in LOCALES.items():
         label = meta["short"]
-        href = page_href(locale, code, "index.html")
+        if code == "en":
+            label = meta["endonym"]
+        elif code == "hant" and locale != "en":
+            label = "繁體"
+        elif code == locale == "hans":
+            label = "简体"
+        href = page_href(locale, code, "")
         if code == locale:
             items.append(f'<button type="button" class="on" aria-current="true" disabled>{label}</button>')
         else:
@@ -220,23 +282,8 @@ def locale_control(locale: str) -> str:
     )
 
 
-ALTERNATE_LINK = re.compile(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">')
-
-
 def with_alternates(markup: str, locale: str) -> str:
-    """The hreflang block, once, right after this hub's canonical link.
-
-    The authored Simplified hub never had one: the derived hubs pointed back
-    at it, but it pointed nowhere, so the cluster had no return links -- and
-    Bing reads hreflang from the HTML only. Any existing block is dropped and
-    rebuilt, which keeps both callers idempotent and lets a derived hub
-    inherit the authored one's block without doubling it.
-    """
-    markup = ALTERNATE_LINK.sub("", markup)
-    canonical = f'<link rel="canonical" href="{public_url(locale, "index.html")}">'
-    if markup.count(canonical) != 1:
-        raise SystemExit(f"hub ({locale}): canonical link not found exactly once")
-    return markup.replace(canonical, canonical + "\n" + alternate_links("index.html"))
+    return with_alternate_links(markup, locale, "index.html")
 
 
 def strip_tags(fragment: str) -> str:

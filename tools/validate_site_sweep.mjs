@@ -76,6 +76,14 @@ function inspect({ character, checkContrast }) {
     if (img.isConnected && img.complete && img.naturalWidth === 0) problems.push(`broken image ${img.getAttribute('src')}`);
   }
   if (character) {
+    const table = document.querySelector('#frame-data table');
+    const headings = Array.from(table.querySelectorAll('th'));
+    const cells = Array.from(table.querySelectorAll('tbody tr:first-child td'));
+    if (headings.length !== 4 || cells.length !== 4 || headings.some((th, i) => {
+      const header = th.getBoundingClientRect(), cell = cells[i].getBoundingClientRect();
+      return !header.height || !cell.height || Math.abs(header.left - cell.left) > 1
+        || Math.abs(header.width - cell.width) > 1;
+    })) problems.push('frame lookup headers hidden or misaligned');
     const clipped = [];
     for (const el of document.querySelectorAll('td, th, h2')) {
       if (el.offsetParent === null || el.clientWidth === 0) continue;
@@ -120,7 +128,7 @@ function inspect({ character, checkContrast }) {
     for (const theme of ['dark', 'light']) {
       de.classList.toggle('dark', theme === 'dark');
       const weak = new Set();
-      for (const el of document.querySelectorAll('footer, footer *, span.tag')) {
+      for (const el of document.querySelectorAll('footer, footer *, span.tag, .move-jumps a, #frame-data *')) {
         if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden') continue;
@@ -139,6 +147,39 @@ function inspect({ character, checkContrast }) {
     }
   }
   return problems;
+}
+
+// Five static inputs come from the published attack rows. The JS lookup
+// reads the same rows at runtime, including slash notation on legacy pages.
+function checkFrameSearch() {
+  const issues = [];
+  const input = document.querySelector('#frame-data input');
+  const results = document.getElementById('frame-results');
+  const samples = Array.from(results.rows, row => Array.from(row.cells, cell => cell.textContent));
+  if (!input.offsetWidth || samples.length !== 5) return ['frame search or samples missing'];
+  const find = query => {
+    input.value = query;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  for (const sample of samples) {
+    const command = sample[0].split(' ')[0];
+    find(command.replace('d/f', 'df').replace('u/f', 'uf'));
+    const row = results.rows[0];
+    if (!row || sample.some((text, i) => row.cells[i].textContent !== text)) {
+      issues.push('frame data differs between example and lookup for ' + command);
+    }
+  }
+  find('1');
+  const matches = Array.from(results.rows, row => JSON.stringify(Array.from(row.cells, cell => cell.textContent)));
+  if (new Set(matches).size !== matches.length) issues.push('duplicate frame lookup entries');
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) {
+    issues.push('frame lookup results overflow horizontally');
+  }
+  find('no-such-attack');
+  if (results.rows.length !== 0) issues.push('frame search returned unrelated moves');
+  find('');
+  if (results.rows.length !== samples.length) issues.push('frame search failed to reset');
+  return issues;
 }
 
 const browser = await chromium.launch({ executablePath: findChrome(), headless: true });
@@ -172,6 +213,7 @@ try {
         checkContrast: target.character && viewport.width === CONTRAST_WIDTH,
       });
       if (target.character) {
+        if (viewport.isMobile) problems.push(...await page.evaluate(checkFrameSearch));
         // same checks with the other pair of table columns in view
         await page.locator('#cfd').click();
         const inFrames = await page.evaluate(inspect, { character: true, checkContrast: false });

@@ -8,7 +8,7 @@ import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 TOOLS = Path(__file__).resolve().parent
@@ -16,7 +16,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from accent_contrast import AA_NORMAL_TEXT, WHITE, contrast_ratio  # noqa: E402
-from locales import DEFAULT_LOCALE, LOCALES, public_url, strings  # noqa: E402
+from locales import LOCALES, page_href, public_url, strings  # noqa: E402
 from pad_labels import pad_legend, pad_switch  # noqa: E402
 from season2_config import CHARACTERS as GENERATOR_CHARACTERS  # noqa: E402
 from site_identity import (  # noqa: E402
@@ -193,6 +193,28 @@ def generator_pages() -> set[str]:
     return {config["filename"] for config in GENERATOR_CHARACTERS.values()}
 
 
+class SearchLinkParser(HTMLParser):
+    """Read head links without assuming attribute order or hiding duplicates."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.canonicals: list[str] = []
+        self.alternates: list[tuple[str, str]] = []
+
+    def handle_starttag(
+        self, tag: str, attrs: list[tuple[str, str | None]]
+    ) -> None:
+        if tag != "link":
+            return
+        attributes = dict(attrs)
+        rel = (attributes.get("rel") or "").lower().split()
+        href = attributes.get("href") or ""
+        if "canonical" in rel:
+            self.canonicals.append(href)
+        if "alternate" in rel:
+            self.alternates.append((attributes.get("hreflang") or "", href))
+
+
 class SitePublicationContractTest(unittest.TestCase):
     def test_publication_root_is_isolated(self) -> None:
         self.assertTrue(INDEX.is_file())
@@ -236,6 +258,8 @@ class SitePublicationContractTest(unittest.TestCase):
         # the hubs too: the Simplified one carried no hreflang at all until
         # 2026-11-19, because this test only looked at character pages
         owned = generator_pages() | set(LEGACY_PIPELINE_PAGES) | {"index.html"}
+        expected = {info["hreflang"]: other for other, info in LOCALES.items()}
+        expected.update({"zh-TW": "hant", "x-default": "en"})
         for code, meta in LOCALES.items():
             tree = SITE / meta["dir"] if meta["dir"] else SITE
             for page in sorted(p for p in tree.glob("*.html")
@@ -248,15 +272,12 @@ class SitePublicationContractTest(unittest.TestCase):
                         f'"{public_url(code, page.name)}">',
                         markup,
                     )
-                    for other in LOCALES.values():
+                    for language, target in expected.items():
                         self.assertIn(
-                            f'hreflang="{other["hreflang"]}"', markup
+                            f'<link rel="alternate" hreflang="{language}" '
+                            f'href="{public_url(target, page.name)}">',
+                            markup,
                         )
-                    self.assertIn(
-                        '<link rel="alternate" hreflang="x-default" '
-                        f'href="{public_url(DEFAULT_LOCALE, page.name)}">',
-                        markup,
-                    )
 
     def test_the_traditional_tree_carries_no_simplified_only_glyph(self) -> None:
         """Nothing else would catch a string that skipped the converter.
@@ -358,6 +379,60 @@ class SitePublicationContractTest(unittest.TestCase):
                     failures.append(f"Missing reference from {page.name}: {value}")
         self.assertEqual(failures, [])
 
+    def test_homepage_discovers_every_canonical_in_two_clicks(self) -> None:
+        """Use plain anchors only, without sitemap, head metadata or JavaScript."""
+        homes = {
+            public_url(code, "index.html"): SITE / meta["dir"] / "index.html"
+            for code, meta in LOCALES.items()
+        }
+        expected = set(homes)
+        for code, meta in LOCALES.items():
+            expected.update(
+                public_url(code, path.name)
+                for path in (SITE / meta["dir"]).glob("*_tk8_movelist.html")
+            )
+        reached = {PUBLIC_ROOT}
+        for home, path in homes.items():
+            self.assertIn(home, reached, "locales must be linked from the root")
+            body = path.read_text(encoding="utf-8").split("<body", 1)[1]
+            links = {urljoin(home, href) for href in re.findall(r'<a\b[^>]* href="([^"]+)"', body)}
+            reached.update(link for link in links if link.startswith(PUBLIC_ROOT))
+        self.assertEqual(reached, expected)
+
+    def test_section_links_and_frame_samples_in_every_locale(self) -> None:
+        sections = {}
+        for code, meta in LOCALES.items():
+            for path in (SITE / meta["dir"]).glob("*_tk8_movelist.html"):
+                with self.subTest(locale=code, page=path.name):
+                    markup = path.read_text(encoding="utf-8")
+                    self.assertEqual(markup.count('<nav class="move-jumps"'), 1)
+                    jumps = markup.split('<nav class="move-jumps"', 1)[1].split("</nav>", 1)[0]
+                    targets = re.findall(r'href="#([^"]+)"', jumps)
+                    self.assertEqual(len(set(targets)), len(targets))
+                    self.assertLessEqual(
+                        {"attacks", "throws", "frame-data", "combos", "heat"}, set(targets)
+                    )
+                    self.assertEqual("stances" in targets, ' id="stances"' in markup)
+                    self.assertEqual("ten-strings" in targets, ' id="ten-strings"' in markup)
+                    self.assertEqual("punishers" in targets, path.name in LEGACY_PIPELINE_PAGES)
+                    links = set(re.findall(r'<a\b[^>]* href="#([^"]+)"', markup))
+                    self.assertEqual(links, sections.setdefault(path.name, links))
+                    for target in links:
+                        self.assertEqual(markup.count(f' id="{target}"'), 1, target)
+                    stance_ids = set(re.findall(r' id="(stance-\d+)"', markup))
+                    self.assertLessEqual(stance_ids, links)
+                    self.assertEqual(markup.count('id="frame-results"'), 1)
+                    tbody = markup.split('<tbody id="frame-results">', 1)[1].split("</tbody>", 1)[0]
+                    self.assertEqual(tbody.count("<tr>"), 5)
+                    self.assertNotIn("—", tbody)
+                    self.assertNotIn("…", tbody)
+                    self.assertIn(strings(code)["frameSearch"], markup)
+                    if code == "en":
+                        desc = re.search(r'<meta name="description" content="([^"]+)"', markup)[1]
+                        for term in ("move list", "frame data", "PS5", "Xbox"):
+                            self.assertIn(term, desc)
+                        self.assertNotRegex(markup, r"(?<!\d)1 combo routes|[Ss]tance stances")
+
     def test_html_files_are_parseable(self) -> None:
         for page in published_pages():
             with self.subTest(page=str(page.relative_to(SITE))):
@@ -365,8 +440,8 @@ class SitePublicationContractTest(unittest.TestCase):
 
     def test_cloudflare_web_analytics_covers_every_published_page(self) -> None:
         tokens: set[str] = set()
-        for page in sorted(SITE.glob("*.html")):
-            with self.subTest(page=page.name):
+        for page in published_pages():
+            with self.subTest(page=str(page.relative_to(SITE))):
                 html = page.read_text(encoding="utf-8")
                 parser = CloudflareBeaconParser()
                 parser.feed(html)
@@ -401,9 +476,7 @@ class SitePublicationContractTest(unittest.TestCase):
             for location in root.findall("sm:url/sm:loc", namespace)
             if location.text
         }
-        # every page in every tree it was actually built in -- the five pipeline
-        # pages exist only in Simplified, and listing three URLs for them would
-        # point a crawler at files that are not there
+        # Every URL appears once, even when several language codes share it.
         expected_urls = set()
         for code, meta in LOCALES.items():
             tree = SITE / meta["dir"] if meta["dir"] else SITE
@@ -413,6 +486,7 @@ class SitePublicationContractTest(unittest.TestCase):
                 for page in tree.glob("*_tk8_movelist.html")
             )
         self.assertEqual(sitemap_urls, expected_urls)
+        self.assertEqual(len(root.findall("sm:url", namespace)), len(expected_urls))
 
         # every URL dates its last content change (tools/build_sitemap.py
         # derives it from a content hash, so it never claims a change that
@@ -420,6 +494,7 @@ class SitePublicationContractTest(unittest.TestCase):
         for url in root.findall("sm:url", namespace):
             lastmod = url.findtext("sm:lastmod", namespaces=namespace)
             with self.subTest(lastmod_for=url.findtext("sm:loc", namespaces=namespace)):
+                self.assertEqual(len(url.findall("sm:loc", namespace)), 1)
                 self.assertRegex(lastmod or "", r"^\d{4}-\d{2}-\d{2}$")
         import build_sitemap  # noqa: E402  (local: only this test needs it)
         _, changed = build_sitemap.refresh_lastmod(build_sitemap.load_lastmod(), "9999-12-31")
@@ -482,25 +557,45 @@ class SitePublicationContractTest(unittest.TestCase):
                 self.assertNotIn("width: 600px", html)
 
     def test_every_character_page_can_reach_the_hub(self) -> None:
-        pages = sorted(SITE.glob("*_tk8_movelist.html"))
-        self.assertEqual(len(pages), EXPECTED_CHARACTER_PAGES)
-        for page in pages:
-            with self.subTest(page=page.name):
-                html = page.read_text(encoding="utf-8")
-                # the breadcrumb and the reveal bar, both pointing at the hub
-                self.assertEqual(html.count('href="index.html" data-home'), 2)
-                self.assertEqual(html.count('<div class="hdrtop">'), 1)
-                self.assertEqual(html.count('<nav class="revealbar"'), 1)
-                # the anchor the reveal bar observes to know it cleared the banner
-                self.assertEqual(html.count('<header id="top">'), 1)
-                # the breadcrumb must survive with scripting off
-                self.assertIn(
-                    '<a class="home" href="index.html" data-home '
-                    'aria-label="返回全角色选择">',
-                    html,
-                )
-                # a bar hidden by transform alone would still take focus
-                self.assertIn("visibility: hidden;", html)
+        for code, meta in LOCALES.items():
+            pages = sorted((SITE / meta["dir"]).glob("*_tk8_movelist.html"))
+            self.assertEqual(len(pages), EXPECTED_CHARACTER_PAGES)
+            s = strings(code)
+            for page in pages:
+                with self.subTest(locale=code, page=page.name):
+                    html = page.read_text(encoding="utf-8")
+                    self.assertEqual(html.count('<div class="hdrtop">'), 1)
+                    self.assertEqual(html.count('<nav class="revealbar"'), 1)
+                    self.assertEqual(html.count('<header id="top">'), 1)
+                    self.assertIn("visibility: hidden;", html)
+                    # The HTML alone must point at the canonical hub. Both
+                    # accessible names must include their visible link text.
+                    self.assertEqual(html.count('href="./" data-home'), 2)
+                    for selector, text in ((' class="home"', s["crumb"]), ("", s["crumbShort"])):
+                        self.assertIn(text, s["crumbAria"])
+                        self.assertIn(
+                            f'<a{selector} href="./" data-home aria-label="{s["crumbAria"]}">'
+                            f'<span aria-hidden="true">←</span>{" " if not selector else ""}{text}</a>',
+                            html,
+                        )
+
+    def test_language_links_keep_the_same_fighter(self) -> None:
+        for code, meta in LOCALES.items():
+            for page in (SITE / meta["dir"]).glob("*_tk8_movelist.html"):
+                with self.subTest(locale=code, page=page.name):
+                    markup = page.read_text(encoding="utf-8")
+                    controls = re.findall(r'<div class="lcgl">.*?</div>', markup, re.S)
+                    self.assertEqual(len(controls), 1)
+                    self.assertEqual(controls[0].count("<a "), len(LOCALES) - 1)
+                    for other, info in LOCALES.items():
+                        label = "English" if other == "en" else info["short"]
+                        if code == other:
+                            self.assertIn(f'<span aria-current="true">{label}</span>', controls[0])
+                        else:
+                            self.assertIn(
+                                f'<a href="{page_href(code, other, page.name)}" lang="{info["lang"]}" '
+                                f'hreflang="{info["hreflang"]}">{label}</a>', controls[0],
+                            )
 
     def test_character_pages_show_portrait_and_official_profile(self) -> None:
         pages = sorted(SITE.glob("*_tk8_movelist.html"))
@@ -521,7 +616,10 @@ class SitePublicationContractTest(unittest.TestCase):
                 # ... and nothing left in English inside that row
                 bio = re.search(r'<dl class="hdrbio">(.*?)</dl>', html, re.DOTALL)
                 self.assertIsNotNone(bio)
-                values = re.findall(r"<dd>(.*?)</dd>", bio.group(1))
+                values = [
+                    re.sub(r'<a href="#stance-\d+">([^<]+)</a>', r"\1", value)
+                    for value in re.findall(r"<dd>(.*?)</dd>", bio.group(1))
+                ]
                 self.assertTrue(values)
                 for value in values:
                     self.assertNotRegex(
@@ -605,12 +703,18 @@ class SitePublicationContractTest(unittest.TestCase):
             markup = page.read_text(encoding="utf-8")
             own = PUBLIC_ROOT + (relative[: -len("index.html")] if relative.endswith("index.html") else relative)
             with self.subTest(page=relative):
-                self.assertEqual(
-                    re.findall(r'<link rel="canonical" href="([^"]*)">', markup), [own]
+                head, _, body = markup.partition("</head>")
+                self.assertIsNone(
+                    re.search(r"""(?i)<link\b[^>]*\brel=["'](?:canonical|alternate)["']""", body),
+                    "search links belong in the head",
                 )
-                cluster = dict(re.findall(
-                    r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', markup
-                ))
+                parser = SearchLinkParser()
+                parser.feed(head)
+                parser.close()
+                self.assertEqual(parser.canonicals, [own])
+                cluster = dict(parser.alternates)
+                self.assertEqual(len(cluster), len(parser.alternates), "duplicate hreflang")
+                self.assertEqual(len(cluster), len(LOCALES) + 2)
                 self.assertIn("x-default", cluster)
                 self.assertIn(own, cluster.values(), "the cluster leaves this page out")
                 clusters[own] = cluster
@@ -619,6 +723,23 @@ class SitePublicationContractTest(unittest.TestCase):
                 with self.subTest(page=own, alternate=language):
                     self.assertIn(target, clusters, "alternate is not a published page")
                     self.assertEqual(clusters[target], cluster, "alternate answers differently")
+
+        # Compare pairs before coercing XML to a map: duplicates must fail even
+        # when their last occurrence points to the correct translation.
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+              "xhtml": "http://www.w3.org/1999/xhtml"}
+        entries = ElementTree.parse(SITEMAP).findall("sm:url", ns)
+        self.assertCountEqual(
+            [entry.findtext("sm:loc", namespaces=ns) for entry in entries], clusters.keys()
+        )
+        for entry in entries:
+            own = entry.findtext("sm:loc", namespaces=ns)
+            with self.subTest(sitemap=own):
+                links = entry.findall("xhtml:link", ns)
+                self.assertCountEqual(
+                    [(link.get("rel"), link.get("hreflang"), link.get("href")) for link in links],
+                    [("alternate", lang, target) for lang, target in clusters[own].items()],
+                )
 
     def test_no_placeholder_or_double_escaped_text_reaches_a_reader(self) -> None:
         """`undefined`, `NaN`, a replacement glyph or `&amp;amp;` on screen.

@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 """Generate docs/sitemap.xml across every locale tree.
 
-Driven by what is actually on disk rather than by a roster constant: the five
-pipeline pages exist only in Simplified, so listing three URLs for them would
-point Google at files that are not there. A page gets `xhtml:link` alternates
-for exactly the locales it was built in.
+Only pages present on disk get URLs. The HTML and XML generators share the
+language targets, with the sitemap restricted to the available translations.
 
 Each URL also carries <lastmod>, the day its page last changed. Google and
 Bing use lastmod to schedule recrawls only while it stays accurate, so it is
@@ -35,7 +33,7 @@ TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from locales import DEFAULT_LOCALE, LOCALES, public_url  # noqa: E402
+from locales import LOCALES, alternate_urls, public_url  # noqa: E402
 
 SITE = TOOLS.parent / "docs"
 SITEMAP = SITE / "sitemap.xml"
@@ -94,22 +92,17 @@ def render(manifest: dict[str, dict[str, str]]) -> str:
         ' xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
     for name, present in built_pages().items():
+        alternates = alternate_urls(name, present)
         for locale in present:
             url = public_url(locale, name)
             entry = [
                 f"  <url><loc>{url}</loc>"
                 f"<lastmod>{manifest[url]['lastmod']}</lastmod>"
             ]
-            for other in present:
+            for language, target in alternates.items():
                 entry.append(
                     f'<xhtml:link rel="alternate" '
-                    f'hreflang="{LOCALES[other]["hreflang"]}" '
-                    f'href="{public_url(other, name)}"/>'
-                )
-            if DEFAULT_LOCALE in present:
-                entry.append(
-                    '<xhtml:link rel="alternate" hreflang="x-default" '
-                    f'href="{public_url(DEFAULT_LOCALE, name)}"/>'
+                    f'hreflang="{language}" href="{target}"/>'
                 )
             entry.append("</url>")
             lines.append("".join(entry))

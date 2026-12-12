@@ -1316,8 +1316,8 @@ class Season2BuildTests(unittest.TestCase):
 
                 # the breadcrumb is a plain <a>, so it works without JS
                 self.assertIn(
-                    '<a class="home" href="index.html" data-home '
-                    'aria-label="返回全角色选择">'
+                    '<a class="home" href="./" data-home '
+                    'aria-label="返回全角色出招表">'
                     '<span aria-hidden="true">←</span>全角色出招表</a>',
                     html,
                 )
@@ -1334,7 +1334,7 @@ class Season2BuildTests(unittest.TestCase):
                 # it has once revealed, and names the character it belongs to
                 self.assertIn(
                     f'<nav class="revealbar" aria-label="快速导航">'
-                    f'<a href="index.html" data-home aria-label="返回全角色选择">'
+                    f'<a href="./" data-home aria-label="返回全角色出招表">'
                     f'<span aria-hidden="true">←</span> 全角色</a>'
                     f'<b>{cfg["display"]}<small>{cfg["canonical"].upper()}</small></b></nav>\n'
                     f'<header id="top">',
@@ -1736,6 +1736,17 @@ class LocaleThreadingTests(unittest.TestCase):
                 )
                 if meta["body_class"]:
                     self.assertIn(f'class="{meta["body_class"]}"', html)
+
+    def test_charged_inputs_retain_the_full_source_command_and_charge_marks(self):
+        for locale in self.module.LOCALES:
+            html = self.build("asuka", locale)
+            for suffix, marks in (("", ""), ("#2", "*"), ("#3", "**")):
+                with self.subTest(locale=locale, suffix=suffix):
+                    row = row_markup(html, "Asuka-R.df+1+2" + suffix)
+                    self.assertIn('data-command="R.df+1+2"', row)
+                    self.assertIn(f'class="cmd-txt">R.df+1+2{marks}</span>', row)
+                    self.assertIn(f'class="sr-only cmd-a11y">R.df+1+2{marks}</span>', row)
+                    self.assertEqual(row.count('<span class="tk-sep">＊</span>'), len(marks))
 
     def test_the_notation_behind_the_command_column_never_changes(self):
         """d/f+2, WS, FC, SS, CD and qcf are the same worldwide.

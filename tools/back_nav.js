@@ -1,21 +1,26 @@
-/* ---- back navigation: character page -> hub -------------------------
-   Shared verbatim by both page families (36 generator pages via
-   build_season2.py, 5 legacy pipeline pages via patch_legacy_back_nav.py).
-   Nothing here is required for the breadcrumb to work -- that is a plain
-   <a>, and the reveal bar stays parked off-screen when this never runs.
-   ------------------------------------------------------------------- */
+/* Shared by generated and legacy character pages. */
 (() => {
   const HOME = 'index.html';
+  const sections = new Set([
+    'top', 'throws', 'attacks', 'stances', 'frame-data',
+    'heat', 'ten-strings', 'combos', 'punishers',
+  ]);
+
+  // Only carry shared section IDs across translations. Keep the links
+  // relative, including when the user copies one or opens it in a new tab.
+  function syncSection() {
+    const id = location.hash.slice(1);
+    const shared = sections.has(id) || /^stance-\d+$/.test(id);
+    const hash = shared && document.getElementById(id) ? location.hash : '';
+    document.querySelectorAll('.lcseg a[hreflang]').forEach((link) => {
+      const path = link.getAttribute('href').split('#')[0];
+      link.setAttribute('href', path + hash);
+    });
+  }
 
   // Only when the visitor actually arrived from the hub: going back instead of
   // navigating restores its scroll position and search term. A fresh visit
   // (bookmark, search result, shared link) still needs a real navigation.
-  //
-  // Any same-origin index.html counts, not just one in this page's own
-  // directory. The site has exactly three and they are all hubs, and the five
-  // Simplified-only pipeline pages are reached from /en/ and /zh-Hant/ as
-  // ../name.html -- requiring the same directory sent those visitors back to
-  // the Simplified hub, losing both their language and their scroll position.
   function cameFromHub() {
     if (!document.referrer) return false;
     let referrer;
@@ -25,16 +30,26 @@
       return false;
     }
     if (referrer.origin !== location.origin) return false;
-    const leaf = referrer.pathname.slice(referrer.pathname.lastIndexOf('/') + 1);
-    return leaf === '' || leaf === HOME;
+    const directory = new URL('./', location.href).pathname;
+    return referrer.pathname === directory || referrer.pathname === directory + HOME;
   }
 
+  // A fragment jump adds a history entry on this same page. Once that has
+  // happened, even clearing the hash cannot guarantee Back leads to the hub.
+  let useBack = !location.hash && cameFromHub();
+  if (location.hash) syncSection();
+  addEventListener('hashchange', () => {
+    useBack = false;
+    syncSection();
+  });
+
   document.querySelectorAll('[data-home]').forEach((link) => {
+    if (location.protocol === 'file:') link.setAttribute('href', HOME);
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
       // never hijack open-in-new-tab / new-window
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (history.length < 2 || !cameFromHub()) return;
+      if (!useBack || location.hash || history.length < 2) return;
       event.preventDefault();
       history.back();
     });

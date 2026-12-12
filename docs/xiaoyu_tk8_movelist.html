@@ -12,7 +12,8 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://tekken8movelist.github.io/xiaoyu_tk8_movelist.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://tekken8movelist.github.io/zh-Hant/xiaoyu_tk8_movelist.html">
 <link rel="alternate" hreflang="en" href="https://tekken8movelist.github.io/en/xiaoyu_tk8_movelist.html">
-<link rel="alternate" hreflang="x-default" href="https://tekken8movelist.github.io/xiaoyu_tk8_movelist.html">
+<link rel="alternate" hreflang="zh-TW" href="https://tekken8movelist.github.io/zh-Hant/xiaoyu_tk8_movelist.html">
+<link rel="alternate" hreflang="x-default" href="https://tekken8movelist.github.io/en/xiaoyu_tk8_movelist.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="TEKKEN 8 Movelist">
@@ -626,12 +627,20 @@ header .hdrbio dt {
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 2.4px;
-  color: rgba(255, 255, 255, .58);
+  color: #fff;
 }
 header .hdrbio dd {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .5px;
+}
+header .hdrbio dd a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, .55);
+}
+header .hdrbio dd a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 .page-intro {
   margin: 0 0 6px;
@@ -761,6 +770,104 @@ td.ohit .adch {
 }
 td.ohit .nb,
 td.blk .nb { white-space: nowrap; }
+.move-jumps,
+#frame-data {
+  --guide-line: #c9d0d6;
+  --guide-tint: #f1f4f7;
+  --guide-ink: #233344;
+  color: var(--guide-ink);
+}
+html.dark .move-jumps,
+html.dark #frame-data {
+  --guide-line: #36414f;
+  --guide-tint: #19212b;
+  --guide-ink: #e1e9f3;
+}
+.move-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+  font-size: 11px;
+}
+.move-jumps a,
+#frame-data a {
+  color: inherit;
+  padding: 6px 11px;
+  background: var(--guide-tint);
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.move-jumps a:hover,
+#frame-data a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(section, h2, .stance-cell, #heat, #ten-strings):target {
+  scroll-margin-top: 38px;
+}
+#frame-data { margin: 12px 0; font-size: 11px; }
+#frame-data .frame-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 8px 0;
+}
+#frame-data input {
+  border: 1px solid var(--guide-line);
+  color: inherit;
+  background: transparent;
+  border-radius: 4px;
+  padding: 6px 9px;
+  font: inherit;
+  width: min(100%, 32ch);
+}
+#frame-data input::placeholder { color: inherit; opacity: .8; }
+#frame-data a { margin-left: auto; }
+#frame-data table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; }
+#frame-data thead { display: table-header-group; }
+#frame-data tbody { display: table-row-group; }
+#frame-data th,
+#frame-data td {
+  color: inherit;
+  font-size: inherit;
+  padding: 6px 9px;
+  text-align: left;
+  white-space: normal;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--guide-line);
+}
+#frame-data th { background: var(--guide-tint); letter-spacing: 0; }
+#frame-data th:first-child { width: 49%; }
+#frame-data td:not(:first-child), #frame-data code {
+  font-family: Consolas, "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+#frame-data td span { white-space: nowrap; }
+#frame-data code {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 7ch;
+  font-weight: 700;
+  white-space: normal;
+}
+#frame-data p { margin: 7px 0 0; line-height: 1.5; }
+@media (max-width: 640px) {
+  .move-jumps { font-size: 12px; }
+  .move-jumps a { flex: 1 0 auto; padding: 8px; text-align: center; }
+  #frame-data { font-size: 12px; }
+  #frame-data input { width: 100%; font-size: 16px; }
+  #frame-data th, #frame-data td { padding: 7px 3px; }
+  #frame-data td:not(:first-child) { font-size: clamp(10.5px, 3.3vw, 12px); }
+  #frame-data th:first-child { width: 36%; }
+  #frame-data th:last-child { width: 25%; }
+  #frame-data code { display: block; }
+}
 .adl { display: none; }
 .legend .lgsub.fd-only { display: none; }
 body.fd-mode .legend .lgsub.fd-only { display: flex; }
@@ -989,14 +1096,14 @@ html.dark footer { color: #98a4b1; }
 </style>
 </head>
 <body>
-<nav class="revealbar" aria-label="快速导航"><a href="index.html" data-home aria-label="返回全角色选择"><span aria-hidden="true">←</span> 全角色</a><b>凌晓雨<small>LING XIAOYU</small></b></nav>
+<nav class="revealbar" aria-label="快速导航"><a href="./" data-home aria-label="返回全角色出招表"><span aria-hidden="true">←</span> 全角色</a><b>凌晓雨<small>LING XIAOYU</small></b></nav>
 
 <header id="top">
 <div class="hero"><img src="avatars/xiaoyu.webp" alt="凌晓雨 · 飞白轮廓角色像" decoding="async"></div>
   <div class="hdrmain">
     <div class="hdrtop">
-      <a class="home" href="index.html" data-home aria-label="返回全角色选择"><span aria-hidden="true">←</span>全角色出招表</a>
-      <div class="lcgl"><span class="lcl" aria-hidden="true">语言</span><span class="lcseg" role="group" aria-label="语言 / Language"><span aria-current="true">简</span><a href="zh-Hant/xiaoyu_tk8_movelist.html" lang="zh-Hant" hreflang="zh-Hant">繁</a><a href="en/xiaoyu_tk8_movelist.html" lang="en" hreflang="en">EN</a></span></div>
+      <a class="home" href="./" data-home aria-label="返回全角色出招表"><span aria-hidden="true">←</span>全角色出招表</a>
+      <div class="lcgl"><span class="lcl" aria-hidden="true">语言</span><span class="lcseg" role="group" aria-label="语言 / Language"><span aria-current="true">简</span><a href="zh-Hant/xiaoyu_tk8_movelist.html" lang="zh-Hant" hreflang="zh-Hant">繁</a><a href="en/xiaoyu_tk8_movelist.html" lang="en" hreflang="en">English</a></span></div>
     </div>
     <div class="hdrtop hdrtop2">
       <div class="hdrctl">
@@ -1010,6 +1117,7 @@ html.dark footer { color: #98a4b1; }
     <dl class="hdrbio"><div><dt>国家</dt><dd>中国</dd></div><div><dt>拳法</dt><dd>以八卦掌、劈挂掌为基的中国武术</dd></div></dl>
   </div>
 </header>
+<nav class="move-jumps" aria-label="本页导航"><a href="#throws">投技</a><a href="#attacks">打击技</a><a href="#stances">架势</a><a href="#heat">热能</a><a href="#ten-strings">十连技</a><a href="#frame-data">帧数表</a><a href="#combos">连招</a><a href="#punishers">确反</a></nav>
 <main>
 
 <div class="legend" id="notation-legend">
@@ -1020,7 +1128,7 @@ html.dark footer { color: #98a4b1; }
   <div class="lgsub lgpad"><span><b>手柄</b>　默认键位　PS5 / PS4：1=□　2=△　3=×　4=○　·　Xbox：1=X　2=Y　3=A　4=B　·　上方「手柄」开关可把它们标在按键图上</span></div>
 </div>
 
-<section>
+<section id="throws">
   <h2>投技 <span class="en">THROWS</span></h2>
   <div class="cols2">
     <table>
@@ -1047,7 +1155,7 @@ html.dark footer { color: #98a4b1; }
   </div>
 </section>
 
-<section>
+<section id="attacks">
   <h2>打击技 <span class="en">ATTACKS</span></h2>
   <div class="cols2">
     <table>
@@ -1128,7 +1236,7 @@ html.dark footer { color: #98a4b1; }
   </div>
 </section>
 
-<section class="keep">
+<section class="keep" id="stances">
   <table class="lt"><tbody><tr>
     <td class="ltc" style="width:50%">
       <h2>凤凰架势 <span class="en">PHOENIX (AOP)</span></h2>
@@ -1197,7 +1305,7 @@ html.dark footer { color: #98a4b1; }
         <tr><td class="name">雷击</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-state">催眠中</span><span class="tk-b"><i>1</i><i class="on">2</i><i class="on">3</i><i>4</i></span><span class="tk-txt">(b,b取消)</span></span></span><span class="cmd-txt">催眠中 2+3 (b,b取消)</span></td><td class="fr">i61</td><td class="dmg">40</td><td class="rng"><span class="sp">不可防(中)</span></td><td class="blk"><i class="adl">防</i>—</td><td class="ohit"><i class="adl">命中</i>—</td></tr>
       </table>
       </td>
-    <td class="ltc" style="width:50%"><h2>热能 <span class="en">HEAT</span></h2>
+    <td class="ltc" style="width:50%"><h2 id="heat">热能 <span class="en">HEAT</span></h2>
       <table>
         <tr><th>招式</th><th>指令</th><th>发生</th><th class="c-dmg">伤害</th><th class="c-lvl">判定</th><th class="c-blk">被防</th><th class="c-hit">命中</th></tr>
         <tr><td class="name">热能爆发</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-state">可发动时</span><span class="tk-b"><i>1</i><i class="on">2</i><i class="on">3</i><i>4</i></span></span></span><span class="cmd-txt">可发动时 2+3</span></td><td class="fr">i16</td><td class="dmg">12</td><td class="rng"><span class="md">中</span></td><td class="blk plus"><i class="adl">防</i>+1</td><td class="ohit"><i class="adl">命中</i>+2c</td></tr>
@@ -1210,7 +1318,7 @@ html.dark footer { color: #98a4b1; }
   </tr></tbody></table>
 </section>
 <section class="keep"><!-- tk-combo-extras -->
-  <h2>十连 <span class="en">10 HIT COMBO</span></h2>
+  <h2 id="ten-strings">十连 <span class="en">10 HIT COMBO</span></h2>
   <table>
         <tr><th style="width:80px">招式</th><th>指令</th><th>发生</th><th style="width:56px">伤害</th><th style="width:240px">判定</th></tr>
         <tr><td class="name">十连·一</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-dir u"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep">›</span><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i>2</i><i class="on">3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep">›</span><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span></span></span><span class="cmd-txt">u+4,1,2,1+2,1,3,4,4,4,1</span></td><td class="fr">i23~26</td><td class="dmg">100</td><td class="rng"><span class="md">中</span><span class="hi">上上</span><span class="md">中中</span><span class="hi">上</span><span class="lo">下下</span><span class="md">中中</span></td><td class="blk"><i class="adl">防</i>—</td><td class="ohit"><i class="adl">命中</i>—</td></tr>
@@ -1220,10 +1328,11 @@ html.dark footer { color: #98a4b1; }
 
 
 <!-- ============ 进阶攻略页 ============ -->
+<section id="frame-data" aria-labelledby="frame-heading"><h2 id="frame-heading">凌晓雨帧数表</h2><div class="frame-tools"><input hidden type="search" aria-label="搜索打击技名称或指令" placeholder="搜索打击技名称或指令" autocomplete="off" spellcheck="false" autocapitalize="off" aria-controls="frame-results"><span role="status" data-matches="匹配招式">常用指令示例</span><a hidden href="#attacks">查看打击技帧数 ↑</a></div><table aria-labelledby="frame-heading"><thead><tr><th scope="col">招式</th><th scope="col">发生</th><th scope="col">被防</th><th scope="col">命中</th></tr></thead><tbody id="frame-results"><tr><td><code>d/f+2</code> 肘击</td><td><span>i14</span></td><td><span>-6</span></td><td><span>+7</span></td></tr><tr><td><code>d+4</code> 小扫腿</td><td><span>i12</span></td><td><span>-15</span></td><td><span>-4</span></td></tr><tr><td><code>f+4</code> 回旋踢</td><td><span>i19</span></td><td><span>+1</span></td><td><span>+13</span></td></tr><tr><td><code>d/f+4</code> 前踢</td><td><span>i12</span></td><td><span>-4</span></td><td><span>+7</span></td></tr><tr><td><code>d/b+4</code> 胡桃夹</td><td><span>i18</span></td><td><span>-12</span></td><td><span>+4c</span></td></tr></tbody></table><p>发生为首击帧数。被防、命中后的帧差为正时你先行动，为负时对手先行动。</p></section>
 <section class="tipsPage">
   <header style="margin-bottom:8px">
     <h2>进阶攻略<small>连招 · 确反 · 实战技巧</small></h2>
-    <div class="sub">连招依据 Wavu Wiki (现行版本) · 打法参考 TekkenDocs (kanda)</div>
+    <div class="sub">连招依据 Wavu Wiki · 打法参考 TekkenDocs (kanda)</div>
   </header>
   <div class="legend" style="margin-top:6px">
     <b>术语</b>　<b>BnB</b>=万用基础连招(Bread and Butter,优先练熟)　|　<b>T!</b>=回旋(Tornado):命中空中对手使其横转、延长连招,每套连招限一次　|　<b>CH</b>=反击命中(Counter Hit):打中正在出招的对手,多数CH技有起浮/崩溃等强化效果　|　<b>确反</b>=对手招式被防住后利用其硬直的必中惩罚　|　<b>精粹(Staples)</b>=针对特定起手的更高伤害路线　|　<b>择/二择</b>=逼对手在站防(防中段)与蹲防(防下段)间二选一的猜拳局面,核心择=该角色主要的猜拳点
@@ -1252,7 +1361,7 @@ html.dark footer { color: #98a4b1; }
 
   </div>
   <div class="tpFull">
-      <h2>连招 (Wavu 现版本) <span class="en">COMBOS</span></h2>
+      <h2 id="combos">连招 (Wavu) <span class="en">COMBOS</span></h2>
       <table class="cb">
         <tr><th style="width:225px">起手</th><th>路线 (T!=回旋 · ~=紧接 · →=下一招)</th></tr>
         <tr><td class="cmd"><b>万用BnB</b> <span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-dir b"></span><span class="tk-sep">+</span><span class="tk-b"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-txt">/</span><span class="tk-dir uf"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i class="on">3</i><i>4</i></span><span class="tk-txt">(+53)</span></span></span><span class="cmd-txt">b+1+2 / u/f+3 (+53)</span></td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-dir df"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-dir f"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-dir f"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i class="on">3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-state">背身</span><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-tbang">T!</span><span class="tk-sep tk-arw">→</span><span class="tk-dir ub"></span><span class="tk-sep">+</span><span class="tk-b"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i></span><span class="tk-sep">~</span><span class="tk-state">催眠</span><span class="tk-b"><i>1</i><i>2</i><i class="on">3</i><i class="on">4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-dir f"></span><span class="tk-dir f hold"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i>2</i><i>3</i><i class="on">4</i></span><span class="tk-sep tk-arw">→</span><span class="tk-state">催眠</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span></span></span><span class="cmd-txt">d/f+2 → f+2 → f+3,1 → 背身1,2 T! → u/b+1+2~催眠3+4 → f,F+4 → 催眠2</span></td></tr>
@@ -1273,7 +1382,7 @@ html.dark footer { color: #98a4b1; }
   </div>
   <table class="lt"><tbody><tr>
   <td class="ltc">
-      <h2 style="margin-top:10px">确定反击 <span class="en">PUNISHERS</span></h2>
+      <h2 id="punishers" style="margin-top:10px">确定反击 <span class="en">PUNISHERS</span></h2>
       <table>
         <tr><th>帧数</th><th>指令</th><th>说明</th></tr>
         <tr><td>立姿 10f</td><td class="cmd"><span class="cmd-gfx"><span class="tk-in tk-sm"><span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span><span class="tk-sep">›</span><span class="tk-dir d"></span><span class="tk-sep">+</span><span class="tk-b"><i>1</i><i class="on">2</i><i>3</i><i>4</i></span></span></span><span class="cmd-txt">1, d+2</span></td><td>转背身续压</td></tr>
@@ -1372,24 +1481,29 @@ html.dark footer { color: #98a4b1; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b712855303a44c2ab09217bf6703fe1"}'></script><!-- End Cloudflare Web Analytics -->
-<script id="back-nav-script">/* ---- back navigation: character page -> hub -------------------------
-   Shared verbatim by both page families (36 generator pages via
-   build_season2.py, 5 legacy pipeline pages via patch_legacy_back_nav.py).
-   Nothing here is required for the breadcrumb to work -- that is a plain
-   <a>, and the reveal bar stays parked off-screen when this never runs.
-   ------------------------------------------------------------------- */
+<script id="back-nav-script">/* Shared by generated and legacy character pages. */
 (() => {
   const HOME = 'index.html';
+  const sections = new Set([
+    'top', 'throws', 'attacks', 'stances', 'frame-data',
+    'heat', 'ten-strings', 'combos', 'punishers',
+  ]);
+
+  // Only carry shared section IDs across translations. Keep the links
+  // relative, including when the user copies one or opens it in a new tab.
+  function syncSection() {
+    const id = location.hash.slice(1);
+    const shared = sections.has(id) || /^stance-\d+$/.test(id);
+    const hash = shared && document.getElementById(id) ? location.hash : '';
+    document.querySelectorAll('.lcseg a[hreflang]').forEach((link) => {
+      const path = link.getAttribute('href').split('#')[0];
+      link.setAttribute('href', path + hash);
+    });
+  }
 
   // Only when the visitor actually arrived from the hub: going back instead of
   // navigating restores its scroll position and search term. A fresh visit
   // (bookmark, search result, shared link) still needs a real navigation.
-  //
-  // Any same-origin index.html counts, not just one in this page's own
-  // directory. The site has exactly three and they are all hubs, and the five
-  // Simplified-only pipeline pages are reached from /en/ and /zh-Hant/ as
-  // ../name.html -- requiring the same directory sent those visitors back to
-  // the Simplified hub, losing both their language and their scroll position.
   function cameFromHub() {
     if (!document.referrer) return false;
     let referrer;
@@ -1399,16 +1513,26 @@ html.dark footer { color: #98a4b1; }
       return false;
     }
     if (referrer.origin !== location.origin) return false;
-    const leaf = referrer.pathname.slice(referrer.pathname.lastIndexOf('/') + 1);
-    return leaf === '' || leaf === HOME;
+    const directory = new URL('./', location.href).pathname;
+    return referrer.pathname === directory || referrer.pathname === directory + HOME;
   }
 
+  // A fragment jump adds a history entry on this same page. Once that has
+  // happened, even clearing the hash cannot guarantee Back leads to the hub.
+  let useBack = !location.hash && cameFromHub();
+  if (location.hash) syncSection();
+  addEventListener('hashchange', () => {
+    useBack = false;
+    syncSection();
+  });
+
   document.querySelectorAll('[data-home]').forEach((link) => {
+    if (location.protocol === 'file:') link.setAttribute('href', HOME);
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
       // never hijack open-in-new-tab / new-window
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (history.length < 2 || !cameFromHub()) return;
+      if (!useBack || location.hash || history.length < 2) return;
       event.preventDefault();
       history.back();
     });
@@ -1478,6 +1602,88 @@ html.dark footer { color: #98a4b1; }
   Object.entries(columnButtons).forEach(([mode, id]) => {
     document.getElementById(id).addEventListener('click', () => setColumns(mode));
   });
+
+  const guide = document.getElementById('frame-data');
+  if (!guide) return;
+  const search = guide.querySelector('input');
+  const status = guide.querySelector('[role="status"]');
+  const sampleLabel = status.textContent;
+  const results = document.getElementById('frame-results');
+  const examples = Array.from(results.children);
+  const allFrames = guide.querySelector('a[href="#attacks"]');
+  allFrames.hidden = search.hidden = false;
+  allFrames.addEventListener('click', (event) => {
+    if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      setColumns('fd');
+    }
+  });
+
+  // Index only on first use. The cells are the source for both the samples
+  // and live results. Counter hit is a different value from a normal hit.
+  let moves;
+  function value(cell) {
+    const copy = cell.cloneNode(true);
+    copy.querySelectorAll('.tag,.adl,.adch').forEach(node => node.remove());
+    return copy.textContent.trim();
+  }
+  function normalized(text) {
+    return text.replace(/([du])\/([fb])/gi, '$1$2').replace(/\s+/g, '');
+  }
+  function readMoves() {
+    // Kunimitsu's Heat summary lists several commands in one row. It has no
+    // startup cell and is not a move, unlike an attack with a printed dash.
+    const unique = new Map();
+    for (const block of document.querySelectorAll('td.fr ~ td.blk')) {
+      const row = block.parentElement;
+      const cmd = row.querySelector('.cmd-txt') || row.querySelector('td.cmd');
+      const input = value(cmd);
+      const name = value(row.querySelector('td.name'));
+      const hit = row.querySelector('td.ohit');
+      const stats = [value(row.querySelector('td.fr')), block.title || value(block), hit.title || value(hit)];
+      // Heat and stance tables can repeat the exact same attack.
+      unique.set(JSON.stringify([input, name, ...stats]), {
+        input, name, stats, key: normalized(input), label: normalized(name).toLowerCase(),
+      });
+    }
+    return Array.from(unique.values());
+  }
+  function resultRow(move) {
+    const row = document.createElement('tr');
+    const command = document.createElement('code');
+    command.textContent = move.input;
+    row.insertCell().append(command, ' ', move.name);
+    move.stats.forEach(stat => {
+      const cell = row.insertCell();
+      for (const part of stat.split(/(?<=[~/ ])/)) {
+        if (cell.firstChild) cell.appendChild(document.createElement('wbr'));
+        const token = document.createElement('span');
+        token.textContent = part;
+        cell.appendChild(token);
+      }
+    });
+    return row;
+  }
+  function find() {
+    const key = normalized(search.value);
+    if (!key) {
+      status.textContent = sampleLabel;
+      results.replaceChildren(...examples);
+      return;
+    }
+    if (!moves) moves = readMoves();
+    const query = key.toLowerCase();
+    const matches = moves.filter(move =>
+      move.key.toLowerCase().includes(query) || move.label.includes(query)
+    );
+    // Preserve the distinction between tapping and holding a direction.
+    const rank = move => move.key === key || move.label === query ? 0
+      : move.key.startsWith(key) || move.label.startsWith(query) ? 1 : 2;
+    matches.sort((a, b) => rank(a) - rank(b));
+    status.textContent = status.dataset.matches + ' · ' + matches.length;
+    results.replaceChildren(...matches.map(resultRow));
+  }
+  search.addEventListener('input', find);
+  window.addEventListener('pageshow', () => { if (search.value) find(); });
 })();
 (() => {
   // what a lit cell of a button grid is labelled with: Tekken's 1-4, or the

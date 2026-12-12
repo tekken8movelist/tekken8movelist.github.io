@@ -266,8 +266,8 @@ TABLE_HEADS = {
 PHRASES = {
     # -- shared chrome ----------------------------------------------------
     "全角色": "All fighters",
-    "全角色出招表": "All movelists",
-    "返回全角色选择": "Back to the fighter list",
+    "全角色出招表": "All fighters",
+    "返回全角色出招表": "All fighters",
     "快速导航": "Quick navigation",
     "首页": "Home",
     "铁拳 8 出招表": "TEKKEN 8 move list",
@@ -374,7 +374,7 @@ PHRASES = {
     "进阶攻略": "Advanced guide",
     "核心招式": "Key moves",
     "连招": "Combos",
-    "连招 (Wavu 现版本)": "Combos (Wavu, current patch)",
+    "连招 (Wavu)": "Combos (Wavu)",
     "确定反击": "Punishers",
     "确反": "Punishers",
     "确反 &amp; 惩罚要点": "Punishers &amp; what to punish with",
@@ -514,30 +514,30 @@ PHRASES = {
 
     # -- meta descriptions and intros -------------------------------------
     '风间准（Jun Kazama）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技，架势：幻月、出云、御生，热能技，十连技，连招、确反与实战技巧。TEKKEN 8 Jun Kazama move list & frame data.':
-        'TEKKEN 8 Jun Kazama move list: every command with frame data, throws, Genjitsu, Izumo and Miare stances, Heat moves, the 10-hit combo, combos and punishers.',
+        'TEKKEN 8 Jun Kazama move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Genjitsu, Izumo and Miare.',
     # the same sentence as the head attributes carry it (escaped)
     '风间准（Jun Kazama）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技，架势：幻月、出云、御生，热能技，十连技，连招、确反与实战技巧。TEKKEN 8 Jun Kazama move list &amp; frame data.':
-        'TEKKEN 8 Jun Kazama move list: every command with frame data, throws, Genjitsu, Izumo and Miare stances, Heat moves, the 10-hit combo, combos and punishers.',
+        'TEKKEN 8 Jun Kazama move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Genjitsu, Izumo and Miare.',
     '凌晓雨（Ling Xiaoyu）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技，架势：凤凰、雨舞背身、催眠师，热能技，十连技，连招、确反与框架陷阱。TEKKEN 8 Ling Xiaoyu move list & frame data.':
-        'TEKKEN 8 Ling Xiaoyu move list: every command with frame data, throws, Phoenix and Hypnotist stances, Heat moves, the 10-hit combo, combos and punishers.',
+        'TEKKEN 8 Ling Xiaoyu move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Phoenix, Rain Dance and Hypnotist.',
     # the same sentence as the head attributes carry it (escaped)
     '凌晓雨（Ling Xiaoyu）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技，架势：凤凰、雨舞背身、催眠师，热能技，十连技，连招、确反与框架陷阱。TEKKEN 8 Ling Xiaoyu move list &amp; frame data.':
-        'TEKKEN 8 Ling Xiaoyu move list: every command with frame data, throws, Phoenix and Hypnotist stances, Heat moves, the 10-hit combo, combos and punishers.',
+        'TEKKEN 8 Ling Xiaoyu move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Phoenix, Rain Dance and Hypnotist.',
     '国光二世（Kunimitsu II）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技与当身，架势：火遁、刹那驱，热能技，十连技，连招、确反与实战技巧。TEKKEN 8 Kunimitsu II move list & frame data.':
-        'TEKKEN 8 Kunimitsu II move list: every command with frame data, throws, parries, Katon and Setsunagake stances, Heat moves, the 10-hit combo and punishers.',
+        'TEKKEN 8 Kunimitsu II move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Katon and Setsunagake.',
     # the same sentence as the head attributes carry it (escaped)
     '国光二世（Kunimitsu II）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技与当身，架势：火遁、刹那驱，热能技，十连技，连招、确反与实战技巧。TEKKEN 8 Kunimitsu II move list &amp; frame data.':
-        'TEKKEN 8 Kunimitsu II move list: every command with frame data, throws, parries, Katon and Setsunagake stances, Heat moves, the 10-hit combo and punishers.',
+        'TEKKEN 8 Kunimitsu II move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Katon and Setsunagake.',
     '克莱夫·罗兹菲尔德（Clive Rosfield）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技与当身，架势：光之翼、上升气流、不死鸟瞬移，热能技，十连技，连招与确反要点。TEKKEN 8 Clive Rosfield move list & frame data.':
-        'TEKKEN 8 Clive Rosfield move list: every command with frame data, throws, parries, Wings of Light and Updraft stances, Heat moves, combos and punishers.',
+        'TEKKEN 8 Clive Rosfield move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Wings of Light and Updraft.',
     # the same sentence as the head attributes carry it (escaped)
     '克莱夫·罗兹菲尔德（Clive Rosfield）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技与当身，架势：光之翼、上升气流、不死鸟瞬移，热能技，十连技，连招与确反要点。TEKKEN 8 Clive Rosfield move list &amp; frame data.':
-        'TEKKEN 8 Clive Rosfield move list: every command with frame data, throws, parries, Wings of Light and Updraft stances, Heat moves, combos and punishers.',
+        'TEKKEN 8 Clive Rosfield move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Wings of Light and Updraft.',
     '马歇尔·洛（Marshall Law）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技，架势：龙构、背身，热能技，十连技，连招、确反与实战攻略。TEKKEN 8 Marshall Law move list & frame data.':
-        'TEKKEN 8 Marshall Law move list: every command with frame data, throws, Dragon Charge stance, Heat moves, the 10-hit combo, combos, punishers and tips.',
+        'TEKKEN 8 Marshall Law move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Dragon Charge and Heat.',
     # the same sentence as the head attributes carry it (escaped)
     '马歇尔·洛（Marshall Law）《铁拳8》中文出招表：完整招式指令与图形化按键，逐招发生帧，投技，架势：龙构、背身，热能技，十连技，连招、确反与实战攻略。TEKKEN 8 Marshall Law move list &amp; frame data.':
-        'TEKKEN 8 Marshall Law move list: every command with frame data, throws, Dragon Charge stance, Heat moves, the 10-hit combo, combos, punishers and tips.',
+        'TEKKEN 8 Marshall Law move list with PS5 and Xbox inputs. Search frame data, check combos and punishers, or jump to Dragon Charge and Heat.',
     "本页收录《铁拳8》（TEKKEN 8）风间准（Jun Kazama）的完整出招表与帧数表"
     "（frame data），并整理进阶连招与实战技巧，供对局间隙快速查阅。":
         "The complete TEKKEN 8 Jun Kazama move list and frame data, with "
@@ -590,18 +590,18 @@ PHRASES = {
         "Data: Wavu Wiki (wavu.wiki/t/Law_movelist · Law_combos) · "
         "Gameplay notes: TekkenDocs Law Guide by Landon D · move names are "
         "Wavu's where Wavu publishes one",
-    "连招依据 Wavu Wiki (现行版本) · 打法参考 TekkenDocs (Pagani)":
-        "Combos from Wavu Wiki (current patch) · gameplay notes from "
+    "连招依据 Wavu Wiki · 打法参考 TekkenDocs (Pagani)":
+        "Combos from Wavu Wiki · gameplay notes from "
         "TekkenDocs (Pagani)",
-    "连招依据 Wavu Wiki (现行版本) · 打法参考 TekkenDocs (kanda)":
-        "Combos from Wavu Wiki (current patch) · gameplay notes from "
+    "连招依据 Wavu Wiki · 打法参考 TekkenDocs (kanda)":
+        "Combos from Wavu Wiki · gameplay notes from "
         "TekkenDocs (kanda)",
-    "连招依据 Wavu Wiki (现行版本) · 打法参考 esports.gg":
-        "Combos from Wavu Wiki (current patch) · gameplay notes from esports.gg",
-    "连招依据 Wavu Wiki (现行版本) · 打法参考 GameRant":
-        "Combos from Wavu Wiki (current patch) · gameplay notes from GameRant",
-    "连招依据 Wavu Wiki 当前页面 · 打法参考 TekkenDocs Season 2 Law Guide by Landon D":
-        "Combos from Wavu Wiki (current page) · gameplay notes from TekkenDocs "
+    "连招依据 Wavu Wiki · 打法参考 esports.gg":
+        "Combos from Wavu Wiki · gameplay notes from esports.gg",
+    "连招依据 Wavu Wiki · 打法参考 GameRant":
+        "Combos from Wavu Wiki · gameplay notes from GameRant",
+    "连招依据 Wavu Wiki · 打法参考 TekkenDocs Season 2 Law Guide by Landon D":
+        "Combos from Wavu Wiki · gameplay notes from TekkenDocs "
         "Season 2 Law Guide by Landon D",
 
     # -- combo legend rows ------------------------------------------------

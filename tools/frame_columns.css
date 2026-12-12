@@ -49,6 +49,110 @@ td.ohit .adch {
 td.ohit .nb,
 td.blk .nb { white-space: nowrap; }
 
+/* Plain fragment links work before the scripts run, including a direct link
+   to the five example inputs. The search controls appear only with JS. */
+.move-jumps,
+#frame-data {
+  --guide-line: #c9d0d6;
+  --guide-tint: #f1f4f7;
+  --guide-ink: #233344;
+  color: var(--guide-ink);
+}
+html.dark .move-jumps,
+html.dark #frame-data {
+  --guide-line: #36414f;
+  --guide-tint: #19212b;
+  --guide-ink: #e1e9f3;
+}
+.move-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+  font-size: 11px;
+}
+.move-jumps a,
+#frame-data a {
+  color: inherit;
+  padding: 6px 11px;
+  background: var(--guide-tint);
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.move-jumps a:hover,
+#frame-data a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(section, h2, .stance-cell, #heat, #ten-strings):target {
+  scroll-margin-top: 38px;
+}
+#frame-data { margin: 12px 0; font-size: 11px; }
+#frame-data .frame-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 8px 0;
+}
+#frame-data input {
+  border: 1px solid var(--guide-line);
+  color: inherit;
+  background: transparent;
+  border-radius: 4px;
+  padding: 6px 9px;
+  font: inherit;
+  width: min(100%, 32ch);
+}
+#frame-data input::placeholder { color: inherit; opacity: .8; }
+#frame-data a { margin-left: auto; }
+/* Legacy sheets stack movement tables on phones. This four-column summary
+   keeps its header and data in the same table layout at every width. */
+#frame-data table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; }
+#frame-data thead { display: table-header-group; }
+#frame-data tbody { display: table-row-group; }
+#frame-data th,
+#frame-data td {
+  color: inherit;
+  font-size: inherit;
+  padding: 6px 9px;
+  text-align: left;
+  white-space: normal;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--guide-line);
+}
+#frame-data th { background: var(--guide-tint); letter-spacing: 0; }
+#frame-data th:first-child { width: 49%; }
+#frame-data td:not(:first-child), #frame-data code {
+  font-family: Consolas, "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+#frame-data td span { white-space: nowrap; }
+#frame-data code {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 7ch;
+  font-weight: 700;
+  white-space: normal;
+}
+#frame-data p { margin: 7px 0 0; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .move-jumps { font-size: 12px; }
+  .move-jumps a { flex: 1 0 auto; padding: 8px; text-align: center; }
+  #frame-data { font-size: 12px; }
+  #frame-data input { width: 100%; font-size: 16px; }
+  #frame-data th, #frame-data td { padding: 7px 3px; }
+  #frame-data td:not(:first-child) { font-size: clamp(10.5px, 3.3vw, 12px); }
+  #frame-data th:first-child { width: 36%; }
+  #frame-data th:last-child { width: 25%; }
+  #frame-data code { display: block; }
+}
+
 /* the phone layouts drop the header row, so there the cell names itself */
 .adl { display: none; }
 

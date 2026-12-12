@@ -50,11 +50,12 @@ from frame_advantage import column_heads, column_switch  # noqa: E402
 from locales import (  # noqa: E402
     DEFAULT_LOCALE,
     LOCALES,
-    alternate_links,
+    with_alternate_links,
     public_url,
     strings,
 )
 from move_name_en import english_name  # noqa: E402
+from move_guide import strip_guide, with_guide  # noqa: E402
 from patch_legacy_pages import LEGACY_PAGES  # noqa: E402
 from pad_labels import pad_legend, pad_switch  # noqa: E402
 from roster import ROSTER_BLOCK, render_roster  # noqa: E402
@@ -466,14 +467,7 @@ def retarget(markup: str, filename: str) -> str:
         r'(?<=<meta property="og:url" content=")[^"]*(?=")',
         public_url(LOCALE, filename), markup, count=1,
     )
-    canonical = f'<link rel="canonical" href="{public_url(LOCALE, filename)}">'
-    if canonical not in markup:
-        raise SystemExit(f"{filename}: canonical not rewritten")
-    if 'rel="alternate"' not in markup:
-        markup = markup.replace(
-            canonical, canonical + "\n" + alternate_links(filename), 1
-        )
-    return markup
+    return with_alternate_links(markup, LOCALE, filename)
 
 
 def swap_frame_chrome(markup: str, filename: str) -> str:
@@ -508,7 +502,7 @@ def swap_frame_chrome(markup: str, filename: str) -> str:
 def build(key: str, filename: str, missing: Missing) -> str:
     cfg = pipeline.CONFIG[key]
     names = load_wavu_names(key)
-    source = (SITE / filename).read_text(encoding="utf-8")
+    source = strip_guide((SITE / filename).read_text(encoding="utf-8"))
     title = escape(strings(LOCALE)["refNameTitle"], quote=True)
 
     head, marker, tips = source.partition(TIPS_MARKER)
@@ -546,7 +540,8 @@ def build(key: str, filename: str, missing: Missing) -> str:
         render_roster(filename, LOCALE, strings(LOCALE)["rosterLabel"]),
         1,
     )
-    return markup.replace(LOCALE_SLOT, locale_control(filename, current=LOCALE), 1)
+    markup = markup.replace(LOCALE_SLOT, locale_control(filename, current=LOCALE), 1)
+    return with_guide(markup, LOCALE)
 
 
 def main(argv: list[str] | None = None) -> int:

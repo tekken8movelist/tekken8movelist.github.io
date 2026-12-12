@@ -110,6 +110,7 @@ try {
             (Join-Path $PSScriptRoot 'locales.py'),
             (Join-Path $PSScriptRoot 'hub_i18n.py'),
             (Join-Path $PSScriptRoot 'build_hub.py'),
+            (Join-Path $PSScriptRoot 'move_guide.py'),
             (Join-Path $PSScriptRoot 'augment_hub.py'),
             (Join-Path $PSScriptRoot 'hub_fonts.py'),
             (Join-Path $PSScriptRoot 'build_legacy_hant.py'),
@@ -124,6 +125,7 @@ try {
             (Join-Path $PSScriptRoot 'wavu_snapshot.py'),
             (Join-Path $PSScriptRoot 'zh_hant.py'),
             (Join-Path $PSScriptRoot 'test_locales.py'),
+            (Join-Path $PSScriptRoot 'test_hub.py'),
             (Join-Path $PSScriptRoot 'test_zh_hant.py'),
             (Join-Path $PSScriptRoot 'test_legacy_en.py'),
             (Join-Path $PSScriptRoot 'test_season2_pages.py'),
@@ -162,6 +164,8 @@ for value in sys.argv[1:]:
             -ArgumentList @('-B', (Join-Path $PSScriptRoot 'build_sitemap.py'))
         Invoke-NativeStep -Label 'Run locale table tests' -FilePath $python `
             -ArgumentList @('-B', '-m', 'unittest', 'tools.test_locales', '-v')
+        Invoke-NativeStep -Label 'Run multilingual hub tests' -FilePath $python `
+            -ArgumentList @('-B', '-m', 'unittest', 'tools.test_hub', '-v')
         Invoke-NativeStep -Label 'Run Traditional conversion tests' -FilePath $python `
             -ArgumentList @('-B', '-m', 'unittest', 'tools.test_zh_hant', '-v')
         Invoke-NativeStep -Label 'Run Season 2 regression tests' -FilePath $python `
@@ -178,7 +182,7 @@ for value in sys.argv[1:]:
         if ($SkipBrowser) {
             Write-Host '==> Skip browser QA (-SkipBrowser)'
         } else {
-            Invoke-NativeStep -Label 'Run 360-state browser QA' -FilePath $node `
+            Invoke-NativeStep -Label 'Run three-locale character browser QA' -FilePath $node `
                 -ArgumentList @((Join-Path $PSScriptRoot 'validate_season2.mjs'))
             # wide and shallow where the QA above is deep: every page incl. the
             # hubs and the pipeline pages, at 360/768/1024/1480, both themes
