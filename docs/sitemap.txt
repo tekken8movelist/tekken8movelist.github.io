@@ -1,6 +1,15 @@
 https://tekken8movelist.github.io/
 https://tekken8movelist.github.io/zh-Hant/
 https://tekken8movelist.github.io/en/
+https://tekken8movelist.github.io/switch-lab.html
+https://tekken8movelist.github.io/zh-Hant/switch-lab.html
+https://tekken8movelist.github.io/en/switch-lab.html
+https://tekken8movelist.github.io/frame-explorer.html
+https://tekken8movelist.github.io/zh-Hant/frame-explorer.html
+https://tekken8movelist.github.io/en/frame-explorer.html
+https://tekken8movelist.github.io/frame-review.html
+https://tekken8movelist.github.io/zh-Hant/frame-review.html
+https://tekken8movelist.github.io/en/frame-review.html
 https://tekken8movelist.github.io/alisa_tk8_movelist.html
 https://tekken8movelist.github.io/zh-Hant/alisa_tk8_movelist.html
 https://tekken8movelist.github.io/en/alisa_tk8_movelist.html

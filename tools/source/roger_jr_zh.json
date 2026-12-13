@@ -17,6 +17,7 @@
     "ROC (Rocket Stance)": "火箭架势",
     "AST (Astronauts)": "宇航员",
     "BOB (Bobbin Dance)": "摇摆舞步",
+    "BT": "背身",
     "Others": "其他招式",
     "Throws": "投技"
   },
@@ -143,6 +144,7 @@
     "Roger_Jr.-AST.3+4": "太空摔",
     "Roger_Jr.-BOB.1": "风车拳",
     "Roger_Jr.-BOB.2": "银河上勾拳",
+    "Roger_Jr.-BOB.db": "取消摇摆舞步",
     "Roger_Jr.-BT.1": "背身左拳",
     "Roger_Jr.-BT.2": "背身右拳",
     "Roger_Jr.-BT.3": "旋尾",

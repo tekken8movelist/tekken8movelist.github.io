@@ -87,9 +87,46 @@ html.dark #frame-data {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.move-jumps .switch-entry,
+#frame-data .switch-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #154c75;
+  background: #e6f3ff;
+  box-shadow: inset 0 0 0 1px #a2c8e4;
+  font-weight: 700;
+  white-space: nowrap;
+}
+html.dark .move-jumps .switch-entry,
+html.dark #frame-data .switch-entry {
+  color: #bfdeff;
+  background: #192f47;
+  box-shadow: inset 0 0 0 1px #385c80;
+}
+.switch-entry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.switch-command { font-family: Consolas, monospace; font-weight: 600; }
+.switch-command:empty { display: none; }
 :is(section, h2, .stance-cell, #heat, #ten-strings):target {
   scroll-margin-top: 38px;
 }
+#attacks tr[id^="attack-"]:target {
+  --focus-row: #985400;
+  --focus-bg: #fff3d6;
+  background: var(--focus-bg);
+  scroll-margin-top: max(56px, 16vh);
+  outline: 2px solid var(--focus-row);
+  outline-offset: -2px;
+}
+html.dark #attacks tr[id^="attack-"]:target {
+  --focus-row: #ffc875;
+  --focus-bg: #352a1a;
+}
+#attacks tr[id^="attack-"]:target > td { background: var(--focus-bg); }
 #frame-data { margin: 12px 0; font-size: 11px; }
 #frame-data .frame-tools {
   display: flex;
@@ -109,6 +146,7 @@ html.dark #frame-data {
 }
 #frame-data input::placeholder { color: inherit; opacity: .8; }
 #frame-data a { margin-left: auto; }
+#frame-data .switch-entry { margin-left: 0; }
 /* Legacy sheets stack movement tables on phones. This four-column summary
    keeps its header and data in the same table layout at every width. */
 #frame-data table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; }
@@ -146,6 +184,10 @@ html.dark #frame-data {
   .move-jumps a { flex: 1 0 auto; padding: 8px; text-align: center; }
   #frame-data { font-size: 12px; }
   #frame-data input { width: 100%; font-size: 16px; }
+  #frame-data .frame-tools { column-gap: 6px; }
+  #frame-data .frame-tools [role="status"] { flex-basis: 100%; }
+  #frame-data .frame-tools a { padding: 8px 7px; margin-left: 0; }
+  #frame-data .frame-tools .switch-entry { margin-left: auto; }
   #frame-data th, #frame-data td { padding: 7px 3px; }
   #frame-data td:not(:first-child) { font-size: clamp(10.5px, 3.3vw, 12px); }
   #frame-data th:first-child { width: 36%; }

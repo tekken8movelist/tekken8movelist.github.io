@@ -467,9 +467,9 @@ CHARACTERS = {
         "canonical": "Roger Jr.",
         "filename": "rogerjr_tk8_movelist.html",
         "css_class": "tk-char-rogerjr",
-        "moves": 137,
-        "visible": 137,
-        "startup_coverage": 126,
+        "moves": 138,
+        "visible": 138,
+        "startup_coverage": 130,
         "combos_count": 15,
         "movelist": "https://wavu.wiki/t/Roger_Jr._movelist",
         "combos": "https://wavu.wiki/t/Roger_Jr._combos",
@@ -514,7 +514,7 @@ EXPECTED_PARTITIONS = {
     'lidia': (6, 106, {'HRS (Horse Stance)': 11, 'CAT (Cat Stance)': 14, 'WLF (Stalking Wolf Stance)': 10, 'HAE (Heaven and Earth)': 6}, 14, 9),
     'heihachi': (7, 86, {'CD (Wind God Step)': 16, "RAI (Thunder God's Kamae)": 6, "FUJ (Wind God's Kamae)": 11, 'WAR (Warrior Instinct)': 11}, 15, 0),
     'bob': (8, 132, {'CD (United Step/Crouch Dash)': 10, 'BAL (Spinner Ball)': 11}, 11, 0),
-    'roger_jr': (11, 97, {'ROC (Rocket Stance)': 10, 'AST (Astronauts)': 5, 'BOB (Bobbin Dance)': 2}, 12, 0),
+    'roger_jr': (11, 90, {'ROC (Rocket Stance)': 10, 'AST (Astronauts)': 5, 'BOB (Bobbin Dance)': 3, 'BT': 7}, 12, 0),
 }
 
 KNOWN_AGGREGATE_DAMAGE = {
@@ -570,7 +570,7 @@ KNOWN_AGGREGATE_DAMAGE = {
     'lidia': {'Lidia-CH.db+3', 'Lidia-H.2+3', 'Lidia-R.df+1+2'},
     'heihachi': {'Heihachi-H.2+3', 'Heihachi-R.df+1+2'},
     'bob': {'Bob-R.df+1+2', 'Bob-b+1+3'},
-    'roger_jr': {'Roger_Jr.-R.df+1+2'},
+    'roger_jr': {'Roger_Jr.-R.df+1+2', 'Roger_Jr.-df+3+4'},
 }
 
 # verified against the wiki: genuinely huge damage values, not join artifacts
@@ -789,6 +789,25 @@ def load_builder_module():
 
 
 class Season2SourceContractTests(unittest.TestCase):
+    def test_roger_jr_preserves_first_impact_and_variant_inputs(self):
+        source = load_json(TOOLS / "source" / "roger_jr.json")
+        moves = {move["command"]: move for move in source["moves"]}
+        resolver = load_builder_module().StartupResolver(source["moves"])
+        # Wavu revision 64280 supplies a follow-up timing for the last hit.
+        # Treating i23 as the startup of the whole string would hide the jab.
+        arrows = [m for m in source["moves"] if m["command"] == "1,2,2"]
+        self.assertCountEqual([m["section"] for m in arrows], ["n", "Heat"])
+        for move in arrows:
+            self.assertEqual((move["startup"], move["hit"]), (",i23", "+17d"))
+            self.assertEqual(resolver.resolve(move["command"], move["startup"]), "i10")
+        bomb = moves["df+2"]
+        self.assertEqual((bomb["hit"], bomb["counter_hit"], bomb["recovery"]), ("+9", "+18", "ROC"))
+        self.assertEqual(moves["uf+4"]["hit"], "+32a (+22)")
+        for base, variant, impact in (("f+1+4", "f,hcf+1", "i10"), ("f+2+3", "f,hcf+2", "i11")):
+            self.assertIn(variant, moves[base]["alt"])
+            self.assertEqual(moves[variant]["startup"], impact)
+            self.assertEqual(moves[base]["startup"], "i14")
+
     def test_snapshots_have_complete_expected_cardinality(self):
         for key, cfg in CHARACTERS.items():
             with self.subTest(character=key):

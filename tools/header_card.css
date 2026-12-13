@@ -330,10 +330,9 @@ h2 {
   border-radius: 2px;
 }
 
-/* Touch screens: the band's switches (主题 / 记法 / 语言) are 16-20px tall,
-   under the 24px minimum target size (WCAG 2.2 SC 2.5.8). Lighthouse's mobile
-   audit flagged #thl and #nt on 2026-11-19. Only coarse pointers get the extra
-   height, so the desktop band keeps its density. */
+/* Keep adjacent controls usable at narrow widths with either pointer type. */
+header .ntgl button { min-height: 24px; min-width: 24px; }
+
 @media (pointer: coarse) {
   header .ntgl button {
     padding-top: 7px;

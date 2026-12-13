@@ -12,6 +12,7 @@ sync by hand:
      node Google reads the site name from (tools/site_identity.py). This is
      the page at the root of the host, so it is the one that counts.
   4. portrait descriptions and accessible link names from the visible plates
+  5. the localized practice tools, independent of the fighter grid
 
 Safe to re-run: every edit detects its own output and no-ops.
 """
@@ -27,6 +28,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from hub_fonts import apply_hub_fonts  # noqa: E402
+from hub_tools import with_tools  # noqa: E402
 from hub_i18n import (  # noqa: E402
     HUB, LANGUAGE_GROUP, label_portraits, locale_control, with_alternates,
 )
@@ -120,6 +122,7 @@ def main() -> int:
     # the hreflang cluster needs its return links here too
     markup = with_alternates(markup, "hans")
     markup = add_site_identity(markup)
+    markup = with_tools(markup, "hans")
     # web fonts subset to this page's own text (tools/hub_fonts.py)
     markup = apply_hub_fonts(markup)
     HUB.write_text(markup, encoding="utf-8", newline="\n")

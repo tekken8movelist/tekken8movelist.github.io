@@ -87,6 +87,24 @@ class LawPageContractTest(unittest.TestCase):
         self.assertEqual(pipeline.lookup("d+1+2", cfg, frames, lower), "—")
         self.assertIsNone(pipeline.lookup("f+1", cfg, frames, lower))
 
+    def test_tap_and_hold_kicks_keep_their_own_inputs_and_frames(self) -> None:
+        rows = re.findall(r"<tr\b[^>]*>(?:(?!<tr\b).)*?</tr>", self.html, re.S)
+        for name, command, direction, startup, damage, block, hit in (
+            ("升龙踢", "u/f+4", "uf", "i15", "14", "-13", "+33a (+23)"),
+            ("空翻踢", "U/F+4", "uf hold", "i18", "23", "-17", "+28a (+18)"),
+            ("后空翻踢", "U/F+4,3", "uf hold", "i18", "23 16", "-14", "+78a (+62)"),
+        ):
+            with self.subTest(command=command):
+                matches = [row for row in rows if f'<td class="name">{name}</td>' in row]
+                self.assertEqual(len(matches), 1)
+                row = matches[0]
+                self.assertIn(f'<span class="cmd-txt">{command}</span>', row)
+                self.assertIn(f'<span class="tk-dir {direction}"></span>', row)
+                self.assertIn(f'<td class="fr">{startup}</td>', row)
+                self.assertIn(f'<td class="dmg">{damage}</td>', row)
+                self.assertIn(f'<i class="adl">防</i>{block}</td>', row)
+                self.assertIn(f'<i class="adl">命中</i>{hit}</td>', row)
+
     def test_rendered_startups_match_wavu_lookup(self) -> None:
         cfg = pipeline.CONFIG["law"]
         frames, lower = pipeline.load_wavu(WAVU)
@@ -192,7 +210,10 @@ class LawPageContractTest(unittest.TestCase):
             self.assertEqual(chunk.count('<td class="name">'), expected_moves)
             bodies = re.findall(r"<tbody>(.*?)</tbody>", chunk, re.S)
             self.assertEqual(len(bodies), 2)
-            rows = [re.findall(r"<tr>(.*?)</tr>", body, re.S) for body in bodies]
+            rows = [
+                re.findall(r'<tr(?: id="attack-[a-z0-9-]+")?>(.*?)</tr>', body, re.S)
+                for body in bodies
+            ]
             self.assertEqual(tuple(map(len, rows)), expected_rows)
             self.assertTrue(
                 all(row.count("<td") == expected_cells for side in rows for row in side)

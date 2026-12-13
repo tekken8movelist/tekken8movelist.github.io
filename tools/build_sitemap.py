@@ -34,6 +34,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from locales import LOCALES, alternate_urls, public_url  # noqa: E402
+from hub_tools import TOOLS as PRACTICE_TOOLS  # noqa: E402
 
 SITE = TOOLS.parent / "docs"
 SITEMAP = SITE / "sitemap.xml"
@@ -47,9 +48,9 @@ def locale_dir(locale: str) -> Path:
 
 
 def built_pages() -> dict[str, list[str]]:
-    """filename -> the locales it exists in, hub first, then characters."""
+    """filename -> the locales it exists in, hub first, tools, then characters."""
     pages: dict[str, list[str]] = {}
-    for name in ["index.html"] + sorted(
+    for name in ["index.html", *(tool.page for tool in PRACTICE_TOOLS)] + sorted(
         path.name for path in SITE.glob("*_tk8_movelist.html")
     ):
         present = [

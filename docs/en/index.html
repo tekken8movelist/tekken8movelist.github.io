@@ -6,7 +6,7 @@
 <meta name="msvalidate.01" content="08F83A498C9B32D5068AC187C695BD02">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEKKEN 8 Move List · Combos &amp; Frame Data for 43 Fighters</title>
-<meta name="description" content="Browse the TEKKEN 8 move list for 43 fighters. See PS5 and Xbox controller inputs, combos, throw breaks, startup frames and frame advantage on block and hit.">
+<meta name="description" content="Browse the TEKKEN 8 move list for 43 fighters. Learn combos and PS5 or Xbox inputs, compare startup and frames on block, and practice with flashcards.">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -20,13 +20,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="TEKKEN 8 Movelist">
 <meta property="og:title" content="TEKKEN 8 Move List · Combos &amp; Frame Data for 43 Fighters">
-<meta property="og:description" content="PS5 and Xbox inputs, combos and frame data for 43 TEKKEN 8 fighters.">
+<meta property="og:description" content="Check PS5 and Xbox inputs, learn combos and compare frame data across 43 TEKKEN 8 fighters.">
 <meta property="og:url" content="https://tekken8movelist.github.io/en/">
 <meta property="og:image" content="https://tekken8movelist.github.io/assets/homepage-preview.png">
 <meta property="og:image:alt" content="TEKKEN 8 Movelist fighter select">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TEKKEN 8 Move List · Combos &amp; Frame Data for 43 Fighters">
-<meta name="twitter:description" content="PS5 and Xbox inputs, combos and frame data for 43 TEKKEN 8 fighters.">
+<meta name="twitter:description" content="Check PS5 and Xbox inputs, learn combos and compare frame data across 43 TEKKEN 8 fighters.">
 <meta name="twitter:image" content="https://tekken8movelist.github.io/assets/homepage-preview.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://tekken8movelist.github.io/#website","name":"TEKKEN 8 Movelist","url":"https://tekken8movelist.github.io/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,10 @@
   --bg:#eceef1; --panel:#ffffff; --panel-alt:#f6f7f9;
   --ink:#1d1d1f; --muted:#69737d; --line:#e4e7ec; --kicker:#98a2ac;
   --tile-w:176px; --tile-h:214px;
+  --hub-font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
 }
+:root:lang(zh-Hant){--hub-font:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans SC",sans-serif}
+:root:lang(en){--hub-font:"Segoe UI","Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
 html.dark{
   color-scheme:dark;
   --bg:#0e1116; --panel:#161c24; --panel-alt:#1b222b;
@@ -50,7 +53,7 @@ html.dark{
 html{background:var(--bg)}
 body{
   background:var(--bg);color:var(--ink);
-  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:var(--hub-font);
   font-size:13px;line-height:1.5;
   transition:background .2s ease,color .2s ease;
 }
@@ -63,7 +66,7 @@ a{color:inherit;text-decoration:none}
 /* ============ header ============ */
 header{
   display:flex;align-items:flex-end;justify-content:space-between;
-  flex-wrap:wrap;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line);
+  flex-wrap:wrap;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line);
 }
 .kicker{
   display:flex;align-items:center;gap:10px;
@@ -82,7 +85,7 @@ h1{margin:8px 0 0;font-size:34px;font-weight:900;letter-spacing:1px;line-height:
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
 .seg button{
   border:0;padding:6px 14px;cursor:pointer;font-size:12px;font-weight:600;
-  font-family:"Noto Sans SC",sans-serif;background:transparent;color:var(--muted);
+  font-family:var(--hub-font);background:transparent;color:var(--muted);
   transition:all .15s ease;
 }
 .seg button.on{background:var(--ink);color:var(--bg)}
@@ -94,7 +97,7 @@ h1{margin:8px 0 0;font-size:34px;font-weight:900;letter-spacing:1px;line-height:
 .lseg{gap:1px;padding:2px;background:var(--panel)}
 .lseg a,.lseg button{
   border:0;padding:5px 12px;border-radius:999px;cursor:pointer;
-  font-size:12px;font-weight:600;font-family:"Noto Sans SC",sans-serif;
+  font-size:12px;font-weight:600;font-family:var(--hub-font);
   background:transparent;color:var(--muted);text-decoration:none;
   transition:all .15s ease;
 }
@@ -104,19 +107,24 @@ h1{margin:8px 0 0;font-size:34px;font-weight:900;letter-spacing:1px;line-height:
 .lseg button.on,.lseg [aria-current="true"]{background:var(--ink);color:var(--bg);cursor:default}
 /* ============ legend strip ============ */
 .legend{
-  display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;
-  margin:22px 0 18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;
-  background:linear-gradient(150deg,var(--panel),var(--panel-alt));
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  margin:12px 0 16px;padding:4px 0;
 }
-.legend .demo{display:flex;flex-direction:column;gap:8px}
+.legend .demo{display:flex;align-items:center;gap:12px;min-height:38px}
 .legend .cap{
-  font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);
+  width:145px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--muted);text-wrap:balance;
   font-family:"Saira",sans-serif;font-weight:600;
 }
-.legend .vr{width:1px;align-self:stretch;background:var(--line)}
-.legend .keys{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.legend .vr{width:1px;height:36px;background:var(--line)}
+.legend .keys{
+  flex:1;display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;
+  gap:10px 12px;font-size:11px;color:var(--muted);
+}
 .legend .keys div{display:flex;align-items:center;gap:7px}
-.txtdemo{font-family:"JetBrains Mono",monospace;font-size:20px;letter-spacing:1px}
+.legend .keys .tk-in{flex:none}
+.legend #demoGfx{font-size:17px}
+.txtdemo{font-family:"JetBrains Mono",monospace;font-size:16px;letter-spacing:1px}
 
 /* ============ search ============ */
 .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
@@ -134,7 +142,7 @@ h1{margin:8px 0 0;font-size:34px;font-weight:900;letter-spacing:1px;line-height:
 .cnt{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
 
 /* ============ group sections ============ */
-.gsec{margin-top:30px}
+.gsec{margin-top:22px}
 .ghead{
   display:flex;align-items:baseline;gap:14px;
   margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line);
@@ -211,7 +219,8 @@ h1{margin:8px 0 0;font-size:34px;font-weight:900;letter-spacing:1px;line-height:
 }
 
 /* soon placeholder card */
-.card.soon{border-style:dashed;opacity:.72}
+.card.soon{border-style:dashed}
+.card.soon .cimg img{opacity:.72}
 .soonc{
   position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:10px;
@@ -229,7 +238,6 @@ h1{margin:8px 0 0;font-size:34px;font-weight:900;letter-spacing:1px;line-height:
   border:1px solid var(--acc);border-radius:999px;padding:2px 8px;white-space:nowrap;
 }
 .card.soon .cnm b{color:var(--muted)}
-.card.soon .cnm i{opacity:.7}
 
 .none{display:none;padding:60px 20px;text-align:center;color:var(--muted)}
 .none.show{display:block}
@@ -415,27 +423,49 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 }
 
 @media (prefers-reduced-motion:reduce){
+  .card{animation:none}
   .card,.cimg img,.cplate,.cnm{transition:none}
 }
 
+@media (max-width:1340px){
+  .legend{gap:16px}
+  .legend .keys{grid-template-columns:repeat(2,minmax(0,1fr));max-width:56%;gap:8px}
+  .legend .vr{display:none}
+}
+@media (min-width:641px) and (max-width:960px){
+  .wrap{padding:20px 20px 50px}
+  header{gap:10px}
+  header>div:first-child{flex:1;min-width:220px}
+  h1{font-size:clamp(21px,3.5vw,29px)}
+  .sub{font-size:12px}
+  .ctl{flex-direction:column;gap:6px}
+  .ctl .grp{flex-direction:row;align-items:center;gap:6px}
+  .legend .demo{flex-direction:column;gap:6px;align-items:flex-start;max-width:33%}
+  .legend .cap{width:auto;letter-spacing:1px}
+  .legend #demoGfx{font-size:16px}
+  .legend .keys{max-width:66%;font-size:10px;column-gap:4px}
+  .legend .keys div{gap:4px}
+  .legend .keys .tk-sm{font-size:10px}
+}
 @media (max-width:640px){
   body{zoom:1}
-  .wrap{padding:16px 14px 48px}
+  .wrap{padding:12px 14px 48px}
+  header{gap:12px;padding-bottom:12px}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .card{height:auto}
   .cimg{flex:none;aspect-ratio:4/5}
   h1{font-size:26px}
   .ctl .seg button,.ctl .lseg a{min-height:32px;padding-inline:9px}
-  .legend{gap:12px;margin:16px 0;padding:12px}
-  .legend .vr{display:none}
-  .legend .keys{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;
-    font-size:clamp(10px,3vw,11px);gap:10px 6px;
-  }
-  .legend .keys div{gap:5px}
-  .legend .keys .tk-in{flex:none}
-  .gsec{margin-top:22px}
-  .ghead{gap:8px;margin-bottom:12px}
+  .legend{display:grid;gap:8px;margin:10px 0;padding:0 2px;justify-content:stretch}
+  .legend .demo{min-height:34px;justify-content:space-between}
+  .legend .cap{width:auto;letter-spacing:1.1px}
+  .legend #demoGfx{font-size:15px}
+  .legend .keys{max-width:none;font-size:clamp(10px,3vw,11px);gap:7px 6px}
+  .legend .keys div{gap:4px}
+  .legend .keys .tk-sm{font-size:10px}
+  .tools{gap:8px}
+  .gsec{margin-top:15px}
+  .ghead{gap:8px;padding-bottom:8px;margin-bottom:11px}
   .ghead .gk{font-size:11px;letter-spacing:1.5px}
   .ghead .gt{font-size:17px}
   .ghead .sp{display:none}
@@ -448,18 +478,133 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
   .footer-row{grid-template-columns:1fr;gap:4px}
   .footer-legal{margin-top:18px;padding-top:12px}
 }
-@media (max-width:389px){
-  header{gap:12px;padding-bottom:14px}
-  .tools{gap:8px}
-  .gsec{margin-top:16px}
-  .legend{margin:12px 0}
-  html[lang="en"] .legend .keys div{display:block;text-align:center}
-  html[lang="en"] .legend .keys .tk-in{display:flex;justify-content:center;margin-bottom:2px}
+@media (max-width:350px){
+  .legend .keys{font-size:10px}
+  .legend .keys div{gap:3px}
+  .legend .keys .tk-sm{font-size:9px}
 }
 </style>
 <noscript><style>
 .ctl .grp:first-child,.search,.card .cmono,.card .cwm{display:none}
 </style></noscript>
+<style id="hub-tools">
+[data-tool-shelf] {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 16px 0 0;
+}
+#practice-tools {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  font: 700 11px/1.4 "Saira", sans-serif;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #a0adbd;
+}
+#practice-tools::before {
+  content: "";
+  width: 13px;
+  height: 12px;
+  margin-left: 2px;
+  transform: skew(-24deg);
+  background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px);
+}
+.practice-links {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit,minmax(min(30%,205px),1fr));
+  gap: 6px;
+  border: 1px solid #283442;
+  border-radius: 10px;
+  background: linear-gradient(120deg,#16202b,#141b22 60%,#1c1b28);
+}
+.practice-links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 9px;
+  transition: background-color .16s ease;
+}
+.practice-links a + a::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  height: 60%;
+  left: -3px;
+  width: 1px;
+  background: #314051;
+}
+.practice-links svg {
+  flex: none;
+  color: var(--tool);
+}
+.practice-links b {
+  display: block;
+  color: var(--tool);
+  font-family: "Saira","Segoe UI",var(--hub-font);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .1px;
+}
+.practice-links small {
+  display: block;
+  margin-top: 3px;
+  color: #b7c6d6;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.practice-links a::after {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  color: var(--kicker);
+  transform: rotate(45deg);
+}
+.practice-links a:is(:hover,:focus-visible) {
+  background-color: color-mix(in srgb,var(--tool) 12%,transparent);
+}
+.practice-links a:is(:hover,:focus-visible)::after { color: var(--tool); }
+.practice-links a:focus-visible {
+  outline: 2px solid var(--tool);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-links a { transition: none; }
+}
+@media (max-width: 1230px) {
+  .practice-links small span { display: none; }
+}
+@media (max-width: 1090px) {
+  [data-tool-shelf] { display: block; }
+  #practice-tools { margin-bottom: 8px; }
+  #practice-tools::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+  .practice-links a { gap: 8px; padding: 10px; }
+}
+@media (max-width: 800px) {
+  .practice-links a::after { content: none; }
+  .practice-links a { gap: 6px; padding: 10px 7px; }
+  .practice-links svg { width: 20px; height: 20px; }
+  .practice-links b { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  [data-tool-shelf] { margin-top: 12px; }
+  #practice-tools { font-size: 10px; }
+  .practice-links a { flex-direction: column; padding: 10px 2px; text-align: center; }
+  .practice-links svg { width: 22px; height: 22px; }
+  .practice-links b { font-size: clamp(11px,3.5vw,13px); }
+  .practice-links small { font-size: clamp(10px,3vw,11px); margin-top: 2px; }
+}
+</style>
+<script defer src="../assets/tool-usage.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -474,7 +619,7 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
     <div class="grp">
       <span class="lbl">Notation</span>
       <span class="seg" id="notationSeg">
-        <button type="button" data-n="gfx">Buttons</button><button type="button" data-n="txt">Text</button>
+        <button type="button" aria-pressed="true" data-n="gfx">Buttons</button><button type="button" aria-pressed="false" data-n="txt">Text</button>
       </span>
     </div>
     <div class="grp"><span class="lbl">Language</span><span class="seg lseg" role="group" aria-label="Language"><a href="../" lang="zh-CN" hreflang="zh-Hans">简</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁</a><button type="button" class="on" aria-current="true" disabled>English</button></span></div>
@@ -482,6 +627,14 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 </header>
 
 <main>
+<nav data-tool-shelf aria-labelledby="practice-tools">
+  <h2 id="practice-tools">Practice tools</h2>
+  <div class="practice-links">
+    <a href="switch-lab.html" data-tool="switch" style="--tool:#89c5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-4-4m5 12H4l4 4"/><path d="m16 12 4-4M8 12l-4 4" opacity=".65"/></svg><span><b id="tool-switch">Switch Lab</b> <small id="tool-switch-hint">Two fighters<span> · same input</span></small></span></a>
+    <a href="frame-explorer.html" data-tool="explorer" style="--tool:#76dac1"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V4m5 15v-6m5 6V7" stroke-width="3"/></svg><span><b id="tool-explorer">Frame Explorer</b> <small id="tool-explorer-hint">All 43 fighters<span>, one input</span></small></span></a>
+    <a href="frame-review.html" data-tool="review" style="--tool:#c9aeff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="14" height="15" rx="2.5"/><path d="M3 16V5a2 2 0 0 1 2-2h11" opacity=".7"/><path d="m11 13 2.2 2.2L17 11"/></svg><span><b id="tool-review">Frame Review</b> <small id="tool-review-hint">Test yourself<span> with flashcards</span></small></span></a>
+  </div>
+</nav>
 <section class="legend">
   <div class="demo">
     <span class="cap">Example · Rainbow Kick (Xiaoyu)</span>
@@ -623,7 +776,9 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
     demoGfx.classList.toggle('hide', !gfx);
     demoTxt.classList.toggle('hide', gfx);
     nseg.querySelectorAll('button').forEach(function (b) {
-      b.classList.toggle('on', (b.dataset.n === 'gfx') === gfx);
+      var active = (b.dataset.n === 'gfx') === gfx;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed', String(active));
     });
   }
   nseg.addEventListener('click', function (e) {
@@ -684,6 +839,8 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
     return Math.max(n, 1);
   }
   document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.isComposing) return;
+    if (document.activeElement.closest('[data-tool-shelf]') && e.key !== '/') return;
     if (e.key === '/' && document.activeElement !== q) {
       e.preventDefault(); q.focus(); return;
     }

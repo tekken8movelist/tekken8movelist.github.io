@@ -40,6 +40,7 @@ from locales import (  # noqa: E402
     public_url,
 )
 from hub_fonts import apply_hub_fonts  # noqa: E402
+from hub_tools import with_tools  # noqa: E402
 from site_identity import (  # noqa: E402
     dump_structured,
     website_node,
@@ -364,6 +365,7 @@ def derive(markup: str, locale: str) -> str:
         locale_control(locale),
         "language control",
     )
+    markup = with_tools(markup, locale)
     # this tree's own text decides the Noto subset (tools/hub_fonts.py)
     return apply_hub_fonts(markup)
 

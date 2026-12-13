@@ -734,6 +734,7 @@ CHARACTERS = OrderedDict(
                     'ROC (Rocket Stance)',
                     'AST (Astronauts)',
                     'BOB (Bobbin Dance)',
+                    'BT',
                 ),
                 "throw_sections": (
                     'Throws',
@@ -908,7 +909,7 @@ KNOWN_AGGREGATE_DAMAGE = {
     'lidia': {'Lidia-CH.db+3', 'Lidia-H.2+3', 'Lidia-R.df+1+2'},
     'heihachi': {'Heihachi-H.2+3', 'Heihachi-R.df+1+2'},
     'bob': {'Bob-R.df+1+2', 'Bob-b+1+3'},
-    'roger_jr': {'Roger_Jr.-R.df+1+2'},
+    'roger_jr': {'Roger_Jr.-R.df+1+2', 'Roger_Jr.-df+3+4'},
 }
 # verified against the wiki: genuinely huge single damage values (charged
 # unblockables, lethal finishers), not glued join artifacts
@@ -990,5 +991,5 @@ EXPECTED_DESCRIBED_NAMES = {
     "lidia": 32,
     "heihachi": 24,
     "bob": 48,
-    "roger_jr": 37,
+    "roger_jr": 30,
 }

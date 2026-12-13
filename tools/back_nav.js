@@ -10,7 +10,8 @@
   // relative, including when the user copies one or opens it in a new tab.
   function syncSection() {
     const id = location.hash.slice(1);
-    const shared = sections.has(id) || /^stance-\d+$/.test(id);
+    const shared = sections.has(id) || /^stance-\d+$/.test(id)
+      || /^attack-(?:[ud][fb]?|[fb])?[1-4](?:-\d+)?$/.test(id);
     const hash = shared && document.getElementById(id) ? location.hash : '';
     document.querySelectorAll('.lcseg a[hreflang]').forEach((link) => {
       const path = link.getAttribute('href').split('#')[0];

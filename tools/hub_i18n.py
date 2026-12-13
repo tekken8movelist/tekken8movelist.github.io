@@ -169,24 +169,23 @@ HUB_STRINGS = {
         # Bing flagged the old 88-character line as too short (2026-11)
         "hans": (
             "铁拳8（TEKKEN 8）全角色中文出招表，收录 {pages} 名角色的招式、连招和帧数。"
-            "按中文名或英文名搜索角色，切换 PS5、Xbox 键位或数字记法，查看招式伤害、判定、"
-            "发生帧、被防和命中帧差、投技挣脱与架势变化。数据来自 Wavu Wiki。"
+            "按中英文名搜索角色，切换 PS5、Xbox 键位或数字记法，查伤害、判定、投技挣脱与架势。"
+            "用同一指令对比不同角色的发生帧、被防和命中帧差，再用翻卡复习。"
         ),
         "hant": (
             "鐵拳8（TEKKEN 8）繁體中文出招表，收錄 {pages} 名角色的招式表、連段與幀數。"
-            "用中文或英文搜尋角色，切換 PS5、Xbox 按鍵或數字記法，查看招式傷害、判定、"
-            "發生幀、被防與命中幀差、投技掙脫及架勢變化。資料來自 Wavu Wiki。"
+            "用中英文名搜尋角色，切換 PS5、Xbox 按鍵或數字記法，查傷害、判定、投技掙脫與架勢。"
+            "用同一指令比較不同角色的發生幀、被防與命中幀差，再用翻卡複習。"
         ),
         "en": (
-            "Browse the TEKKEN 8 move list for {pages} fighters. See PS5 and Xbox "
-            "controller inputs, combos, throw breaks, startup frames and frame "
-            "advantage on block and hit."
+            "Browse the TEKKEN 8 move list for {pages} fighters. Learn combos and PS5 or Xbox "
+            "inputs, compare startup and frames on block, and practice with flashcards."
         ),
     },
     "shareDescription": {
-        "hans": "查看 {pages} 名角色的出招表、连招与帧数，支持 PS5 和 Xbox 手柄键位。",
-        "hant": "查看 {pages} 名角色的招式表、連段與幀數，支援 PS5 和 Xbox 手把按鍵。",
-        "en": "PS5 and Xbox inputs, combos and frame data for {pages} TEKKEN 8 fighters.",
+        "hans": "查 {pages} 名角色的出招表和连招，切换 PS5 或 Xbox 键位，对比同一指令的帧数并翻卡自测。",
+        "hant": "查 {pages} 名角色的招式表與連段，切換 PS5 或 Xbox 按鍵，比較同一指令的幀數並翻卡自測。",
+        "en": "Check PS5 and Xbox inputs, learn combos and compare frame data across {pages} TEKKEN 8 fighters.",
     },
     "imageAlt": {
         "hans": "铁拳8 全角色中文出招表角色选择页",

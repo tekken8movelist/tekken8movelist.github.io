@@ -2249,6 +2249,7 @@ def build_page(
     {header_bio}
   </div>
 </header>
+<main>
 <div class="legend">
   <div class="lgtop">{legend_top}</div>
   <div class="lgsub fd-only">{s["legendFrames"]}</div>
@@ -2256,7 +2257,6 @@ def build_page(
   <div class="lgsub gfx-only">{legend_gfx}</div>
   {pad_legend(s)}
 </div>
-<main>
   <div id="movelist" data-source-record-count="{move_count}" data-visible-record-count="{visible_move_count}">{sections}</div>
   <section class="tipsPage" id="combos">
     <header><h2>{s["secTips"]}<small>{escape(display)}{s["secTipsSub"]}</small></h2></header>

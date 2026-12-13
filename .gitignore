@@ -16,5 +16,6 @@ tools/_season2_qa/
 /design/plans/
 /design/specs/
 /workbench/
+.wrangler/
 
 .superpowers/

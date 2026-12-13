@@ -10,22 +10,37 @@ from __future__ import annotations
 import re
 from html import escape, unescape
 
+from compare_data import ATTACKS, COMMAND, ROW, add_anchors, read_attack, strip_anchors
+from hub_tools import TOOLS
 from locales import strings
+from site_analytics import with_tool_usage
 
 
 NAV = re.compile(r'<nav class="move-jumps".*?</nav>\n', re.S)
 REFERENCE = re.compile(r'<section id="frame-data".*?</section>\n', re.S)
-ROW = re.compile(r"<tr\b[^>]*>(?:(?!<tr\b).)*?</tr>", re.S)
-CELL = re.compile(r'<td class="(name|fr|blk|ohit)\b[^"]*"[^>]*>(.*?)</td>', re.S)
-COMMAND = re.compile(r'<span class="cmd-txt">([^<]+)</span>')
-LABEL = re.compile(r'<(?:span class="tag"|i class="adl")>[^<]*</(?:span|i)>')
+FIGHTER = re.compile(r'<link rel="canonical" href="[^"]+/([a-z0-9_]+)_tk8_movelist\.html">')
+SWITCH_TOOL = next(tool for tool in TOOLS if tool.key == "switch")
 SAMPLE_INPUTS = ("1", "df+1", "df+2", "d+4", "uf+4", "b+1", "f+4", "df+4",
                  "db+4", "b+4", "d+2", "d+1", "f+2", "f+3", "4", "3")
 
 
 def strip_guide(markup: str) -> str:
     """Discard generated copy before repatching or translating a legacy page."""
-    return NAV.sub("", REFERENCE.sub("", markup))
+    return strip_anchors(NAV.sub("", REFERENCE.sub("", markup)))
+
+
+def switch_link(locale: str, slug: str, entry: str) -> str:
+    """The source fighter is available even without the optional search script."""
+    command = '<span class="switch-command"></span>' if entry == "finder" else ""
+    return (
+        f'<a class="switch-entry" href="{SWITCH_TOOL.page}#from={slug}" '
+        f'data-tool="{SWITCH_TOOL.key}" data-entry="{entry}">'
+        '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" '
+        'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+        'stroke-linejoin="round" aria-hidden="true" focusable="false">'
+        '<path d="M2 8l2-2h13m-4-4 4 4-4 4M18 12l-2 2H3m4 4-4-4 4-4"/></svg>'
+        f'{escape(SWITCH_TOOL.copy[locale][0])}{command}</a>'
+    )
 
 
 def legacy_targets(markup: str) -> str:
@@ -64,11 +79,8 @@ def sample_rows(attacks: str) -> list[tuple[str, ...]]:
         if key in entries:
             entries[key] = None  # ambiguous without its context
             continue
-        cells = dict(CELL.findall(row[0]))
-        values = []
-        for field in ("name", "fr", "blk", "ohit"):
-            value = cells.get(field, "").partition('<span class="adch"')[0]
-            values.append(unescape(re.sub("<[^>]*>", "", LABEL.sub("", value))).strip())
+        cells = read_attack(row[0])
+        values = [cells[field] for field in ("name", "start", "block", "hit")]
         if all(value and value != "—" and "…" not in value for value in values):
             entries[key] = (command[1], *values)
     return [entries[key] for key in SAMPLE_INPUTS if entries.get(key)][:5]
@@ -81,7 +93,7 @@ def frame_value(value: str) -> str:
     )
 
 
-def frame_reference(attacks: str, display: str, s: dict) -> str:
+def frame_reference(attacks: str, display: str, s: dict, slug: str) -> str:
     samples = sample_rows(attacks)
     if not samples:
         raise ValueError(f"{display}: no complete attack examples")
@@ -99,7 +111,8 @@ def frame_reference(attacks: str, display: str, s: dict) -> str:
         f'<input hidden type="search" aria-label="{search}" placeholder="{search}" '
         'autocomplete="off" spellcheck="false" autocapitalize="off" aria-controls="frame-results">'
         f'<span role="status" data-matches="{s["frameMatches"]}">{s["frameSample"]}</span>'
-        f'<a hidden href="#attacks">{s["frameAll"]} ↑</a></div>'
+        f'<a hidden href="#attacks">{s["frameAll"]} ↑</a>'
+        f'{switch_link(s["locale"], slug, "finder")}</div>'
         '<table aria-labelledby="frame-heading"><thead><tr>'
         f'<th scope="col">{s["thMove"]}</th><th scope="col">{s["frameStartup"]}</th>'
         f'<th scope="col">{s["thBlock"]}</th><th scope="col">{s["thOnHit"]}</th>'
@@ -118,14 +131,16 @@ def with_guide(markup: str, locale: str) -> str:
         ("combos", "secCombos"), ("punishers", "jumpPunish"),
     )
     name = re.search(r"<h1>([^<]+)", markup)
-    attacks = re.search(r'<section [^>]*id="attacks">(.*?)</section>', markup, re.S)
-    if not name or not attacks or markup.count('<section class="tipsPage"') != 1:
+    attacks = ATTACKS.search(markup)
+    fighter = FIGHTER.search(markup)
+    if not name or not attacks or not fighter or markup.count('<section class="tipsPage"') != 1:
         raise ValueError("missing fighter or section boundary")
-    reference = frame_reference(attacks[1], unescape(name[1]).strip(), s)
+    reference = frame_reference(attacks[1], unescape(name[1]).strip(), s, fighter[1])
     markup = markup.replace('<section class="tipsPage"', reference + '<section class="tipsPage"', 1)
     links = "".join(
         f'<a href="#{target}">{escape(s[label].capitalize() if label == "bioStances" else s[label])}</a>'
         for target, label in targets if f' id="{target}"' in markup
     )
+    links += switch_link(locale, fighter[1], "fighter")
     nav = f'<nav class="move-jumps" aria-label="{s["sectionNav"]}">{links}</nav>\n'
-    return markup.replace("</header>\n", "</header>\n" + nav, 1)
+    return with_tool_usage(add_anchors(markup.replace("</header>\n", "</header>\n" + nav, 1)), locale)

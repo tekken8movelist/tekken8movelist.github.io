@@ -56,7 +56,7 @@ from locales import (  # noqa: E402
 from official_profile_zh import localized_profile  # noqa: E402
 from move_guide import legacy_targets, strip_guide, with_guide  # noqa: E402
 from pipeline import CONFIG as PIPELINE_CONFIG  # noqa: E402
-from pipeline import candidates  # noqa: E402
+from pipeline import candidates, convert_cells, load_wavu  # noqa: E402
 from pad_labels import pad_legend, pad_switch  # noqa: E402
 from roster import ROSTER_BLOCK, render_roster  # noqa: E402
 from site_identity import with_icon_links, with_site_name  # noqa: E402
@@ -371,6 +371,31 @@ MOVE_HEAD_MARKED = (
 )
 
 
+def restore_law_somersault(text: str) -> str:
+    """Law-UF+4 and its follow-up hold the direction, unlike Law-uf+4."""
+    cfg = PIPELINE_CONFIG["law"]
+    frames, _ = load_wavu(TOOLS / cfg["wavu"])
+
+    def cells(name: str, command: str, damage: str) -> str:
+        command_cell = convert_cells(f'<td class="cmd">{command}</td>', cfg)
+        # Startup belongs to the opener. Block and hit use the whole command below.
+        startup = frames[command.partition(",")[0].replace("/", "")]
+        return (
+            f'<td class="name">{name}</td>{command_cell}'
+            f'<td class="fr">{startup}</td><td class="dmg">{damage}</td>'
+        )
+
+    for name, command, damage in (
+        ("空翻踢", "U/F+4", "23"),
+        ("后空翻踢", "U/F+4,3", "23 16"),
+    ):
+        held = cells(name, command, damage)
+        text = text.replace(cells(name, command.lower(), damage), held)
+        if text.count(held) != 1:
+            raise ValueError(f"law: expected one {name} row for {command}")
+    return text
+
+
 def add_frame_columns(key: str, text: str) -> str:
     """The frames view's cells on every move row, re-derived on each run.
 
@@ -409,6 +434,8 @@ def add_frame_columns(key: str, text: str) -> str:
 
 def patch(key: str, text: str, css: str, script: str) -> str:
     text = strip_guide(text)
+    if key == "law":
+        text = restore_law_somersault(text)
     # The original Wavu snapshots are not guaranteed to match the latest patch.
     text = text.replace("连招 (Wavu 现版本)", "连招 (Wavu)")
     text = text.replace("连招依据 Wavu Wiki (现行版本)", "连招依据 Wavu Wiki")
@@ -468,8 +495,6 @@ def patch(key: str, text: str, css: str, script: str) -> str:
             + "\n</main>" + text[section_end:]
         )
 
-    text = with_guide(legacy_targets(add_frame_columns(key, text)), DEFAULT_LOCALE)
-
     # the one site name and the favicon, as on every generator page
     text = with_icon_links(with_site_name(text))
 
@@ -484,7 +509,7 @@ def patch(key: str, text: str, css: str, script: str) -> str:
     text = text.replace(
         "</body>", f'<script id="back-nav-script">{script}</script>\n</body>', 1
     )
-    return text
+    return with_guide(legacy_targets(add_frame_columns(key, text)), DEFAULT_LOCALE)
 
 
 def main(argv: list[str] | None = None) -> int:

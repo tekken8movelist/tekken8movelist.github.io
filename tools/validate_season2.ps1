@@ -109,6 +109,11 @@ try {
             (Join-Path $PSScriptRoot 'pad_labels.py'),
             (Join-Path $PSScriptRoot 'locales.py'),
             (Join-Path $PSScriptRoot 'hub_i18n.py'),
+            (Join-Path $PSScriptRoot 'hub_tools.py'),
+            (Join-Path $PSScriptRoot 'compare_data.py'),
+            (Join-Path $PSScriptRoot 'practice_words.py'),
+            (Join-Path $PSScriptRoot 'practice_seo.py'),
+            (Join-Path $PSScriptRoot 'build_practice.py'),
             (Join-Path $PSScriptRoot 'build_hub.py'),
             (Join-Path $PSScriptRoot 'move_guide.py'),
             (Join-Path $PSScriptRoot 'augment_hub.py'),
@@ -126,6 +131,8 @@ try {
             (Join-Path $PSScriptRoot 'zh_hant.py'),
             (Join-Path $PSScriptRoot 'test_locales.py'),
             (Join-Path $PSScriptRoot 'test_hub.py'),
+            (Join-Path $PSScriptRoot 'test_compare_data.py'),
+            (Join-Path $PSScriptRoot 'test_practice.py'),
             (Join-Path $PSScriptRoot 'test_zh_hant.py'),
             (Join-Path $PSScriptRoot 'test_legacy_en.py'),
             (Join-Path $PSScriptRoot 'test_season2_pages.py'),
@@ -156,6 +163,8 @@ for value in sys.argv[1:]:
             -ArgumentList @('-B', (Join-Path $PSScriptRoot 'augment_hub.py'))
         Invoke-NativeStep -Label 'Rebuild the derived locale hubs' -FilePath $python `
             -ArgumentList @('-B', (Join-Path $PSScriptRoot 'build_hub.py'))
+        Invoke-NativeStep -Label 'Rebuild the practice tools in every locale' -FilePath $python `
+            -ArgumentList @('-B', (Join-Path $PSScriptRoot 'build_practice.py'))
         Invoke-NativeStep -Label 'Check every portrait has a current WebP' -FilePath $python `
             -ArgumentList @('-B', (Join-Path $PSScriptRoot 'build_avatars_webp.py'), '--check')
         Invoke-NativeStep -Label 'Rebuild the 404 page' -FilePath $python `
@@ -166,6 +175,8 @@ for value in sys.argv[1:]:
             -ArgumentList @('-B', '-m', 'unittest', 'tools.test_locales', '-v')
         Invoke-NativeStep -Label 'Run multilingual hub tests' -FilePath $python `
             -ArgumentList @('-B', '-m', 'unittest', 'tools.test_hub', '-v')
+        Invoke-NativeStep -Label 'Run practice data, navigation and SEO tests' -FilePath $python `
+            -ArgumentList @('-B', '-m', 'unittest', 'tools.test_compare_data', 'tools.test_practice', '-v')
         Invoke-NativeStep -Label 'Run Traditional conversion tests' -FilePath $python `
             -ArgumentList @('-B', '-m', 'unittest', 'tools.test_zh_hant', '-v')
         Invoke-NativeStep -Label 'Run Season 2 regression tests' -FilePath $python `
@@ -182,6 +193,10 @@ for value in sys.argv[1:]:
         if ($SkipBrowser) {
             Write-Host '==> Skip browser QA (-SkipBrowser)'
         } else {
+            Invoke-NativeStep -Label 'Test anonymous counting and privacy offline' -FilePath $node `
+                -ArgumentList @((Join-Path $PSScriptRoot 'usage/test.mjs'))
+            Invoke-NativeStep -Label 'Run practice flows and no-script QA' -FilePath $node `
+                -ArgumentList @((Join-Path $PSScriptRoot 'validate_practice.mjs'))
             Invoke-NativeStep -Label 'Run three-locale character browser QA' -FilePath $node `
                 -ArgumentList @((Join-Path $PSScriptRoot 'validate_season2.mjs'))
             # wide and shallow where the QA above is deep: every page incl. the

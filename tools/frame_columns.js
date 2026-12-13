@@ -36,6 +36,33 @@
     }
   });
 
+  // Match only complete, single-button taps. The row ID confirms this
+  // fighter has an independent record, not just a string with that prefix.
+  function simpleInput(text) {
+    const match = /^(?:([ud](?:\/?[fb])?|[fb])(?:\s*\+\s*)?)?([1-4])$/.exec(text.trim());
+    if (!match) return '';
+    return match[1] ? match[1].replace('/', '') + '+' + match[2] : match[2];
+  }
+  const fighter = document.querySelector('.move-jumps [data-tool="switch"]');
+  const finder = guide.querySelector('[data-tool="switch"]');
+  const base = fighter.getAttribute('href');
+  const command = finder.querySelector('.switch-command');
+  function syncLinks() {
+    const input = simpleInput(search.value);
+    const row = input && document.getElementById('attack-' + input.replace('+', ''));
+    const exact = row && row.closest('#attacks') ? input : '';
+    const pad = document.body.classList.contains('pad-ps') ? 'ps'
+      : document.body.classList.contains('pad-xb') ? 'xb' : 'num';
+    fighter.setAttribute('href', base + '&pad=' + pad);
+    finder.setAttribute('href', base + (exact ? '&cmd=' + encodeURIComponent(exact) : '') + '&pad=' + pad + '&entry=finder');
+    command.textContent = exact;
+  }
+  // Pad buttons update the body before the click reaches their group.
+  document.getElementById('pdgl').addEventListener('click', syncLinks);
+  // The rest of this inline script restores the saved pad. Do not wait for
+  // external modules (analytics) to finish loading before sharing it.
+  queueMicrotask(syncLinks);
+
   // Index only on first use. The cells are the source for both the samples
   // and live results. Counter hit is a different value from a normal hit.
   let moves;
@@ -45,7 +72,7 @@
     return copy.textContent.trim();
   }
   function normalized(text) {
-    return text.replace(/([du])\/([fb])/gi, '$1$2').replace(/\s+/g, '');
+    return simpleInput(text) || text.replace(/([du])\/([fb])/gi, '$1$2').replace(/\s+/g, '');
   }
   function readMoves() {
     // Kunimitsu's Heat summary lists several commands in one row. It has no
@@ -82,6 +109,7 @@
     return row;
   }
   function find() {
+    syncLinks();
     const key = normalized(search.value);
     if (!key) {
       status.textContent = sampleLabel;

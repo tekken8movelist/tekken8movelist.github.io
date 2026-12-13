@@ -119,9 +119,8 @@ class LegacyEnglishTests(unittest.TestCase):
             ("clive", "Fangs of Ruin"),        # wavu Left_throw = 1+3
             ("clive", "Punisher"),             # wavu Right_throw = 2+4
             ("clive", "Judgment Bolt"),        # wavu: CH.f,F+1+2 and Back_throw
-            ("law", "Dragon's Rising Kick"),   # the page lists u/f+4 twice
         }
-        row = re.compile(r"<tr>(?:(?!</tr>).)*?</tr>", re.S)
+        row = re.compile(r'<tr(?: id="attack-[a-z0-9-]+")?>(?:(?!</tr>).)*?</tr>', re.S)
         badge = re.compile(r'<span class="tag[^"]*">[^<]*</span>')
 
         def rows(markup: str) -> list[tuple[str, bool]]:
@@ -147,6 +146,18 @@ class LegacyEnglishTests(unittest.TestCase):
                     shared, {en for k, en in allowed if k == key},
                     f"{key}: one English name for several moves",
                 )
+
+    def test_law_held_direction_resolves_to_somersault_kick(self) -> None:
+        rows = patcher.MOVE_ROW.findall(self.built["law"])
+        for command, name in (
+            ("u/f+4", "Dragon's Rising Kick"),
+            ("U/F+4", "Somersault Kick"),
+            ("U/F+4,3", "Backflipper"),
+        ):
+            with self.subTest(command=command):
+                matches = [row for row in rows if f'<span class="cmd-txt">{command}</span>' in row]
+                self.assertEqual(len(matches), 1)
+                self.assertIn(f'<td class="name">{html.escape(name)}</td>', matches[0])
 
     def test_name_badges_survive_the_rename(self) -> None:
         """Heat Engager / Rage Art / Stance badges reach the English page.

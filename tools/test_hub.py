@@ -16,6 +16,7 @@ from build_hub import derive  # noqa: E402
 from hub_i18n import (  # noqa: E402
     COUNT_LINE, HUB, hub_strings, label_portraits, locale_control,
 )
+from hub_tools import with_tools  # noqa: E402
 from locales import DEFAULT_LOCALE, LOCALES, public_url  # noqa: E402
 
 
@@ -92,6 +93,54 @@ class HubTests(unittest.TestCase):
         stale = source.replace(">English</a>", ">EN</a>")
         self.assertEqual(add_language_control(stale), (source, True))
         self.assertEqual(add_language_control(source), (source, False))
+
+    def test_practice_links_are_localized_and_crawlable_without_scripts(self) -> None:
+        expected = {
+            "hans": ("训练工具", "换角对照", "全员对比", "帧数复习"),
+            "hant": ("訓練工具", "換角對照", "全員對照", "幀數複習"),
+            "en": ("Practice tools", "Switch Lab", "Frame Explorer", "Frame Review"),
+        }
+        destinations = {
+            "switch": "switch-lab.html",
+            "explorer": "frame-explorer.html",
+            "review": "frame-review.html",
+        }
+        for code, markup in self.hubs.items():
+            with self.subTest(locale=code):
+                shelves = re.findall(r'<nav data-tool-shelf\b.*?</nav>', markup, re.S)
+                self.assertEqual(len(shelves), 1)
+                shelf = shelves[0]
+                self.assertLess(markup.index(shelf), markup.index('<input id="q"'))
+                self.assertIn(f'<h2 id="practice-tools">{expected[code][0]}</h2>', shelf)
+                self.assertIn('aria-labelledby="practice-tools"', shelf)
+                self.assertNotIn('class="card"', shelf)
+                self.assertNotIn("onclick", shelf)
+                self.assertNotIn("nofollow", shelf)
+                self.assertEqual(shelf.count("<a "), len(destinations))
+                for i, (key, href) in enumerate(destinations.items(), 1):
+                    self.assertEqual(markup.count(f'href="{href}"'), 1)
+                    link = re.search(rf'<a href="{re.escape(href)}" data-tool="{key}".*?</a>', shelf, re.S)
+                    self.assertIsNotNone(link)
+                    label = f"tool-{key}"
+                    # The link's visible name and responsive explanation name it natively.
+                    self.assertNotIn("aria-label", link[0])
+                    self.assertIn(f'<b id="{label}">{expected[code][i]}</b>', link[0])
+                    self.assertNotIn('aria-describedby=', link[0])
+                    self.assertRegex(link[0], rf'<small id="{label}-hint">[^<]+')
+                    self.assertIn('<svg aria-hidden="true"', link[0])
+
+    def test_practice_shelf_refreshes_stale_links_and_the_live_roster_count(self) -> None:
+        for code, markup in self.hubs.items():
+            with self.subTest(locale=code):
+                self.assertEqual(markup.count('<style id="hub-tools">'), 1)
+                self.assertEqual(with_tools(markup, code), markup)
+                stale = markup.replace('href="frame-review.html"', 'href="retired.html"')
+                self.assertEqual(with_tools(stale, code), markup)
+                reduced = markup.replace('<a class="card"', '<a class="retired"', 1)
+                size = reduced.count('<a class="card"')
+                count = re.search(r'<small id="tool-explorer-hint">[^<]*?(\d+)', with_tools(reduced, code))
+                self.assertIsNotNone(count)
+                self.assertEqual(int(count[1]), size)
 
     def test_card_fallbacks_do_not_repeat_the_accessible_name(self) -> None:
         for code, markup in self.hubs.items():

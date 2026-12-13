@@ -39,8 +39,9 @@ CLOUDFLARE_BEACON_SOURCE = "https://static.cloudflareinsights.com/beacon.min.js"
 EXPECTED_CLOUDFLARE_WEB_ANALYTICS_TOKEN = "2b712855303a44c2ab09217bf6703fe1"
 
 EXPECTED_CHARACTER_PAGES = 43
-# the hub and the 404 page (tools/build_404.py)
-EXPECTED_HTML_FILES = EXPECTED_CHARACTER_PAGES + 2
+PRACTICE_PAGES = {"switch-lab.html", "frame-explorer.html", "frame-review.html"}
+# The hub, practice tools and the 404 page (tools/build_404.py).
+EXPECTED_HTML_FILES = EXPECTED_CHARACTER_PAGES + len(PRACTICE_PAGES) + 2
 EXPECTED_AVATARS = 44
 
 LEGACY_PIPELINE_PAGES = (
@@ -257,7 +258,7 @@ class SitePublicationContractTest(unittest.TestCase):
     def test_locale_trees_declare_their_language_and_cross_link(self) -> None:
         # the hubs too: the Simplified one carried no hreflang at all until
         # 2026-11-19, because this test only looked at character pages
-        owned = generator_pages() | set(LEGACY_PIPELINE_PAGES) | {"index.html"}
+        owned = generator_pages() | set(LEGACY_PIPELINE_PAGES) | {"index.html"} | PRACTICE_PAGES
         expected = {info["hreflang"]: other for other, info in LOCALES.items()}
         expected.update({"zh-TW": "hant", "x-default": "en"})
         for code, meta in LOCALES.items():
@@ -387,6 +388,7 @@ class SitePublicationContractTest(unittest.TestCase):
         }
         expected = set(homes)
         for code, meta in LOCALES.items():
+            expected.update(public_url(code, name) for name in PRACTICE_PAGES)
             expected.update(
                 public_url(code, path.name)
                 for path in (SITE / meta["dir"]).glob("*_tk8_movelist.html")
@@ -481,6 +483,7 @@ class SitePublicationContractTest(unittest.TestCase):
         for code, meta in LOCALES.items():
             tree = SITE / meta["dir"] if meta["dir"] else SITE
             expected_urls.add(public_url(code, "index.html"))
+            expected_urls.update(public_url(code, name) for name in PRACTICE_PAGES)
             expected_urls.update(
                 public_url(code, page.name)
                 for page in tree.glob("*_tk8_movelist.html")
