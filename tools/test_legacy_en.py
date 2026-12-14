@@ -120,7 +120,7 @@ class LegacyEnglishTests(unittest.TestCase):
             ("clive", "Punisher"),             # wavu Right_throw = 2+4
             ("clive", "Judgment Bolt"),        # wavu: CH.f,F+1+2 and Back_throw
         }
-        row = re.compile(r'<tr(?: id="attack-[a-z0-9-]+")?>(?:(?!</tr>).)*?</tr>', re.S)
+        row = re.compile(r'<tr(?: id="(?:attack|string)-[a-z0-9-]+")?>(?:(?!</tr>).)*?</tr>', re.S)
         badge = re.compile(r'<span class="tag[^"]*">[^<]*</span>')
 
         def rows(markup: str) -> list[tuple[str, bool]]:
@@ -158,6 +158,27 @@ class LegacyEnglishTests(unittest.TestCase):
                 matches = [row for row in rows if f'<span class="cmd-txt">{command}</span>' in row]
                 self.assertEqual(len(matches), 1)
                 self.assertIn(f'<td class="name">{html.escape(name)}</td>', matches[0])
+
+    def test_kunimitsu_mus_attacks_keep_separate_wavu_values(self) -> None:
+        rows = patcher.MOVE_ROW.findall(self.built["kunimitsu"])
+        names = builder.load_wavu_names("kunimitsu")
+        self.assertEqual(self.built["kunimitsu"].count("MUS 2 / 4"), 0)
+        for command, startup, damage, level, block, hit, counter in (
+            ("MUS.2", "i25", "25", "Low", "-18", "+21d", "+39a"),
+            ("MUS.4", "i13~15", "30", "Mid", "-14", "-8a", None),
+        ):
+            with self.subTest(command=command):
+                row, = [r for r in rows if f'<span class="cmd-txt">{command}</span>' in r]
+                self.assertEqual(NAME_CELL.findall(row), [html.escape(names[command])])
+                self.assertIn(f'<td class="fr">{startup}</td>', row)
+                self.assertIn(f'<td class="dmg">{damage}</td>', row)
+                self.assertIn(f'>{level}</span>', row)
+                self.assertIn(f'<i class="adl">Block</i>{block}</td>', row)
+                self.assertIn(f'<i class="adl">Hit</i>{hit}<', row)
+                if counter:
+                    self.assertIn(f'<b>CH</b> {counter}</span>', row)
+                else:
+                    self.assertNotIn('class="adch"', row)
 
     def test_name_badges_survive_the_rename(self) -> None:
         """Heat Engager / Rage Art / Stance badges reach the English page.

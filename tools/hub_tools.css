@@ -1,4 +1,5 @@
 /* Keep navigation independent from the selectable fighter grid. */
+.legacy-review { justify-self: start; font-size: 12px; line-height: 2; }
 [data-tool-shelf] {
   display: flex;
   align-items: center;
@@ -26,18 +27,18 @@
 .practice-links {
   display: grid;
   flex: 1;
-  grid-template-columns: repeat(auto-fit,minmax(min(30%,205px),1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 6px;
   border: 1px solid #283442;
   border-radius: 10px;
-  background: linear-gradient(120deg,#16202b,#141b22 60%,#1c1b28);
+  background: linear-gradient(115deg,#16202b,#141e23 38%,#1c1b28 68%,#211e1c);
 }
 .practice-links a {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 15px;
+  gap: 10px;
+  padding: 12px 13px;
   border-radius: 9px;
   transition: background-color .16s ease;
 }
@@ -91,26 +92,36 @@
 @media (prefers-reduced-motion: reduce) {
   .practice-links a { transition: none; }
 }
-@media (max-width: 1230px) {
+@media (max-width: 1439px) {
   .practice-links small span { display: none; }
+  .practice-links a { gap: 8px; padding: 10px; }
 }
-@media (max-width: 1090px) {
+@media (max-width: 1180px) {
   [data-tool-shelf] { display: block; }
   #practice-tools { margin-bottom: 8px; }
   #practice-tools::after { content: ""; height: 1px; background: var(--line); flex: 1; }
-  .practice-links a { gap: 8px; padding: 10px; }
 }
-@media (max-width: 800px) {
+@media (max-width: 980px) {
   .practice-links a::after { content: none; }
   .practice-links a { gap: 6px; padding: 10px 7px; }
   .practice-links svg { width: 20px; height: 20px; }
   .practice-links b { font-size: 13px; }
 }
-@media (max-width: 560px) {
+@media (max-width: 755px) {
   [data-tool-shelf] { margin-top: 12px; }
   #practice-tools { font-size: 10px; }
-  .practice-links a { flex-direction: column; padding: 10px 2px; text-align: center; }
-  .practice-links svg { width: 22px; height: 22px; }
-  .practice-links b { font-size: clamp(11px,3.5vw,13px); }
+  .practice-links {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 4px 6px;
+    background:
+      linear-gradient(#314051,#314051) center / calc(100% - 20px) 1px no-repeat,
+      linear-gradient(135deg,#16202b,#141c24 46%,#201e23);
+  }
+  .practice-links a { min-height: 44px; gap: 8px; padding: 7px 10px; }
+  .practice-links a:nth-child(odd)::before { content: none; }
+  .practice-links b { font-size: clamp(12px,3.5vw,14px); }
   .practice-links small { font-size: clamp(10px,3vw,11px); margin-top: 2px; }
+}
+@media (max-width: 350px) {
+  .practice-links a { gap: 6px; padding-inline: 7px; }
 }

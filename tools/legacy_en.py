@@ -91,6 +91,8 @@ CAPSULES = {
 
 # Words that appear inside a command string but are not state chips.
 COMMAND_WORDS = {
+    "鼯鼠中 2": "MUS.2",
+    "鼯鼠中 4": "MUS.4",
     "或": "or",
     "命中时": "on hit",
     "可蓄力": "chargeable",

@@ -5,6 +5,8 @@ const ACTIONS = {
   switch: [...COMMON,'compare'],
   explorer: [...COMMON,'filter'],
   review: [...COMMON,'reveal','finish'],
+  strings: [...COMMON,'filter','heatmap'],
+  finder: [...COMMON,'filter','relax'],
 };
 const LANGUAGES = ['hans','hant','en'];
 const ENTRIES = ['hub','fighter','finder','tools','direct'];
@@ -25,7 +27,8 @@ function valid(fields) {
   if (!LANGUAGES.includes(language) || !ENTRIES.includes(entry) ||
       !Object.hasOwn(ACTIONS,tool) || !ACTIONS[tool].includes(event)) return false;
   if (entry === 'direct' && ['impression','click'].includes(event)) return false;
-  return tool === 'switch' || !['fighter','finder'].includes(entry);
+  if (entry === 'fighter') return tool === 'switch' || tool === 'strings';
+  return entry !== 'finder' || tool === 'switch';
 }
 
 export default {

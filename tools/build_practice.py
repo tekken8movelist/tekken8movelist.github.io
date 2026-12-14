@@ -16,8 +16,10 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from compare_data import load_data
+import fighter_finder
+import string_map
 from css_inline import strip_css_comments
-from hub_tools import HEADINGS, TOOLS
+from hub_tools import FEATURED, HEADINGS, TOOLS
 from locales import LOCALES, alternate_links, asset_href, page_href, public_url
 from practice_seo import PAGES
 from practice_words import copy_for
@@ -26,7 +28,8 @@ from season2_config import CHARACTERS
 from site_analytics import CLOUDFLARE_WEB_ANALYTICS_TOKEN, inject_cloudflare_web_analytics, with_tool_usage
 from site_identity import PUBLIC_ROOT, SITE_NAME, dump_structured, icon_links, website_node
 
-VIEWS = {"switch": "A", "explorer": "B", "review": "C"}
+VIEWS = {"switch": "A", "explorer": "B", "review": "C", "finder": "D", "strings": "E"}
+DISCOVERY = {"finder": fighter_finder, "strings": string_map}
 ROUTES = {VIEWS[tool.key]: tool.page for tool in TOOLS if tool.key in VIEWS}
 DEFAULTS = ("df+2", "uf+4", "b+1", "df+1", "d+4")
 EXPLORER_FIELDS = ("start", "block", "hit")
@@ -67,7 +70,7 @@ def navigation(locale, tool):
             href = page_href(locale, code, tool.page)
             languages.append(f'<a lang="{meta["lang"]}" hreflang="{meta["hreflang"]}" href="{href}">{label}</a>')
     links = []
-    for dest in TOOLS:
+    for dest in FEATURED:
         active = ' aria-current="page"' if dest == tool else ""
         view = f' data-view="{VIEWS[dest.key]}"' if dest.key in VIEWS else ""
         links.append(
@@ -181,9 +184,26 @@ def render(locale, tool, fighters, records, css, script):
                      bool(re.fullmatch(r"i15(?:[~-]i?\d+)?", data["df+2"][0]["start"]))
                      for data in records.values()))
     title, desc, question, answer = (part.format(**facts) for part in PAGES[tool.key][locale])
+    payload = {"records": records}
+    if tool.key in DISCOVERY:
+        module = DISCOVERY[tool.key]
+        s.update(module.words(locale))
+        s["shareHelp"] = s["newShare"]
+        if tool.key == "strings":
+            payload = string_map.string_dataset(locale, SITE)
+            n = sum(map(len, payload["branches"].values()))
+            s.update(scope=s["smScope"].format(f=len(fighters), n=n), rules=s["smRules"], shareHelp=s["smSave"])
+            demo = module.fallback(s, fighters, payload)
+        else:
+            demo = module.fallback(s, fighters, records)
+        extra = (HERE / f"{module.__name__}.css").read_text(encoding="utf-8")
+        css += "\n" + strip_css_comments(extra)
+        feature = (HERE / f"{module.__name__}.js").read_text(encoding="utf-8")
+        script = "(() => {\n'use strict';\n" + feature + "\n" + script + "\n})();"
+    else:
+        demo = fallback(view, tool.copy[locale][0], s, fighters, records)
     data = dump_structured(dict(language=locale, prefix=prefix, words=s, fighters=fighters,
-                                records=records, view=view, routes=ROUTES))
-    demo = fallback(view, tool.copy[locale][0], s, fighters, records)
+                                view=view, routes=ROUTES, **payload))
     html = f"""<!doctype html>
 <html lang="{LOCALES[locale]["lang"]}" class="dark">
 <head>

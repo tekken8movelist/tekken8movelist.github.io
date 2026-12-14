@@ -18,9 +18,12 @@ SITE = TOOLS.parent / "docs"
 
 
 class AttackExtractionTests(unittest.TestCase):
-    def test_only_whole_unmodified_inputs_in_the_attack_table_get_ids(self) -> None:
+    def test_only_whole_unmodified_inputs_get_single_button_ids(self) -> None:
         def row(command: str) -> str:
-            return f'<tr><td class="cmd"><span class="cmd-txt">{command}</span></td></tr>'
+            return (
+                '<tr><td class="name">Attack</td>'
+                f'<td class="cmd"><span class="cmd-txt">{command}</span></td></tr>'
+            )
 
         other = '<section id="throws">' + row("df+2") + "</section>"
         markup = other + '<section id="attacks">' + "".join(row(c) for c in (
@@ -28,13 +31,37 @@ class AttackExtractionTests(unittest.TestCase):
             "1+2", "WS.2", "uf+2~F", "u/f", "F+1", "FC.df+1", "df+2+3",
         )) + "</section>"
         marked = add_anchors(markup)
-        self.assertEqual(
-            re.findall(r'<tr id="([^"]+)"', marked),
-            ["attack-1", "attack-df2", "attack-d3", "attack-df2-2"],
-        )
+        anchors = re.findall(r'<tr id="([^"]+)"', marked)
+        self.assertEqual(len(anchors), 15)
+        self.assertEqual(len(set(anchors)), 15)
+        self.assertEqual([a for a in anchors if a.startswith("attack-")],
+                         ["attack-1", "attack-df2", "attack-d3", "attack-df2-2"])
+        self.assertEqual(sum(a.startswith("string-") for a in anchors), 11)
         self.assertTrue(marked.startswith(other))
         self.assertEqual(add_anchors(marked), marked)
         self.assertEqual(strip_anchors(marked), markup)
+
+    def test_string_ids_survive_translation_and_inserting_an_unrelated_row(self) -> None:
+        def mark(*rows: str) -> list[str]:
+            section = '<section id="attacks">' + "".join(rows) + "</section>"
+            return re.findall(r'<tr id="([^"]+)"', add_anchors(section))
+
+        def row(command: str, label: str) -> str:
+            return (
+                f'<tr><td class="name">{label}</td><td class="cmd">'
+                f'<span class="cmd-gfx"><span class="tk-state">{label}</span>'
+                '<span class="tk-b"><i class="on">1</i><i>2</i><i>3</i><i>4</i></span></span>'
+                f'<span class="cmd-txt">{command}</span></td></tr>'
+            )
+
+        first = row("WS 1", "WS")
+        translated = row("起身中 1", "起身中")
+        unrelated = '<tr><td class="name">Test</td><td class="cmd">df+1,2</td></tr>'
+        self.assertEqual(mark(first), mark(translated))
+        self.assertEqual(mark(first)[0], mark(unrelated, translated)[1])
+        self.assertNotEqual(*mark(first, row("FC 1", "FC")))
+        with self.assertRaisesRegex(ValueError, "already has id"):
+            mark(first.replace("<tr>", '<tr id="unrelated">'))
 
     def test_titles_expand_only_their_own_value(self) -> None:
         row = (

@@ -5,10 +5,16 @@
 - `docs/` is the only publishable website root and the GitHub Pages source.
 - `docs/index.html` is the hand-maintained character-select homepage.
 - The practice shelf, names, icons and URLs come from `tools/hub_tools.py`. Its
-  links are ordinary anchors and must work without JavaScript. The three tools
+  links are ordinary anchors and must work without JavaScript. `FEATURED` holds
+  four primary destinations. Frame Review remains accessible via the footer.
+  All five tools
   in each locale come from `tools/build_practice.py`, `practice.js`, `practice.css`,
   `practice_words.py` and `practice_seo.py`. Rebuild them after the character
   pages and hubs, before the sitemaps. Never edit the generated tools directly.
+- The discovery tools add `tools/fighter_finder.{py,css,js}` and
+  `tools/string_map.{py,css,js}`. `tools/string_data.py` keeps whole-sheet
+  hit lookup separate from the narrower set of comparable branches. Never
+  infer an interrupt window from an opener's startup or its block value.
 - `tools/compare_data.py` supplies both row anchors and practice data from the
   published attack tables. Preserve case, suffixes, ambiguous rows and the
   distinction between normal and counter hits. Practice social previews in
@@ -70,7 +76,7 @@ site-publication regression suites, and checks 1140 browser states (Simplified
 using `-SkipBrowser`.
 
 Also verify `docs/index.html` at desktop and mobile widths, confirm all homepage links and avatar paths resolve, and check the deployed GitHub Pages URL after publishing.
-The gate also checks nine practice pages, anonymous count handling, cross-page
+The gate also checks fifteen practice pages, anonymous count handling, cross-page
 navigation, controller labels, sharing, flashcards and no-script fallbacks.
 
 ## GitHub Pages

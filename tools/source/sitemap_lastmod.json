@@ -1,566 +1,590 @@
 {
  "https://tekken8movelist.github.io/": {
   "lastmod": "2026-12-13",
-  "sha256": "3c29bfad0f4ae8de5d98844af54c296c30cbd44545cfb87a08ae78a4cb5b79b1"
+  "sha256": "48e5158ef249d0d96438f6cd05559b96ff10a7df87fb47f4c7c0a3bf0a20916a"
  },
  "https://tekken8movelist.github.io/alisa_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "11d72e989486f1842b3aa73bb36d56a44e628b40ecfa6e04c795c53458dd204d"
+  "sha256": "e10a78cf772deca67733b13dceac99e0bbb2e91ccf523947c3a28a0dbec81d86"
  },
  "https://tekken8movelist.github.io/anna_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "263740e115059831add52742542e22d178ad22772e668eb7b0af073aef0a769f"
+  "sha256": "f12adae724d9fa7de14f0a9527d9c6a3d9f8876ec903e7f124d7334ebaac7535"
  },
  "https://tekken8movelist.github.io/armorking_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "203b931203303c41cd4d72f08efcc6a795606a3e67319f1b58116d27503d9b1d"
+  "sha256": "fb61c318371c75bbd816c3b0f346387d1100f0f74a3a6f0bc39eb54b337917bb"
  },
  "https://tekken8movelist.github.io/asuka_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "2b347e68e1319c2371af6f3cfcca1eab316ecbfc6c251baa5e86c20a580ca40b"
+  "sha256": "b4e25b6f546314ce8eca61e2c0eea6cad30d884c402ed983cf28ef4ab6657dde"
  },
  "https://tekken8movelist.github.io/azucena_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0e4ff4467061fe7432e338994ef4039d25bc58424d169fa21b7b6fc6925e1520"
+  "sha256": "1ae2b5f9e704929fe8f5a5c2bd234304ccecfbeb7d86f4c6764f2a406eb96384"
  },
  "https://tekken8movelist.github.io/bob_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "04f9d4d346af708a940c49c4531fc25b1a55ff1859f7e5a53f530b67134ac69e"
+  "sha256": "10313257624578cdbee18036238f0e6539622c35ed9a5334bc263b4b3fb9a981"
  },
  "https://tekken8movelist.github.io/bryan_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "6c7e50ac8d0e37c1e3607cd323653fb10a2ccc6d759b7d0080bfdbfc397863f8"
+  "sha256": "2ad1bc8eee851985f3f0eee6e0bbf0b21fb6daa6b551295ee66cdb02e3cc2e44"
  },
  "https://tekken8movelist.github.io/claudio_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "65ae2981591d45034ae5a4de3f3aa92db6ca88cc27a3b977976ee14628481f28"
+  "sha256": "9b6d1f86e63f3fd13f998c826a613dd10c6d1cfdf9f26afbab63bee132bd2cec"
  },
  "https://tekken8movelist.github.io/clive_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "03a2a7d925470fbfa95d5e89212f824812edee93a6f435a7f168d8c70bea4a39"
+  "sha256": "5f4db735340743debf046f620d0d50c555d42dae435aaa7ec23ff8f0f2f75fcc"
  },
  "https://tekken8movelist.github.io/deviljin_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "f0550ef92164b8b140976f615a81705e51a20ad9e4f6f3bcf39202e0fde95676"
+  "sha256": "216aae71e9990234bf2f820805e85f48fa679693a2aa165f154a8dae8e6614a0"
  },
  "https://tekken8movelist.github.io/dragunov_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "4fb5f56e251a98013a7815900f9dc9ca75aeff3aba803e842ee6a5fa07c38af5"
+  "sha256": "d80c5e90dd1ffbecc2bb662dce3abd5ef1e1b0b6029b7f95e06e8a556c338884"
  },
  "https://tekken8movelist.github.io/eddy_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "9f6861702915cd15584035bf3a159b838148d96afd73ec044fd49526bcaeb45d"
+  "sha256": "acd78dc9b3a45cd97110cb283f1c7aa0d015056a7fe074b85f037917ca808813"
  },
  "https://tekken8movelist.github.io/en/": {
   "lastmod": "2026-12-13",
-  "sha256": "f52e47d3e62b6244538d92107f63e1a5b32a29179f81bd6059ca7b617dd4f63d"
+  "sha256": "f00e1ca9a8e50ce542b325e71e0520f23ed16b578156b97bc0ecffe773e67920"
  },
  "https://tekken8movelist.github.io/en/alisa_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "e9fa22540b976869246d23d8edd1c637b5f3d89ec5bf0572e6f29152d307465e"
+  "sha256": "97186f23660bed9f84f0c97ce453c570600affd0159f6cb6bbdbe487c60b5717"
  },
  "https://tekken8movelist.github.io/en/anna_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "a4d126ce525b408885d743e48a4232f63bdceec84dd122cdbf1f40e2ea78f12a"
+  "sha256": "a6af568d9ede3e9a6ca711a48604010bddadbda9bc0ed67f21cdeb79c942133b"
  },
  "https://tekken8movelist.github.io/en/armorking_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "78770b7beb95836170cd245c178b7f69deba0ee3927d33baab796eb00c914553"
+  "sha256": "d6d4b976a7ed257a108b3904103b07f103152cb7e34b9cf942b608e5975e4637"
  },
  "https://tekken8movelist.github.io/en/asuka_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "5415ea24770b97d596f0309dba2cea693bd4e01c0f00375667897df9e7663944"
+  "sha256": "c2dfc2e72fc2f89d0fc60e4bfc7334931e3d20cfe5b9a52948f200a84168133d"
  },
  "https://tekken8movelist.github.io/en/azucena_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "47251d64ea697ae5101e47860c7f2cf36626f469ad2080e503d55d53c36b5160"
+  "sha256": "1f139b649164b98bf60efe25f5f596d2f95ac3aaa06924a772a8635a5d94f869"
  },
  "https://tekken8movelist.github.io/en/bob_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "5c609ab95f56e123ac2b31763579a2f04786291a3ed6a28a469958ed1832c402"
+  "sha256": "c749563f5853692b9e91577d228ac649884be9ca5e1631ecb18d7b98c3b8cae1"
  },
  "https://tekken8movelist.github.io/en/bryan_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "49601eda9818cfec7466cbc50bc16e06b6f27de5b4be1edb7b71cef56e58b25f"
+  "sha256": "21c944be2d6c14907ba93874d55c6e6c2a044dbd906389c2723f3829ae3baee8"
  },
  "https://tekken8movelist.github.io/en/claudio_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "bc9b714289805069482d3625e38e354c49e31e34c386adc49d5dc4a8f96dfb0c"
+  "sha256": "850666e27f69a59f6b8d5b3dfdf67bd9ae7ed3cf48f9cfa9ca9e553b78908b9d"
  },
  "https://tekken8movelist.github.io/en/clive_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0e432ae3dce7cee48f264be96314a3316ef984db06b7436165959d30e3a64f18"
+  "sha256": "636b4ac058017d4e0844b7400d9bea7d73d7e20af1195bd11e54a551536df739"
  },
  "https://tekken8movelist.github.io/en/deviljin_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "124a6eb9abd06ac6ca087923b3c88e21e12cb87b3be1581587d9330d7d8aad1d"
+  "sha256": "aa74757ac7d6fbac0d976d0e44617c0881825ab94df0f2b9b300d4a909bd2ad0"
  },
  "https://tekken8movelist.github.io/en/dragunov_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "9a7607e46008dfd4877fad53a2bf9fdff5476b1c0d76d51e1b5066c231e28d1b"
+  "sha256": "a4a0e56c6fe879900fcbab64511d988fe6b2ae77870b7eb646d6a773a5e77973"
  },
  "https://tekken8movelist.github.io/en/eddy_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "319bfadd591b5f5d766199d9cd67440683a74abc2af79b50e799eba9c09c33e1"
+  "sha256": "0df1a1ccbad85ea763d4f4600e8645e2c8fd48428fbdd7e4bccef6a7ee1f0fd5"
  },
  "https://tekken8movelist.github.io/en/fahkumram_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "a84afc9074863227950fe6cec7dd2bb9fa81484e56491bf8ee67174bb83b4e4e"
+  "sha256": "dfa555119a12a825b5c4714b23f4d97a863fc0f5bac3025e97c3ceab4de14aab"
  },
  "https://tekken8movelist.github.io/en/feng_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0e1d4cda85a6ead527bcd14297633f67ef44ef321f7358521bc1ff5569b7c617"
+  "sha256": "cbb1d2aac452317f466a86cab83373eb57992153286d72d267f43e0ebcffd027"
+ },
+ "https://tekken8movelist.github.io/en/fighter-finder.html": {
+  "lastmod": "2026-12-13",
+  "sha256": "caa857d8cd405130becd5cc25593e1c05ef7e1360fd352bea628ecf6895405c7"
  },
  "https://tekken8movelist.github.io/en/frame-explorer.html": {
   "lastmod": "2026-12-13",
-  "sha256": "8c5e7f0da947ef35944ae9645e578f85a9a31b1c9fe80694a4ac4d5f2b8f7895"
+  "sha256": "2bc8d30f7606b46546493d16c0b0991409b87cdcb980216fa47340914cd89707"
  },
  "https://tekken8movelist.github.io/en/frame-review.html": {
   "lastmod": "2026-12-13",
-  "sha256": "eba17b38696f0497ed10a3f082b81c2b982de174e7503dc46ad3dcfb81f51039"
+  "sha256": "6c434c6a790facc80423b69591e5a939570c58be2383328b23361f98449bf023"
  },
  "https://tekken8movelist.github.io/en/heihachi_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "752dc0ae85b465ebd5e1aa4899bc40057f83a5610ff010879ad86596a9068d09"
+  "sha256": "2d51d9a30f6a4f8992dfb1a2d1fe269eb8001a72588c96f24a27874c00110644"
  },
  "https://tekken8movelist.github.io/en/hwoarang_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "9b573c88889a4f4987e57d3ed7d5b5ff98097c91bf409e7d51a9de4fa1072b1a"
+  "sha256": "15621c8ba52ca5a4b173d10ab5379e66345cddbb7755eaacad6690b544caa22f"
  },
  "https://tekken8movelist.github.io/en/jack_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "6ad74da6e3a2388bab8f6afec05acca5a0909288e0166e74dd08306990a347a4"
+  "sha256": "40c31fa599ef3b893657de2da017ff048f4f3af36ed00cf49cd3359444effe60"
  },
  "https://tekken8movelist.github.io/en/jin_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "44575638fd58f5d34ba275163d011067a06b7d5bcf50ea348e5ca8af2d063bb7"
+  "sha256": "43a004c1bdd95492a6812dbb4579d1280da64eb8821f77beb86cc8ab62a9c3ad"
  },
  "https://tekken8movelist.github.io/en/jun_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "db930db10e640367094097769715f9e292224d2735e7215751d15804ae4dd622"
+  "sha256": "4c948ac623387a21f2f91e12b407d26d1c8e7e9a00b04f364344cf934162bd8a"
  },
  "https://tekken8movelist.github.io/en/kazuya_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "2a167d25d040f0371b3b5b9011c19748e783bb8993053e84f055f3f7b90579fd"
+  "sha256": "4d558f8c5a1fb6355ab23f7a72608c5488f3453dc815ee2046ade5822809f2ec"
  },
  "https://tekken8movelist.github.io/en/king_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "450f79e4d7e7da23c2145ef71d51c8c401aee1dac9a0369395145b05bbd0d14e"
+  "sha256": "a0fe84b9ad7bb69b6ca7aa4699b5263bc92c6fa8ffcbdc93f6024a1a8d4ef957"
  },
  "https://tekken8movelist.github.io/en/kuma_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "f0ff4283dfdb594bc89c1062ac7316d9506635d82f4b8eb4b9a389f30bd5b3e5"
+  "sha256": "647eadb20c61377c83d8761475e2983dba7902348abbf714fc31604756ca13fb"
  },
  "https://tekken8movelist.github.io/en/kunimitsu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "823a80ed070ab621df8256dccdfbdf221da84de5286ee74a78ece3f2021d47ee"
+  "sha256": "84bb9449d517bd75dafd1a0842b7280e9ceedd01b256041446cf759a931dd5be"
  },
  "https://tekken8movelist.github.io/en/lars_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "c38f378e54084eb5bb8212760a2f436fe360736887f1b17df69c024f24e97c49"
+  "sha256": "172518d8f4431a69c80300137392674d38dd51b044dba560d9ff2b9502e3567b"
  },
  "https://tekken8movelist.github.io/en/law_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "b20924e2bcc78472912b35ff3584a8f150e685bc5c1f660480e91c3643a0e205"
+  "sha256": "8cc55275a87bfdfc92bd21ae181dcd134667f09d2e5f24e981b4dd5c853cfb33"
  },
  "https://tekken8movelist.github.io/en/lee_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "034cb3bd997cc2d98d9e6cfdb6da25afed1bcd81385840ff07b25f9f499a4aa0"
+  "sha256": "a8c39b6e7f5f97ae3942a50e2435824a5ca421ffde6c94d1a07d1b44456de4bf"
  },
  "https://tekken8movelist.github.io/en/leo_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "8930d2df613854fb97014041194d507011eee7cec29d746ae348641a9db8262c"
+  "sha256": "ad9a5af63e3c70c09d8639cb998f0018f511c4e99fd1aac994f6a1fb9da386dc"
  },
  "https://tekken8movelist.github.io/en/leroy_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "d1f24a54eef95d0faffa1bcd3f837028501dcb82648e9406c84259c8bbfdc830"
+  "sha256": "49a714e9a910bdb51daed11d4ec1db42885b82988762ca62f9a3209d00e0a630"
  },
  "https://tekken8movelist.github.io/en/lidia_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "8d398a30173ab492524fbc245f92430037f4dc4cde59415e503404dba181be30"
+  "sha256": "06f06c8d5caeaa05350deb2b57524189babf5f136c2518f2876add225a8c44cc"
  },
  "https://tekken8movelist.github.io/en/lili_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "99cf904876863fe6d37902bdc10189cc19f7ebef2b8fac397c44111cc42a09d9"
+  "sha256": "a82f02d05955862922fef974cc4c34849029c56ad0e53661040d3f97f7a5c372"
  },
  "https://tekken8movelist.github.io/en/miaryzo_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "b805287a9b87cc38ebe4fef5fb6b1deb50c6f1fc6bb6e24266053e666dcb9cc5"
+  "sha256": "2bcfc1a008105a9df90bf3bbe8d8f0ba59064c65372cb41bbd1aa68d4613a4d8"
  },
  "https://tekken8movelist.github.io/en/nina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "d0af7e9306e96d4c74d947d78cb1e986ef6ea92aeaca181b3592e017d869ff80"
+  "sha256": "67fa54907a42dcfb03bf2475fc5c3e5fd581c1237bf5ee465c9656396ed3fefd"
  },
  "https://tekken8movelist.github.io/en/panda_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "e507bb04ec2dbc9b1b84a7d59d85c9a2f32f79f9bc1b30a4bca6bdc6769db2c2"
+  "sha256": "a794e843d7797ff01479771c9daaebb4448047098f7ff69babe9e416ded0e7b3"
  },
  "https://tekken8movelist.github.io/en/paul_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "84bedb73a2b6a7495666c56026b1d4f62e69677bf46e3310fd425cb099b5a066"
+  "sha256": "226def62f01a231c2b232ffb0395bb98053c41b3da81d438f542c4f60f97f108"
  },
  "https://tekken8movelist.github.io/en/raven_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "c176ef14f93372a14eb818e50a3acf9287938e86865ad48cdd9867530f44a5e5"
+  "sha256": "812be6e008cca2c499689cf9ea01b63021badbfe20bcb97c7ae7fac989a5d719"
  },
  "https://tekken8movelist.github.io/en/reina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "646dd14b0b5ce402a4c1d7ff5928ebe69c2694fa19950da71a02da322611e847"
+  "sha256": "6ab8ffdee24d42da3307bb6a15431e7c9fd24ba22949d8433a5e812888622524"
  },
  "https://tekken8movelist.github.io/en/rogerjr_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "ea28f742b1b45919e33616a40191c1714681d06f3936e05741600a98d2344c91"
+  "sha256": "18b6fbeef4b65b50812463b6f3cdd3fabf724859b2a537bf41308dd8d63db353"
  },
  "https://tekken8movelist.github.io/en/shaheen_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "f2d8aa608fa41c0656ca8908f18866a0da60f3b2f3b689dff25ba4a57af0830e"
+  "sha256": "2a6d443c4e99e75ce0ec639c9bc839603ed40d4ffd982508b4c446eea161e9bd"
  },
  "https://tekken8movelist.github.io/en/steve_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "22224e9fe1375d72d59381d1b4f29616ed75cc9a2795674da48d8e512674c9f6"
+  "sha256": "bef435fe7dcf89416d51bc8adb38cfb3274a79479704e5724227e953e6c04409"
+ },
+ "https://tekken8movelist.github.io/en/string-map.html": {
+  "lastmod": "2026-12-13",
+  "sha256": "313563c1485fcaabd21984ffbc480b685ada9c5a6594e08dd4dfb1f63cd738f0"
  },
  "https://tekken8movelist.github.io/en/switch-lab.html": {
   "lastmod": "2026-12-13",
-  "sha256": "d6c6d7a0e2ce94ac1e38fcfe462cfb24888ffe0d7e71f247eab0f93f50778c7f"
+  "sha256": "07d282de18bfb57d3ed4cf886de079348f6a59e5dd654ba084437c7c770e4542"
  },
  "https://tekken8movelist.github.io/en/victor_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "6aae3826d4a55553f43ce670fca9994850097156d7f64547738a08c618937576"
+  "sha256": "b7111bd3c09430caa11b3c52b9a55e20bf5f95adb9df2693bf2bf1693e310c2f"
  },
  "https://tekken8movelist.github.io/en/xiaoyu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "411969952bd9b582c7e58387659550f6ea274302be3f50ae7b9b243ce50d59cb"
+  "sha256": "7e6b9c407f0b3318057ac75d5af676e5f0e653c6595182bcb371989a1d304d91"
  },
  "https://tekken8movelist.github.io/en/yoshimitsu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "d64a7141ce20ffd5393a9416259f9e6baba9347261dc4003f03ae14aee5fd31b"
+  "sha256": "6d0a0c5f864b3d5120fa2ae5d1d6d8fc070566704448fa6ef263b3a33e3d7bf1"
  },
  "https://tekken8movelist.github.io/en/zafina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "b6b033ce220b9939bafa1e035ca853fdef514587c2893a38e147cd1ec86b9ebc"
+  "sha256": "23b150d3db5b0957c25226604d3788c08367c51a047f1e3e18c8c7e837c8080b"
  },
  "https://tekken8movelist.github.io/fahkumram_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "62047722b56908d8dbf159645ed51a9be45134a5385b2b3da76cb83af93a84ec"
+  "sha256": "14c1069b75decdbee92d01a1617635cd5f44f6f56789017905a3a8d5e350959e"
  },
  "https://tekken8movelist.github.io/feng_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "beeea9e4640e9f9dd29ff3ad0dd0275383fa95539a29a198955b0e7d30d68ce4"
+  "sha256": "5a3ede8528b13b6b0b8508203486042c40e392070d0b955180c7ecff3d2c7af1"
+ },
+ "https://tekken8movelist.github.io/fighter-finder.html": {
+  "lastmod": "2026-12-13",
+  "sha256": "0ba8ba99f76fcb7f99b41679ac0962070d2381f78a4af8f9eceae6a3331f8999"
  },
  "https://tekken8movelist.github.io/frame-explorer.html": {
   "lastmod": "2026-12-13",
-  "sha256": "2d2b10e1f77ea45402cc754702fe48ae422bf48ac8d2ed261def5586aa699312"
+  "sha256": "fb682cb4bd26e625b24e284c138f8ac82064a3d71a4ec4c23d7f276bba2853c3"
  },
  "https://tekken8movelist.github.io/frame-review.html": {
   "lastmod": "2026-12-13",
-  "sha256": "ca64aa3792eee9e06600454e24d46419ba3fc67edb9021f25a29f34b6a4c9580"
+  "sha256": "7b43bcda01f6f1ece22a7c1b3428fa6fc2a7fe04c0c04526d5d037d680dc9874"
  },
  "https://tekken8movelist.github.io/heihachi_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "aeca4a88ff7f3e32367b6eb6bb0f9da0b60ddc5b14fb878eed10eb4fa4447eab"
+  "sha256": "8a981fdd34e95067b73825e2b8770fca591377bf838e7b410ae993cb5c68e1d2"
  },
  "https://tekken8movelist.github.io/hwoarang_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "239bbe6f7b97d0b4e4b873d323be4bb66d74775b1a718078c22a1b066a67c69a"
+  "sha256": "25d27c3bf4d7bbc83e61b7dec77eceeb4565e67c3ecc9338f3b60105e238d32b"
  },
  "https://tekken8movelist.github.io/jack_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "e755fc54b58671c12a869ed60ce7dd70050058a20f65e064fb447b1f7482b8a0"
+  "sha256": "e4681b04d73046ac9708c1a454686802cdc3c7921f04748abd946d0f45db6433"
  },
  "https://tekken8movelist.github.io/jin_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "f604fdf621d2dd3538bdb9eb31528e835fa77ef891f767a02a15b4a34543fea5"
+  "sha256": "7839845718e82cce3d92b2415d646dd89a1a5d72b4d071f290d2676b0bb97403"
  },
  "https://tekken8movelist.github.io/jun_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "4b0adb03ae50a3865d5c42f2bd6ee4efde48c45e29b5284e49eff5fc8dae9a86"
+  "sha256": "eae84f312eb4f2fdc0624d1b8b96e804ca561e8c44b8b03b1820ec88bea6ad61"
  },
  "https://tekken8movelist.github.io/kazuya_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "2cd8088bd7f2024f4bd6bd9d607d180cbc8b6d0798c33ca0641f1f1d1c8dfb36"
+  "sha256": "ba95c70aa7b3c83494f956ecd2ac188b953c7ef50dd6bbd3d1da4529b1fd3c7b"
  },
  "https://tekken8movelist.github.io/king_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "7810c694da67baa891f6d78b6bbc8ab7871c0fbbae4ee1b6949be221f58f9704"
+  "sha256": "7f6bb9e2d6ce948e16a1876785a581737e80c727a630d0ec37dfc7ce683f1044"
  },
  "https://tekken8movelist.github.io/kuma_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "dde692878075eed2553ccb68d90e7e61f266c63824b402fd137f8ae87da5c0b7"
+  "sha256": "77c0796fea9ac2e29b08fb96afe0386b34916db3938500c07da6da996022086c"
  },
  "https://tekken8movelist.github.io/kunimitsu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "de83b77099fb96b7d6cf14f800e343d1341490a57ad7fa996f7875a43673d99d"
+  "sha256": "515813e863084e316d7a2e4f2d4ed42f64b9a929a123326b5f84ee276fb6ee62"
  },
  "https://tekken8movelist.github.io/lars_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "edd49d6f2f84e718f8ea8d8888e0791a9846e4dac244dcaa8cd8521b66ecd2ba"
+  "sha256": "48ed309d0f13ac4e72ee07eb487f9c4955c201a38e86671143ef3bdc52c64c87"
  },
  "https://tekken8movelist.github.io/law_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "67b968dbd7a585c4dc1c28bd316a58ee6fb2555bef50f12639cba1626d8dcdcd"
+  "sha256": "952d3bbe348e63bb5c1bfaf2522b82735f3053c44fdbcc12c9fdebce16d5e680"
  },
  "https://tekken8movelist.github.io/lee_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "2d3b5291fd7386bfea878989542d100d0ae314018fb4a0309df91628eb670b89"
+  "sha256": "45852a4473311dadf38a166574e0411f9c64a087f30119c6209fb1374c68eec2"
  },
  "https://tekken8movelist.github.io/leo_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0c9b8af4320087145cbd878745664a0f22a30ecfada913055e485e3403fc6ff9"
+  "sha256": "f61a2bff61f1fd17404000570e4c198a5eee002550b9a699a08dc37deea382eb"
  },
  "https://tekken8movelist.github.io/leroy_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "5fa3744d4d698d8d2d5451433f0186b05e5120d55f9ec4bde166f1c44d4aea9b"
+  "sha256": "afcee44e8f45938d8aacc6ef4eb00a586c4e35dfb32ffbadbeb5b8c0a03673d0"
  },
  "https://tekken8movelist.github.io/lidia_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "f2c6547a97d173e746bd9ef239fe3454cc665dd301431d5c4af6516192470a01"
+  "sha256": "41fa3dc204a9de442adf967c9ba846c123c077721c7d34974528a3324de24b96"
  },
  "https://tekken8movelist.github.io/lili_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "bcfe33a8293fdfa7d4a680807df13d061cfd3188714b901a37397f5ebcf50606"
+  "sha256": "a240e87874fc19f052a72f599af7f109a1109bc37957ddf57a77bb6f79511802"
  },
  "https://tekken8movelist.github.io/miaryzo_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "e0bbb6da554e0df69f3fe8b3a9797f8f5a3a93e2beff58ef55f04fec8c06a29a"
+  "sha256": "0d42b2ee76e27291ce602116cf3af4dcb63322109ab609b3f5f68004b914a25c"
  },
  "https://tekken8movelist.github.io/nina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "5ca1a293b1af4ac7a91406a8c5fde32ccc37b30b7bfee9da55d19f9c2dba2053"
+  "sha256": "d2efb9205580c9b257dc1c0c96910657fed5202b010498b35ec28743f943f300"
  },
  "https://tekken8movelist.github.io/panda_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "fbbd4c52d4e1ad77325cfde1a96945396d939f4a7ce68d34ee13503179fbcf7c"
+  "sha256": "f5bcacbdb6480ef7cecaa3d3f8e5f68a07b277d38a4989789af195248cc9090f"
  },
  "https://tekken8movelist.github.io/paul_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "14872e730c03ba1a858b2133684eeeac66391de754791b65402238aaae93ddd9"
+  "sha256": "5c60144790eb2f7600d945c9106c4889aed2be256dff8e38720b13261d9c7354"
  },
  "https://tekken8movelist.github.io/raven_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "5377b44073433ed6b6427cf2af7caf462fc25332f514a163f5f21f85c7f63ece"
+  "sha256": "7c45cf73ef9dacdf8e158e73b70ad0f7b5b5ad02b579d3875c528ca4d86f7d9e"
  },
  "https://tekken8movelist.github.io/reina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "1dbfa2d71099d879c7f29c1ed108b815fb2cee08668cfbb7f49892d06a9ec836"
+  "sha256": "a7e5919e947b23392fbd8153bb7d9f59c836b1d1ad7cb8ff9b2cbe443773861e"
  },
  "https://tekken8movelist.github.io/rogerjr_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "a9c2aab1bbfdce9abdeb3af99e35fc805c7ef1a69b7ac5908ed9d1baaa1633f0"
+  "sha256": "6359ec9cc71a968ca26d0c37c6b0e3432007ad605c2ddb204255ff1257d625cb"
  },
  "https://tekken8movelist.github.io/shaheen_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "a15c45e01dab9468fb7d3791a2cc89c9ae6282d0cd70e1056fed42dd2e24a25c"
+  "sha256": "c154e2e5ed534fbf33757da0d78cd307e5ae7bbcfd3cfb5e60f2fe0e5d21df5a"
  },
  "https://tekken8movelist.github.io/steve_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "207700ece8631f079d98227b576b78eef3ea75ffd2c65b74a0d8fc6e9fa43178"
+  "sha256": "4d025558c69f6b25f8e55347fc74717fc21647e3cad49e6f103c7b24fd15eb29"
+ },
+ "https://tekken8movelist.github.io/string-map.html": {
+  "lastmod": "2026-12-13",
+  "sha256": "ba7ca48824c133ad49f03579a3ec4dfb189f2bce82446560218ef1c22010d2b1"
  },
  "https://tekken8movelist.github.io/switch-lab.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0889acb9166259de5ad782d4397de4e694abc3d29926f729c2a28a162d22c758"
+  "sha256": "bfe89f1231a316f7bf3d095267175ff2a6cbf26fd90e48fe6a4b34e44b34ff96"
  },
  "https://tekken8movelist.github.io/victor_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "744d01a96568f8dcafef2823155f9ac1493bcfebe608ff1c917e8267ad288c76"
+  "sha256": "7c3428a9340a7c0408c1ea39d241262e78abc4a2e3b4c377611cdbd53885e214"
  },
  "https://tekken8movelist.github.io/xiaoyu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "9460227b0af8ae88b1bba3b235e43120b42a9a838c1ac48777d34aa12aac55ec"
+  "sha256": "4ff5f4078e7d60f6460800157404572874be01bfd1e07719db128338ae9a0e5b"
  },
  "https://tekken8movelist.github.io/yoshimitsu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "56bbc78dd923751a8f2e80ce15891e759294ce43d10908958cfb259dca6d93af"
+  "sha256": "2fa75b6c836ab857bb96e65237fc891dada9a96a7d50668f2acdd5405c76d176"
  },
  "https://tekken8movelist.github.io/zafina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "c7d4bd8ef75c738a7433103dd63bc8fc46e34982fe9ddc36463c8c79e8952cde"
+  "sha256": "d4ebf62984281958f0154254f63b35687b75ca9c1e5b501ee771ee261d32c6f5"
  },
  "https://tekken8movelist.github.io/zh-Hant/": {
   "lastmod": "2026-12-13",
-  "sha256": "1681a059b7d801d1e71da0cac74fb8e3308c23ab93843a8ecdf642bc6ada2813"
+  "sha256": "8d711742fc253179bc64b1c26e2ef8562607852f1ce95f022e8b47e73353a72e"
  },
  "https://tekken8movelist.github.io/zh-Hant/alisa_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "1b3fada35d7556a46bb31b73721826bfc6d2be297eb4b700bc73a1dffdf65bec"
+  "sha256": "c8ca2633f9951a02f11bcb1a09855760881aa6f949f03383b92b713748f84b46"
  },
  "https://tekken8movelist.github.io/zh-Hant/anna_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "7aef65a2bf4d5297c70646deff6c4f28e76fbb11535949ee90deeb246ac9c41b"
+  "sha256": "a92483b4b37281b8cc3f8ba0c3837006e55734fdd8104c73bbd8487557eb6db2"
  },
  "https://tekken8movelist.github.io/zh-Hant/armorking_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0c9e958607b933a1b69345e655970ac13dfa834dae448e9f00f9434f64073888"
+  "sha256": "b02b058793d1e4e29caca8d6b69cebcc284c50402baa102ab42b15f8baf9ecd9"
  },
  "https://tekken8movelist.github.io/zh-Hant/asuka_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "708fc67c8b757b52bb3180353d43c615d585eb997db74092f06234d8ba4402d4"
+  "sha256": "c1271d3e04e701c857d2babc0f2cfd51889992fa2d07666f61c4f6e5391c1c19"
  },
  "https://tekken8movelist.github.io/zh-Hant/azucena_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0f789d0168737f2f9061bdf62b3a0c070c3953dd8fd5710e588a2b68473f2f06"
+  "sha256": "01d2b4171a70ac3bc2d84ca470fe823125c4e51e3310f179ae75f4718b93d060"
  },
  "https://tekken8movelist.github.io/zh-Hant/bob_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "077cfcfd83968c30960a3516eba8b4d9d53e06504ab2a821ead0fb8bd54a4039"
+  "sha256": "9a04bf6d1506d1c91508799636d4a66f2a98ddf935223e1174d5c15ccae8c694"
  },
  "https://tekken8movelist.github.io/zh-Hant/bryan_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "7e2a58883fca243a3f9817ce7587c4f0cfdc6ae9ba76967b4c561260c7cd2f2e"
+  "sha256": "82787099a0110a8d20e82b211936d62230e57be51908ad5ec0129091f4a20d89"
  },
  "https://tekken8movelist.github.io/zh-Hant/claudio_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "2f10f30a82778751244031fe2fe41c0e42a2fd5c85ccafe67cb57e569b9948dd"
+  "sha256": "f1145d687b74d0baf172d1e7e77340a749daa577cc9d904780382ff987b672f4"
  },
  "https://tekken8movelist.github.io/zh-Hant/clive_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "df4921e49d5dac4e1eb8180d5b1cc96115b8090624b4e60f6b9c6e09a9e67bc1"
+  "sha256": "23f321988af5b17ebb74543b65bdb313b4744e5430d137418aada1badd056f38"
  },
  "https://tekken8movelist.github.io/zh-Hant/deviljin_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "038e65e2082169793b854a6ae80ec3a334f3b855c2b545d2fd2656799504dbe4"
+  "sha256": "927be819d2261c1686d5b39865b4b330c94fb98f7d29cbb976246ceb2b18887c"
  },
  "https://tekken8movelist.github.io/zh-Hant/dragunov_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "99fdfc7f2d7503b4413cd3d733ac788c7618686395ca7f5443421b12b8f8fe78"
+  "sha256": "be294ae20595b9aaaf966aa6400071566503e2d93a9bb7880dc79413aa07fd7a"
  },
  "https://tekken8movelist.github.io/zh-Hant/eddy_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "c718bf5436595600d8d2e54f487b9eb6c12a745574d0b940ad1b6b44b4b9f8d9"
+  "sha256": "772b61ae219976710e097ba7133a2729731b610a5c2815ec47cffbf6984a5fc6"
  },
  "https://tekken8movelist.github.io/zh-Hant/fahkumram_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "372c30ba7644e2d69e738baa559e2fa41867c5554c71aa99cdca5b32af0ac6e9"
+  "sha256": "ddddfe31731e718e28f8a766991f331a39da6ffde39b18a23082e82020ed5aeb"
  },
  "https://tekken8movelist.github.io/zh-Hant/feng_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "a68758adc4ff0fbb23bee092e6af58e8f93ab3d2be36c5c48357f37547f75c63"
+  "sha256": "7ffe8ffb580a0ce9ffa3b884dfeb543b494273d4a711ef95675d2053267a7fd5"
+ },
+ "https://tekken8movelist.github.io/zh-Hant/fighter-finder.html": {
+  "lastmod": "2026-12-13",
+  "sha256": "a2aa72dbf722ed155061cf94b4c3777e86c5c088a4ff672ff3e30bf845395796"
  },
  "https://tekken8movelist.github.io/zh-Hant/frame-explorer.html": {
   "lastmod": "2026-12-13",
-  "sha256": "2678df56e220e5f0fe0ab87fc8cfef3029a55e10d5035e776d64c374db205eff"
+  "sha256": "4be2607bc0cf18185f130f40a1d5bd1f8c68d9875faf1be5209becbfc05514ac"
  },
  "https://tekken8movelist.github.io/zh-Hant/frame-review.html": {
   "lastmod": "2026-12-13",
-  "sha256": "0f177d7f6ed4560be65fc5dfd2176b76c965d4e0b5e184315e668773d5f4e8b8"
+  "sha256": "7a39d516af5b033464ce4ea040c936b734e1ac44ebdb705ff3c06fd5cac656dc"
  },
  "https://tekken8movelist.github.io/zh-Hant/heihachi_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "52a73b7db25aad27ec2c004b79d61b59a2f6c180a4123b897811473f35e26db5"
+  "sha256": "1a81d71cb14295127e3566c1c435b25e8f58d9cf26f294d5cde4deb4b1ccb2bc"
  },
  "https://tekken8movelist.github.io/zh-Hant/hwoarang_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "ef85c3746df0d6c1c8228674ae42c8c2866961ed8369d912eb706b471f09338c"
+  "sha256": "ff1a8d0a5dbf8b07d83f0544122acc76924b5753a2968a793c822f88fcc40c58"
  },
  "https://tekken8movelist.github.io/zh-Hant/jack_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "8d5397eeff142eb11874a73020464e4ce899f291221552423f7970449cf3d419"
+  "sha256": "63bce5b33c3961592e586d521c86597c0be84f418023031b907a1396730bdff2"
  },
  "https://tekken8movelist.github.io/zh-Hant/jin_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "c92486bba941670f5aa148009c6c7d71c1e3ca971d1b84a69a5f8d771b897c13"
+  "sha256": "1392c4608e931c42d36474b27c61ac7d348d06f9d7133ddd3c788d736f770f4b"
  },
  "https://tekken8movelist.github.io/zh-Hant/jun_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "c784eeffe4f9da01331532341969b27513974cf7740eaf3a2fcadee548969d06"
+  "sha256": "62db8c04ab02c29034ed18857c7c2d4af62f04772dfda54341692c865b75cefc"
  },
  "https://tekken8movelist.github.io/zh-Hant/kazuya_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "575d801e6590347ba3e60f4518ae0f7b27b406424814cb661a9da70630cf174d"
+  "sha256": "211c14672bd521c863bc10bad0db36b0375f756718998298a008695091aede97"
  },
  "https://tekken8movelist.github.io/zh-Hant/king_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "4c6c028042060146e8441909a4b8b9ffdb6ef1af587bc87810e83ec364471a53"
+  "sha256": "35971a47d2587f8adee663d5abe4774f318c1470ab045469d2f1cedbbd0717e5"
  },
  "https://tekken8movelist.github.io/zh-Hant/kuma_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "5c469710dd4d3dbf27d665bf893810989c186ca6748a0d76422f52d5ca7c8120"
+  "sha256": "90241f225f4a067e9ee0559bb19cbfccb224cf81aa76f14f41d26138659a5daa"
  },
  "https://tekken8movelist.github.io/zh-Hant/kunimitsu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "8cbc1ef1ec955aee81bfe79589c2dc2f803051a728bfcb13c97f73ae9ff580a3"
+  "sha256": "1bb35c8d8b6d4a423febdbd0e68b51d3c790b7158e23fa468e40cd68aa5c5321"
  },
  "https://tekken8movelist.github.io/zh-Hant/lars_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "250e36e376ab7c9dafd953ff3ee5d732722e9748f61714cdc2185411d9ee40f0"
+  "sha256": "42ec1fa721a43f0686ce2d7d45d29a9e7e0dd3bcae6df489e2b378757eb94dc4"
  },
  "https://tekken8movelist.github.io/zh-Hant/law_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "5712bacb4d623fb6e39ccf7810b6f946a66c2e1f3278a2a6b313321bca1664f3"
+  "sha256": "0f9f3edc080bc9b02c65d3e80cfb91c345ffe05c76c550dfa861ac0512a05c04"
  },
  "https://tekken8movelist.github.io/zh-Hant/lee_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "96d3264c84f88fb77934c5ccbe5dc5c4300f347df19195b0afc80ee2e2eb44d3"
+  "sha256": "3c6e3e10621ff44bb150e14190cb0934c811ca08c3a464de46f66f98e9362bcf"
  },
  "https://tekken8movelist.github.io/zh-Hant/leo_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "c7384aff42792ea19a98b041f24197a89b00e38c0361caaae80a38386891e449"
+  "sha256": "7adab8739d9b8f36aabf20e5bc97dba9b87cfcee64e5e1a78c577f579580c90b"
  },
  "https://tekken8movelist.github.io/zh-Hant/leroy_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "b0ee3d9e1b991694be6bc56fc9fee803a4ecbb328828a3454a04bfe2440ccd7b"
+  "sha256": "3f3513c9b492ded1ea47264b262f37796fb51a6fe63b90f5b948b322ab7c963a"
  },
  "https://tekken8movelist.github.io/zh-Hant/lidia_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "9f3f1f4f44c8916da54cf9782310d93e0b0333eef07541f9580a537b5b217778"
+  "sha256": "a90ed752d1fedee9630e7ef070e4b24ef0cb6e4876d54a7534324f6f016ddbd8"
  },
  "https://tekken8movelist.github.io/zh-Hant/lili_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "b452366c692e246a4ffe43e888d2a4a15b2998fd421b8db2a52019cb4be2f2e9"
+  "sha256": "542d078814fb5a7819c063f5ee01f4b66063ce7514b2e175fe2a0714391aa3a3"
  },
  "https://tekken8movelist.github.io/zh-Hant/miaryzo_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "251e4755280c9401e1799a76fde2ddef51ab991f9a4e4ef4d6ad4e8f3966b161"
+  "sha256": "5df2fd681680c989353d9551187e6c935033d636959f1c85495623c621206082"
  },
  "https://tekken8movelist.github.io/zh-Hant/nina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "716bac18c553841c72e9048ca526f1ea473e3c0d0b0e7025c7b794a9289ebe61"
+  "sha256": "14c222fd4636691505b71923fccce0c5fcd93c5ed3efd7c085a6ab3f94d3b944"
  },
  "https://tekken8movelist.github.io/zh-Hant/panda_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "6e803c9e50ef649e4776aa4091a7d86335bd0e24d6d345bc7693fb5b173f2451"
+  "sha256": "fb2395df60a43bfcee2dba369d1916a0146a6dee9ddeb4bef429d9634b1a9c17"
  },
  "https://tekken8movelist.github.io/zh-Hant/paul_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "656a40fc0674ec275166764d60ddb9adbe1ff8beaf158c7993f2dbcf41c1a589"
+  "sha256": "689906300ad25f01d1775270ba2b4c19e70f0ff1d80dff83a6ac2f2d5b0e63ce"
  },
  "https://tekken8movelist.github.io/zh-Hant/raven_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "4cb3c34cea875df59377e1ea5f52c43cb100e27e4b28fb63a76f9db606b4a90e"
+  "sha256": "8b372f739f9536d6c8d6e8849ccfd5db4ac959f6cdcb06d198d34666b3d01385"
  },
  "https://tekken8movelist.github.io/zh-Hant/reina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "f5e5c110de332aa933d0810a65a16233e618f66aff40180a425c4affb5705259"
+  "sha256": "537a2bace7e11f3e664e90f7ba93ab699ba419d0894fb14d60c9874688efe21e"
  },
  "https://tekken8movelist.github.io/zh-Hant/rogerjr_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "3b85775c648d752cf98a95b636a437c80c1dd98f35fafd17daacdcfa74dfb1c4"
+  "sha256": "f18be0421f7fb91372c848ee4d57900c06163e4daa6bf12e621dbf0aa079af6b"
  },
  "https://tekken8movelist.github.io/zh-Hant/shaheen_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "398e65180fe11a39e603b3a7641cd855379cd0dcb7fb219f8d499eed2d15c3d9"
+  "sha256": "834e06e56845f58b4f004ef7016379436431b100c2674c000d34ad96f14ef598"
  },
  "https://tekken8movelist.github.io/zh-Hant/steve_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "7f53cde858b007b92799e47f432e9423cbbc6457281b0dcf9b38ca6bba7f91b4"
+  "sha256": "ba4986a8293ff65abb685483d9beb7e2557909b0ce59f2c9fdf6acf1d962c5b9"
+ },
+ "https://tekken8movelist.github.io/zh-Hant/string-map.html": {
+  "lastmod": "2026-12-13",
+  "sha256": "86326f27e4d240153e0d912735b7b17b63ca11b587c5d7c0aac4124e69dce420"
  },
  "https://tekken8movelist.github.io/zh-Hant/switch-lab.html": {
   "lastmod": "2026-12-13",
-  "sha256": "f029436265aae54976ef7cd117e84cd576393a8889ee9dd5314dcb12a5199a65"
+  "sha256": "12623b0ba8a31b6db6b7d4a8993a0250e47f106af27710b588c85f8d06f868e0"
  },
  "https://tekken8movelist.github.io/zh-Hant/victor_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "99d3d1dd5fbc600d2cb0ff2476fd0bf0f88f660597a883b63aed2852f1609161"
+  "sha256": "e34734e6a80b03911e1837754c421c8f12a54b26994ee4bfa37bb2cb6f7044e5"
  },
  "https://tekken8movelist.github.io/zh-Hant/xiaoyu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "bad719c890ace0456d869d7b3bb9462961778d0b48dfa2063296f2db15b987cc"
+  "sha256": "f249e17bdfd530b7fe331b4d6f46ab890a78bb9cc0b69bd56f9c52448efe98bb"
  },
  "https://tekken8movelist.github.io/zh-Hant/yoshimitsu_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "600e93d00cf3e94588e3e583dfe7058f0c78dfc2e7d85943ef9a06d91f3fcd2b"
+  "sha256": "cf643d0b3ca2fc2b976828821b816d6ccd7ba83b643e5f6c88e47294204493b2"
  },
  "https://tekken8movelist.github.io/zh-Hant/zafina_tk8_movelist.html": {
   "lastmod": "2026-12-13",
-  "sha256": "1dbdeb107d334062c8e64ccb5190f6d6dce6b1269a973f156a6f1a510e6f829f"
+  "sha256": "9c9893c9d59f4ab817b32cdb90ec4bbd33d41531d79411af338f7ef8a1d932de"
  }
 }

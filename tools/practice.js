@@ -1,10 +1,10 @@
 // Each tool has a real document. Only the user's selection belongs in the fragment.
 (() => {
   'use strict';
-  const {language, prefix, words:s, fighters, records, view, routes} =
-    JSON.parse(document.getElementById('snapshot').textContent);
-  const title = {A:s.lab, B:s.explorer, C:s.review}[view];
-  const intro = {A:s.intro, B:s.explorerIntro, C:s.reviewIntro}[view];
+  const snapshot = JSON.parse(document.getElementById('snapshot').textContent);
+  const {language, prefix, words:s, fighters, records={}, view, routes} = snapshot;
+  const title = {A:s.lab, B:s.explorer, C:s.review, D:s.finder, E:s.strings}[view];
+  const intro = {A:s.intro, B:s.explorerIntro, C:s.reviewIntro, D:s.finderIntro, E:s.stringsIntro}[view];
   const ids = Object.keys(fighters);
   const main = document.getElementById('lab');
   const dialog = document.getElementById('picker');
@@ -23,6 +23,7 @@
     edit: 'm4 16 12-12 4 4-12 12-5 1zM13 7l4 4',
     find: 'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
     reveal: 'M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+    branch: 'M3 12h4c6 0 2-7 9-7h5m-4-4 4 4-4 4M7 12c6 0 2 7 9 7h5m-4-4 4 4-4 4',
   };
   function icon(key) {
     return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`;
@@ -110,7 +111,7 @@
   }
 
   let state = readState();
-  let draft, pickerSide, reveal = false;
+  let draft, pickResult, reveal = false;
   const marks = new Map();
   function resetReview() {
     marks.clear();
@@ -126,7 +127,14 @@
 
   // Serialize validated IDs and input keys only. Search fields and scores never leave the page.
   function fragment(target = view, selection = state) {
-    const {from,to,cmd,list,pad,bin,sort,round} = selection;
+    if (extension && target === view) return '#' + new URLSearchParams({...extension.params(),pad:state.pad});
+    const {from,to,cmd,list,pad,bin,sort,round} = {...state,...selection};
+    if (target==='D') {
+      const params = new URLSearchParams({from,to,pad});
+      if (selection.rules) params.set('rules',selection.rules);
+      return '#' + params;
+    }
+    if (target==='E') return '#' + new URLSearchParams({fighter:to,input:cmd,pad});
     const params = new URLSearchParams({from,to,cmd,list:list.join(','),pad});
     if (target === 'B') {
       if (bin !== 'all') params.set('bin',bin);
@@ -136,9 +144,20 @@
     return '#' + params.toString();
   }
   const toolUrl = (target,selection) => routes[target] + fragment(target,selection);
+  // Only the active discovery tool is packaged into its document.
+  const extension = typeof createTool === 'function' ? createTool({
+    s, language, prefix, fighters, records, main, snapshot, escape, icon, controls, moveLabel,
+    start, block, parse, pad:()=>state.pad, pick:openFighters, url:toolUrl, emit,
+    commit:(action,focus,message)=>commit(focus,action,message),
+  }) : null;
+  function readExtension() {
+    extension?.read(new URLSearchParams(location.hash.slice(1)));
+  }
+  readExtension();
   function syncLinks() {
+    const selection = extension ? extension.context() : state;
     document.querySelectorAll('#toolnav a[data-view]').forEach(link => {
-      link.setAttribute('href',toolUrl(link.dataset.view));
+      link.setAttribute('href',toolUrl(link.dataset.view,selection));
     });
     document.querySelectorAll('.langs a').forEach(link => {
       link.setAttribute('href',link.getAttribute('href').split('#')[0] + fragment());
@@ -303,6 +322,15 @@
   function originalData() {
     return `<div class="notes"><span>${s.frameNote}</span><div>${origins(state.from)}${origins(state.to)}</div></div>`;
   }
+  function findSimilar() {
+    const rules=state.list.flatMap(cmd=>{
+      const impact=start(single(state.from,cmd));
+      return impact===null ? [] : [cmd.replace('+','')+'.s'+impact];
+    });
+    if (!rules.length) return '';
+    const href=toolUrl('D',{...state,rules:rules.join(',')});
+    return `<a data-view="D" href="${escape(href)}">${icon('find')}${s.jumpD}${icon('next')}</a>`;
+  }
   function switchLab() {
     return `${pair()}<div class="workspace">
       <div class="rail">${moveList()}${practiceFocus()}</div>
@@ -312,7 +340,8 @@
         </div>${detail(state.cmd)}
         <div class="rail-actions">
           <a data-action="view" data-view="B" href="${escape(toolUrl('B'))}">${icon('chart')}${s.jumpB}${icon('next')}</a>
-          <a data-action="view" data-view="C" href="${escape(toolUrl('C'))}">${icon('book')}${s.jumpC}${icon('next')}</a>
+          ${findSimilar()}
+          <a data-action="view" data-view="E" href="${escape(toolUrl('E'))}">${icon('branch')}${s.jumpE}${icon('next')}</a>
         </div>
       </section>
     </div>${originalData()}`;
@@ -457,17 +486,22 @@
     dialog.showModal();
     dialog.querySelector(initial)?.focus({preventScroll:true});
   }
-  function chooseFighter(side) {
-    pickerSide=side;
-    const forbidden=side==='from'?state.to:state.from;
+  function openFighters(current,label,onSelect,forbidden) {
+    pickResult=onSelect;
     const cards=ids.map(id=>`<button class="roster-pick" data-action="choose" data-key="${id}"
-        style="--tone:${fighters[id].color}" aria-pressed="${state[side]===id}" ${id===forbidden?'disabled':''}>
+        style="--tone:${fighters[id].color}" aria-pressed="${current===id}" ${id===forbidden?'disabled':''}>
         ${portrait(id)}<span>${escape(name(id))}</span></button>`).join('');
-    openBox(`${s.pick} · ${s[side]}`,
+    openBox(label,
       `<label class="search-box">${icon('find')}<input id="name-search" type="search" autocomplete="off"
       placeholder="${s.pickSearch}" aria-label="${s.pickSearch}"></label>
       <div id="choose-list">${cards}</div><p id="no-results" hidden>${s.empty}</p>`,
       'fighters-box',innerWidth>700?'#name-search':'.icon-btn');
+  }
+  function chooseFighter(side) {
+    openFighters(state[side],s.pick+' · '+s[side],key=>{
+      changePair(side==='from'?key:state.from,side==='to'?key:state.to,
+        `[data-action="fighter"][data-key="${side}"]`);
+    },side==='from'?state.to:state.from);
   }
   function draftList() {
     return draft.list.map(c=>`<button class="tag" data-action="remove" data-key="${c}"
@@ -526,6 +560,8 @@
     return 'https://tekken8movelist.github.io/' + folder + relative;
   }
   function summaryText() {
+    if (extension) return [`TEKKEN 8 · ${title} · ${pads[state.pad]}`,publicUrl(toolUrl(view)),
+      '',extension.summary(),'','TEKKEN 8 Movelist · Wavu Wiki'].join('\n');
     if (view === 'B') {
       const {bins,values,caption,ordered} = rosterStats();
       const lines = [
@@ -630,13 +666,13 @@
   });
 
 
-  function draw(focus) {
+  function draw(focus,message) {
     syncLinks();
     document.body.classList.toggle('pad-ps',state.pad==='ps');
     document.body.classList.toggle('pad-xb',state.pad==='xb');
     document.documentElement.style.setProperty('--from',fighters[state.from].color);
     document.documentElement.style.setProperty('--to',fighters[state.to].color);
-    const content = {A:switchLab, B:frameExplorer, C:frameReview}[view];
+    const content = extension ? extension.render : {A:switchLab, B:frameExplorer, C:frameReview}[view];
     main.innerHTML = bar() + (state.invalid ? `<p class="unsupported">${s.selectFrom}</p>` : '') + content();
     if (focus) {
       const el = main.querySelector(focus);
@@ -646,13 +682,15 @@
       } else {
         el?.scrollIntoView({block:'nearest',inline:'nearest'});
       }
-      notice.textContent = `${name(state.from)} → ${name(state.to)} · ${state.cmd} · ${title}`;
+      if (!extension) notice.textContent = `${name(state.from)} → ${name(state.to)} · ${state.cmd} · ${title}`;
     }
+    if (extension) notice.textContent = message || title;
+    extension?.afterRender?.();
   }
-  function commit(focus,action) {
+  function commit(focus,action,message) {
     state.invalid = false;
     writeSelection();
-    draw(focus);
+    draw(focus,message);
     if (action) emit(action);
   }
   function changePair(from,to,focus) {
@@ -699,6 +737,7 @@
     if (location.hash === fragment()) return;
     if (dialog.open) dialog.close();
     state=readState();
+    readExtension();
     marks.clear();
     reveal=false;
     draw();
@@ -721,7 +760,7 @@
       return;
     }
     // Keep a real anchor in each row so keyboard and modified link clicks work.
-    const row=event.target.closest('.pick-row');
+    const row=view==='B' && event.target.closest('.pick-row');
     if (row && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
         && !window.getSelection()?.toString()) {
       row.querySelector('[data-action="pick-roster"]').click();
@@ -730,6 +769,7 @@
     const btn=event.target.closest('button[data-action]');
     if (!btn || btn.disabled) return;
     const {action,key}=btn.dataset;
+    if (extension && action!=='pad' && action!=='share') return;
     const selector=`[data-action="${action}"][data-key="${key}"]`;
     switch (action) {
       case 'pad':
@@ -798,8 +838,7 @@
     switch (action) {
       case 'choose':
         dialog.close();
-        changePair(pickerSide==='from'?key:state.from, pickerSide==='to'?key:state.to,
-          `[data-action="fighter"][data-key="${pickerSide}"]`);
+        pickResult?.(key);
         break;
       case 'close':
         dialog.close();

@@ -396,6 +396,38 @@ def restore_law_somersault(text: str) -> str:
     return text
 
 
+def split_kunimitsu_mus(text: str) -> str:
+    """Split the two Sasabi alternatives before resolving their frame advantage."""
+    cfg = PIPELINE_CONFIG["kunimitsu"]
+    frames, _ = load_wavu(TOOLS / cfg["wavu"])
+
+    def command(button: str) -> str:
+        return convert_cells(f'<td class="cmd">鼯鼠中 {button}</td>', cfg)
+
+    combined = (
+        '<tr><td class="name">鼯鼠扫 / 鼯鼠挫</td>' + command("2 / 4")
+        + '<td class="fr">i25</td><td class="dmg">25 / 30</td>'
+        '<td class="rng"><span class="lo">下</span>/<span class="md">中</span></td></tr>'
+    )
+    # Wavu Kunimitsu-MUS.2 and Kunimitsu-MUS.4, revision 62066.
+    # Keep the stance in each diagram's identity, distinct from WS and SS.
+    rows = []
+    for button, name, damage, level, label in (
+        ("2", "鼯鼠扫", 25, "lo", "下(地)"),
+        ("4", "鼯鼠挫", 30, "md", "中"),
+    ):
+        key = f"MUS.{button}"
+        cell = command(button).replace('class="cmd-gfx"', f'class="cmd-gfx" data-input="{key}"')
+        rows.append(
+            f'<tr><td class="name">{name}</td>{cell}<td class="fr">{frames[key]}</td>'
+            f'<td class="dmg">{damage}</td><td class="rng"><span class="{level}">{label}</span></td></tr>'
+        )
+    text = text.replace(combined, "\n      ".join(rows))
+    if any(text.count(row) != 1 for row in rows):
+        raise ValueError("kunimitsu: expected one attack each for MUS.2 and MUS.4")
+    return text
+
+
 def add_frame_columns(key: str, text: str) -> str:
     """The frames view's cells on every move row, re-derived on each run.
 
@@ -410,6 +442,8 @@ def add_frame_columns(key: str, text: str) -> str:
         raise ValueError(f"{key}: no tipsPage section to stop at")
     head = FRAME_HEADS.sub("", head).replace(MOVE_HEAD_MARKED, MOVE_HEAD)
     head = FRAME_CELLS.sub("", head)
+    if key == "kunimitsu":
+        head = split_kunimitsu_mus(head)
     if MOVE_HEAD not in head:
         raise ValueError(f"{key}: no move table header found")
     head = head.replace(MOVE_HEAD, MOVE_HEAD_MARKED + column_heads(s))

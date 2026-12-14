@@ -127,7 +127,19 @@ const incoming = visit({lang:'zh-CN',tool:'explorer',referrer:'https://example.o
 incoming.event('filter');
 assert.deepEqual(incoming.writes,['hans|direct|explorer|open','hans|direct|explorer|filter']);
 
-for (const page of [hub,round,other,finder,incoming]) {
+const strings = visit({tool:'strings',referrer:site+'/en/law_tk8_movelist.html',
+  hash:'#fighter=law&input=SECRET'});
+strings.event('filter');
+strings.event('heatmap');
+strings.event('heatmap');
+assert.deepEqual(strings.writes,['en|fighter|strings|open','en|fighter|strings|filter','en|fighter|strings|heatmap']);
+const choose = visit({tool:'finder',referrer:site+'/en/string-map.html#input=SECRET'});
+choose.event('filter');
+choose.event('customize');
+choose.event('relax');
+assert.deepEqual(choose.writes,['en|tools|finder|open','en|tools|finder|filter',
+  'en|tools|finder|customize','en|tools|finder|relax']);
+for (const page of [hub,round,other,finder,incoming,strings,choose]) {
   for (const payload of page.writes) {
     const result = await send(payload);
     assert.equal(result.status,204,payload);
@@ -137,6 +149,9 @@ for (const page of [hub,round,other,finder,incoming]) {
   }
 }
 const review = report().find(row => row.tool==='review');
+assert.equal(report().find(row=>row.tool==='strings').heatmap_selections,1);
+assert.equal(report().find(row=>row.tool==='finder').relaxed,1);
+assert.equal(report().find(row=>row.tool==='finder').active,1);
 assert.equal(review.ctr_pct,100);
 assert.equal(review.opens,2);
 assert.equal(review.active,2);
@@ -159,6 +174,8 @@ for (const [code, payload, options] of [
   [413,valid,{headers:{'Content-Length':''}}],
   [400,'en|hub|review|open|SECRET'],
   [400,'en|hub|switch|finish'],
+  [400,'en|hub|strings|relax'],
+  [400,'en|hub|finder|heatmap'],
   [400,'en|finder|review|open'],
   [400,'en|direct|review|click'],
   [400,'en|hub|constructor|click'],

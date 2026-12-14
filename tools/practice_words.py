@@ -1,4 +1,4 @@
-"""Shared strings for the three localized practice tools."""
+"""Shared strings for the localized practice tools."""
 
 import sys
 from pathlib import Path
@@ -64,7 +64,9 @@ TEXT = {
     "frameNote": ("发生按首击最早有效帧比较。被防 −10 仅作复习标记，距离、姿态和派生都可能影响确反。", "發生按首擊最早有效幀比較。被防 −10 僅作複習標記，距離、姿態與派生都可能影響確反。", "Startup compares the earliest active frame. −10 on block is a review cue. Reach, stance and follow-ups affect punishment."),
     "primary": ("普通命中与反击命中分开看。破折号表示没有单列数据。", "普通命中與反擊命中分開看。破折號表示沒有單列資料。", "Read normal and counter hits separately. A dash means no separate value is listed."),
     "jumpB": ("查看全员分布", "查看全員分布", "Compare the roster"),
-    "jumpC": ("复习这组指令", "複習這組指令", "Review my inputs"),
+    "jumpD": ("按发生帧选角", "依發生幀選角", "Match startup"),
+    "jumpE": ("查新角色派生", "查新角色派生", "See follow-ups"),
+    "newShare": ("链接会保留已选条件和键位，搜索框中的自由文字不会分享。", "連結會保留已選條件和按鍵，搜尋框中的自由文字不會分享。", "Links keep your selected filters and buttons. Free-form search text is excluded."),
     "jumpA": ("回到双人对照", "回到雙人對照", "Compare this pair"),
     "hand": (["左拳", "右拳", "左脚", "右脚"], ["左拳", "右拳", "左腳", "右腳"], ["Left punch", "Right punch", "Left kick", "Right kick"]),
     "dir": (["后上", "上", "前上", "后", "无方向", "前", "后下", "下", "前下"], ["後上", "上", "前上", "後", "無方向", "前", "後下", "下", "前下"], ["Up-back", "Up", "Up-forward", "Back", "Neutral", "Forward", "Down-back", "Down", "Down-forward"]),

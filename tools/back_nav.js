@@ -11,7 +11,7 @@
   function syncSection() {
     const id = location.hash.slice(1);
     const shared = sections.has(id) || /^stance-\d+$/.test(id)
-      || /^attack-(?:[ud][fb]?|[fb])?[1-4](?:-\d+)?$/.test(id);
+      || /^(?:attack-(?:[ud][fb]?|[fb])?[1-4]|string-[a-f0-9]{12})(?:-\d+)?$/.test(id);
     const hash = shared && document.getElementById(id) ? location.hash : '';
     document.querySelectorAll('.lcseg a[hreflang]').forEach((link) => {
       const path = link.getAttribute('href').split('#')[0];

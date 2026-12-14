@@ -6,7 +6,7 @@
 <meta name="msvalidate.01" content="08F83A498C9B32D5068AC187C695BD02">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEKKEN 8 Move List · Combos &amp; Frame Data for 43 Fighters</title>
-<meta name="description" content="Browse the TEKKEN 8 move list for 43 fighters. Learn combos and PS5 or Xbox inputs, compare startup and frames on block, and practice with flashcards.">
+<meta name="description" content="Browse the TEKKEN 8 move list for 43 fighters. Check PS5 and Xbox inputs, combos and frame data. Trace string follow-ups and find fighters by move.">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -20,13 +20,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="TEKKEN 8 Movelist">
 <meta property="og:title" content="TEKKEN 8 Move List · Combos &amp; Frame Data for 43 Fighters">
-<meta property="og:description" content="Check PS5 and Xbox inputs, learn combos and compare frame data across 43 TEKKEN 8 fighters.">
+<meta property="og:description" content="Compare PS5 and Xbox inputs for 43 TEKKEN 8 fighters, explore string follow-ups and find fighters by move.">
 <meta property="og:url" content="https://tekken8movelist.github.io/en/">
 <meta property="og:image" content="https://tekken8movelist.github.io/assets/homepage-preview.png">
 <meta property="og:image:alt" content="TEKKEN 8 Movelist fighter select">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TEKKEN 8 Move List · Combos &amp; Frame Data for 43 Fighters">
-<meta name="twitter:description" content="Check PS5 and Xbox inputs, learn combos and compare frame data across 43 TEKKEN 8 fighters.">
+<meta name="twitter:description" content="Compare PS5 and Xbox inputs for 43 TEKKEN 8 fighters, explore string follow-ups and find fighters by move.">
 <meta name="twitter:image" content="https://tekken8movelist.github.io/assets/homepage-preview.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://tekken8movelist.github.io/#website","name":"TEKKEN 8 Movelist","url":"https://tekken8movelist.github.io/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -488,6 +488,7 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .ctl .grp:first-child,.search,.card .cmono,.card .cwm{display:none}
 </style></noscript>
 <style id="hub-tools">
+.legacy-review { justify-self: start; font-size: 12px; line-height: 2; }
 [data-tool-shelf] {
   display: flex;
   align-items: center;
@@ -515,18 +516,18 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .practice-links {
   display: grid;
   flex: 1;
-  grid-template-columns: repeat(auto-fit,minmax(min(30%,205px),1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 6px;
   border: 1px solid #283442;
   border-radius: 10px;
-  background: linear-gradient(120deg,#16202b,#141b22 60%,#1c1b28);
+  background: linear-gradient(115deg,#16202b,#141e23 38%,#1c1b28 68%,#211e1c);
 }
 .practice-links a {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 15px;
+  gap: 10px;
+  padding: 12px 13px;
   border-radius: 9px;
   transition: background-color .16s ease;
 }
@@ -580,28 +581,38 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 @media (prefers-reduced-motion: reduce) {
   .practice-links a { transition: none; }
 }
-@media (max-width: 1230px) {
+@media (max-width: 1439px) {
   .practice-links small span { display: none; }
+  .practice-links a { gap: 8px; padding: 10px; }
 }
-@media (max-width: 1090px) {
+@media (max-width: 1180px) {
   [data-tool-shelf] { display: block; }
   #practice-tools { margin-bottom: 8px; }
   #practice-tools::after { content: ""; height: 1px; background: var(--line); flex: 1; }
-  .practice-links a { gap: 8px; padding: 10px; }
 }
-@media (max-width: 800px) {
+@media (max-width: 980px) {
   .practice-links a::after { content: none; }
   .practice-links a { gap: 6px; padding: 10px 7px; }
   .practice-links svg { width: 20px; height: 20px; }
   .practice-links b { font-size: 13px; }
 }
-@media (max-width: 560px) {
+@media (max-width: 755px) {
   [data-tool-shelf] { margin-top: 12px; }
   #practice-tools { font-size: 10px; }
-  .practice-links a { flex-direction: column; padding: 10px 2px; text-align: center; }
-  .practice-links svg { width: 22px; height: 22px; }
-  .practice-links b { font-size: clamp(11px,3.5vw,13px); }
+  .practice-links {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 4px 6px;
+    background:
+      linear-gradient(#314051,#314051) center / calc(100% - 20px) 1px no-repeat,
+      linear-gradient(135deg,#16202b,#141c24 46%,#201e23);
+  }
+  .practice-links a { min-height: 44px; gap: 8px; padding: 7px 10px; }
+  .practice-links a:nth-child(odd)::before { content: none; }
+  .practice-links b { font-size: clamp(12px,3.5vw,14px); }
   .practice-links small { font-size: clamp(10px,3vw,11px); margin-top: 2px; }
+}
+@media (max-width: 350px) {
+  .practice-links a { gap: 6px; padding-inline: 7px; }
 }
 </style>
 <script defer src="../assets/tool-usage.js"></script>
@@ -632,7 +643,8 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
   <div class="practice-links">
     <a href="switch-lab.html" data-tool="switch" style="--tool:#89c5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-4-4m5 12H4l4 4"/><path d="m16 12 4-4M8 12l-4 4" opacity=".65"/></svg><span><b id="tool-switch">Switch Lab</b> <small id="tool-switch-hint">Two fighters<span> · same input</span></small></span></a>
     <a href="frame-explorer.html" data-tool="explorer" style="--tool:#76dac1"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V4m5 15v-6m5 6V7" stroke-width="3"/></svg><span><b id="tool-explorer">Frame Explorer</b> <small id="tool-explorer-hint">All 43 fighters<span>, one input</span></small></span></a>
-    <a href="frame-review.html" data-tool="review" style="--tool:#c9aeff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="14" height="15" rx="2.5"/><path d="M3 16V5a2 2 0 0 1 2-2h11" opacity=".7"/><path d="m11 13 2.2 2.2L17 11"/></svg><span><b id="tool-review">Frame Review</b> <small id="tool-review-hint">Test yourself<span> with flashcards</span></small></span></a>
+    <a href="string-map.html" data-tool="strings" style="--tool:#c9aeff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h2c4 0 2-7 6-7h2m-8 7c4 0 2 7 6 7h2"/><circle cx="5" cy="12" r="2.25"/><circle cx="19" cy="5" r="2.25"/><circle cx="19" cy="19" r="2.25"/></svg><span><b id="tool-strings">String Map</b> <small id="tool-strings-hint">Find strings<span> · heatmap</span></small></span></a>
+    <a href="fighter-finder.html" data-tool="finder" style="--tool:#ffc16c"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/><path d="m6.5 10 2.3 2.4 4.6-5"/></svg><span><b id="tool-finder">Fighter Finder</b> <small id="tool-finder-hint">Filter by input<span> and frames</span></small></span></a>
   </div>
 </nav>
 <section class="legend">
@@ -737,6 +749,7 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
     <div class="footer-intro">
       <span class="footer-kicker">TEKKEN 8 Movelist</span>
       <p class="footer-title">An unofficial TEKKEN 8 movelist reference</p>
+      <a class="legacy-review" href="frame-review.html" data-tool="review" data-entry="hub">Frame Review</a>
     </div>
     <div class="footer-details">
       <div class="footer-row">
@@ -840,7 +853,7 @@ svg.flxbolts{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
   }
   document.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.isComposing) return;
-    if (document.activeElement.closest('[data-tool-shelf]') && e.key !== '/') return;
+    if (document.activeElement.closest('[data-tool-shelf], .legacy-review') && e.key !== '/') return;
     if (e.key === '/' && document.activeElement !== q) {
       e.preventDefault(); q.focus(); return;
     }

@@ -6,6 +6,46 @@ from __future__ import annotations
 # Title, description, question and answer. Examples are rendered with the
 # site's current data, even for readers who have turned JavaScript off.
 PAGES = {
+    "strings": {
+        "hans": (
+            "铁拳8 派生速查｜按上中下反查招式与后续帧差",
+            "记得对手先打中段再出下段，却不知道招式名？在铁拳8派生速查中选对手，按上中下、指令或被防帧差找候选。查看同一起手停在这里或继续出招时的帧差，用 {count} 人热图找不同判定的派生，点击招式名回原表核对条件。",
+            "洛打完中段、下段，还能接什么？",
+            "df+1,3 之后可接 2 打中段。b+2,3 之后可接 4 打中段或 d+4 打下段。两条起手不能只靠前两击判定区分。请结合回放核对指令、延迟和架势。",
+        ),
+        "hant": (
+            "鐵拳8 派生速查｜依上中下反查招式與後續幀差",
+            "記得對手先打中段再出下段，卻不知道招式名稱？在鐵拳8派生速查中選對手，依上中下、指令或被防幀差找候選。查看同一起手停在這裡或繼續出招時的幀差，用 {count} 人熱圖找不同判定的派生，點選招式名稱回原表核對條件。",
+            "洛打完中段、下段，還能接什麼？",
+            "df+1,3 之後可接 2 打中段。b+2,3 之後可接 4 打中段或 d+4 打下段。兩個起手不能只靠前兩擊判定區分。請配合重播核對指令、延遲與架勢。",
+        ),
+        "en": (
+            "Tekken 8 String Map | Find Moves by Hit Level and Follow-Up",
+            "Find Tekken 8 strings by high, mid and low hits or by input. Check frames on block, explore follow-ups and compare branches across {count} fighters.",
+            "What comes after Law’s mid into low?",
+            "After df+1,3, Law can add 2 for a mid. After b+2,3 he can add 4 for a mid or d+4 for a low. Check your replay for the input, timing and stance.",
+        ),
+    },
+    "finder": {
+        "hans": (
+            "铁拳8 按招选角｜用常用指令和帧数筛选角色",
+            "换个角色还想保留熟悉的按法？在铁拳8按招选角中自选常用指令，设置最早发生、被防和普通命中的帧数条件，从 {count} 名角色中找出同时达标的角色。查看放宽哪一项能多选谁，带入换角对照，或点开原招式核对帧数与条件。",
+            "换角色时，哪些按法可以保留？",
+            "先为常用招式设置最早发生上限，再加上能接受的被防帧差。若结果太少，试着放宽其中一项。相同指令的判定、距离、恢复架势和用途都可能不同。",
+        ),
+        "hant": (
+            "鐵拳8 按招選角｜使用常用指令與幀數篩選角色",
+            "換個角色還想保留熟悉的按法？在鐵拳8按招選角中自選常用指令，設定最早發生、被防和普通命中的幀數條件，從 {count} 名角色中找出同時符合條件的角色。查看放寬哪一項能多選誰，帶入換角對照，或點開原招式核對幀數與條件。",
+            "換角色時，哪些按法可以保留？",
+            "先為常用招式設定最早發生上限，再加上能接受的被防幀差。若結果太少，試著放寬其中一項。相同指令的判定、距離、恢復架勢和用途都可能不同。",
+        ),
+        "en": (
+            "Tekken 8 Fighter Finder | Pick a Main by Inputs and Frame Data",
+            "Choose a Tekken 8 fighter by the inputs you like. Filter {count} move lists by startup, block and hit frames, then see who qualifies if you relax one limit.",
+            "Which habits can you keep when switching fighters?",
+            "Start with an input you rely on. Set a startup limit and add your minimum advantage on block. Try loosening one condition. Check hit levels, range and stance before choosing a main.",
+        ),
+    },
     "switch": {
         "hans": (
             "铁拳8 换角对照｜两名角色的同指令帧数比较",

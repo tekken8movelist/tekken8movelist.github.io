@@ -211,7 +211,7 @@ class LawPageContractTest(unittest.TestCase):
             bodies = re.findall(r"<tbody>(.*?)</tbody>", chunk, re.S)
             self.assertEqual(len(bodies), 2)
             rows = [
-                re.findall(r'<tr(?: id="attack-[a-z0-9-]+")?>(.*?)</tr>', body, re.S)
+                re.findall(r'<tr(?: id="(?:attack|string)-[a-z0-9-]+")?>(.*?)</tr>', body, re.S)
                 for body in bodies
             ]
             self.assertEqual(tuple(map(len, rows)), expected_rows)
@@ -226,21 +226,21 @@ class LawPageContractTest(unittest.TestCase):
     def test_p0_rows_and_throw_schema(self) -> None:
         html = self.html
 
-        shoryu = re.search(r'<tr><td class="name">升龙炮</td>.*?</tr>', html, re.S)
+        shoryu = re.search(r'<tr id="string-[a-z0-9-]+"><td class="name">升龙炮</td>.*?</tr>', html, re.S)
         self.assertIsNotNone(shoryu)
         self.assertIn('<span class="tk-dir uf"></span>', shoryu.group())
         self.assertIn('<span class="tk-n">N</span>', shoryu.group())
         self.assertIn('<span class="cmd-txt">u/f, N, 4</span>', shoryu.group())
         self.assertIn('<td class="fr">i19</td>', shoryu.group())
 
-        backflip = re.search(r'<tr><td class="name">空翻虚招</td>.*?</tr>', html, re.S)
+        backflip = re.search(r'<tr id="string-[a-z0-9-]+"><td class="name">空翻虚招</td>.*?</tr>', html, re.S)
         self.assertIsNotNone(backflip)
         self.assertIn('<td class="fr">i15</td>', backflip.group())
 
         cloud_gate = next(
             (
                 row
-                for row in re.findall(r"<tr>.*?</tr>", html, re.S)
+                for row in re.findall(r'<tr(?: id="(?:attack|string)-[a-z0-9-]+")?>.*?</tr>', html, re.S)
                 if '<td class="name">云门</td>' in row
                 and '<span class="cmd-txt">1+2+3+4,1+2*,2</span>' in row
             ),

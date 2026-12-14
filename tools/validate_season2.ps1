@@ -111,6 +111,9 @@ try {
             (Join-Path $PSScriptRoot 'hub_i18n.py'),
             (Join-Path $PSScriptRoot 'hub_tools.py'),
             (Join-Path $PSScriptRoot 'compare_data.py'),
+            (Join-Path $PSScriptRoot 'string_data.py'),
+            (Join-Path $PSScriptRoot 'string_map.py'),
+            (Join-Path $PSScriptRoot 'fighter_finder.py'),
             (Join-Path $PSScriptRoot 'practice_words.py'),
             (Join-Path $PSScriptRoot 'practice_seo.py'),
             (Join-Path $PSScriptRoot 'build_practice.py'),
@@ -132,6 +135,8 @@ try {
             (Join-Path $PSScriptRoot 'test_locales.py'),
             (Join-Path $PSScriptRoot 'test_hub.py'),
             (Join-Path $PSScriptRoot 'test_compare_data.py'),
+            (Join-Path $PSScriptRoot 'test_string_data.py'),
+            (Join-Path $PSScriptRoot 'test_fighter_finder.py'),
             (Join-Path $PSScriptRoot 'test_practice.py'),
             (Join-Path $PSScriptRoot 'test_zh_hant.py'),
             (Join-Path $PSScriptRoot 'test_legacy_en.py'),
@@ -176,7 +181,7 @@ for value in sys.argv[1:]:
         Invoke-NativeStep -Label 'Run multilingual hub tests' -FilePath $python `
             -ArgumentList @('-B', '-m', 'unittest', 'tools.test_hub', '-v')
         Invoke-NativeStep -Label 'Run practice data, navigation and SEO tests' -FilePath $python `
-            -ArgumentList @('-B', '-m', 'unittest', 'tools.test_compare_data', 'tools.test_practice', '-v')
+            -ArgumentList @('-B', '-m', 'unittest', 'tools.test_compare_data', 'tools.test_string_data', 'tools.test_fighter_finder', 'tools.test_practice', '-v')
         Invoke-NativeStep -Label 'Run Traditional conversion tests' -FilePath $python `
             -ArgumentList @('-B', '-m', 'unittest', 'tools.test_zh_hant', '-v')
         Invoke-NativeStep -Label 'Run Season 2 regression tests' -FilePath $python `

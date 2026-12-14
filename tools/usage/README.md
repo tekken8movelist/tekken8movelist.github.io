@@ -1,6 +1,6 @@
 # Practice tool counts
 
-Each tool has one HTML page per language. Existing Cloudflare Web Analytics page views are independent of this optional event counter. In Web Analytics, filter by the path ending in `switch-lab.html`, `frame-explorer.html` or `frame-review.html`. Unprefixed paths are Simplified Chinese. `/zh-Hant/` and `/en/` are Traditional Chinese and English.
+Each tool has one HTML page per language. Existing Cloudflare Web Analytics page views are independent of this optional event counter. Filter public paths by `switch-lab.html`, `frame-explorer.html`, `string-map.html`, `fighter-finder.html` or the older `frame-review.html`. Unprefixed paths are Simplified Chinese. `/zh-Hant/` and `/en/` are Traditional Chinese and English.
 
 ## What is measured
 
@@ -11,7 +11,9 @@ A document can report each combination of language, entry, tool and event once. 
 | Visible entry | At least half of an entry link became visible in a visible tab, or the link was activated. |
 | Click-through rate | Documents with a click divided by documents with a visible link to the same tool from the same entry. |
 | Opens | The tool document became visible. Direct, external and unattributed visits are grouped together. |
-| Active use | A comparison changed, the explorer input, sort or filter changed, or a review answer was revealed. |
+| Active use | A comparison, explorer or discovery filter changed, or a review answer was revealed. |
+| Heatmap selection | A player selected a row or a combination of follow-up levels in String Map. |
+| Relaxed | A player applied a suggested threshold in Fighter Finder. Conditions and fighter names are never included. |
 | Review completion | Documents that finished a round divided by documents that revealed at least one answer. |
 | Other actions | Changed input set, changed controller labels, opened the source row or successfully copied text or a link. A copy is not proof of a published share or a backlink. |
 

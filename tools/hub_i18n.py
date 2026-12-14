@@ -169,23 +169,23 @@ HUB_STRINGS = {
         # Bing flagged the old 88-character line as too short (2026-11)
         "hans": (
             "铁拳8（TEKKEN 8）全角色中文出招表，收录 {pages} 名角色的招式、连招和帧数。"
-            "按中英文名搜索角色，切换 PS5、Xbox 键位或数字记法，查伤害、判定、投技挣脱与架势。"
-            "用同一指令对比不同角色的发生帧、被防和命中帧差，再用翻卡复习。"
+            "切换 PS5、Xbox 键位或数字记法，查招式判定、伤害、发生帧和被防帧差。"
+            "对比不同角色的同一指令，查看连击的下一步派生，或按常用招式和帧数条件筛选角色。"
         ),
         "hant": (
             "鐵拳8（TEKKEN 8）繁體中文出招表，收錄 {pages} 名角色的招式表、連段與幀數。"
-            "用中英文名搜尋角色，切換 PS5、Xbox 按鍵或數字記法，查傷害、判定、投技掙脫與架勢。"
-            "用同一指令比較不同角色的發生幀、被防與命中幀差，再用翻卡複習。"
+            "切換 PS5、Xbox 按鍵或數字記法，查看招式判定、傷害、發生幀與被防幀差。"
+            "比較不同角色的同一指令，查看連擊的後續派生，或依常用招式與幀數條件篩選角色。"
         ),
         "en": (
-            "Browse the TEKKEN 8 move list for {pages} fighters. Learn combos and PS5 or Xbox "
-            "inputs, compare startup and frames on block, and practice with flashcards."
+            "Browse the TEKKEN 8 move list for {pages} fighters. Check PS5 and Xbox inputs, "
+            "combos and frame data. Trace string follow-ups and find fighters by move."
         ),
     },
     "shareDescription": {
-        "hans": "查 {pages} 名角色的出招表和连招，切换 PS5 或 Xbox 键位，对比同一指令的帧数并翻卡自测。",
-        "hant": "查 {pages} 名角色的招式表與連段，切換 PS5 或 Xbox 按鍵，比較同一指令的幀數並翻卡自測。",
-        "en": "Check PS5 and Xbox inputs, learn combos and compare frame data across {pages} TEKKEN 8 fighters.",
+        "hans": "查 {pages} 名角色的 PS5 和 Xbox 出招指令，对比帧数、查看派生，还能按常用招式选角色。",
+        "hant": "查 {pages} 名角色的 PS5 與 Xbox 出招指令，比較幀數、查看派生，也能依常用招式選角色。",
+        "en": "Compare PS5 and Xbox inputs for {pages} TEKKEN 8 fighters, explore string follow-ups and find fighters by move.",
     },
     "imageAlt": {
         "hans": "铁拳8 全角色中文出招表角色选择页",

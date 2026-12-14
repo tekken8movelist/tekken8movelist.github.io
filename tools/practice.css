@@ -270,7 +270,7 @@ td:first-child,.ro-move,.na { font-family:var(--face) }
   border-radius:3px; height:2px; background:var(--tool) }
 #toolnav svg { color:var(--tool); width:18px; height:18px; flex:none }
 #toolnav a:not([aria-current]):hover { color:var(--tool) }
-@media(min-width:1000px) {
+@media(min-width:1170px) {
   .mast { display:flex; gap:24px; align-items:center; min-height:66px; border-bottom:1px solid var(--line) }
   .sitebar { display:contents }
   #toolnav { margin-inline:auto; border:0; align-self:stretch }
@@ -378,7 +378,7 @@ textarea { width:100%; resize:vertical; margin:14px 0; font:14px/1.65 var(--mono
   .inline-inputs button { flex:auto; padding:8px 9px }
 }
 @media(max-width:620px){
-  #toolnav { gap:0; justify-content:space-between }
+  #toolnav { gap:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
   #toolnav a { font-size:13px; gap:4px; min-height:44px; justify-content:center }
   #toolnav svg { width:16px; height:16px }
   :lang(en) #toolnav svg { display:none }
@@ -494,3 +494,17 @@ textarea { width:100%; resize:vertical; margin:14px 0; font:14px/1.65 var(--mono
   .exception-pair .raw-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media(prefers-reduced-motion:reduce) { * { transition:none !important } }
+@media(max-width:1169px) {
+  #toolnav { justify-content:space-between; gap:12px }
+  #toolnav a { justify-content:center; text-wrap:balance }
+}
+@media(max-width:620px) {
+  #toolnav { gap:2px }
+  #toolnav a { gap:4px; min-height:45px; font-size:clamp(12px, 3vw, 14px) }
+  #toolnav svg { display:none }
+  .rail-actions a { padding:10px 4px; min-height:42px; font-size:12px; text-align:center; text-wrap:balance }
+  .rail-actions .icon { display:none }
+}
+@media(max-width:465px) {
+  :lang(en) #toolnav a { padding-inline:5px; font-size:13px }
+}

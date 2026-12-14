@@ -20,6 +20,7 @@ NAV = re.compile(r'<nav class="move-jumps".*?</nav>\n', re.S)
 REFERENCE = re.compile(r'<section id="frame-data".*?</section>\n', re.S)
 FIGHTER = re.compile(r'<link rel="canonical" href="[^"]+/([a-z0-9_]+)_tk8_movelist\.html">')
 SWITCH_TOOL = next(tool for tool in TOOLS if tool.key == "switch")
+STRING_TOOL = next(tool for tool in TOOLS if tool.key == "strings")
 SAMPLE_INPUTS = ("1", "df+1", "df+2", "d+4", "uf+4", "b+1", "f+4", "df+4",
                  "db+4", "b+4", "d+2", "d+1", "f+2", "f+3", "4", "3")
 
@@ -40,6 +41,16 @@ def switch_link(locale: str, slug: str, entry: str) -> str:
         'stroke-linejoin="round" aria-hidden="true" focusable="false">'
         '<path d="M2 8l2-2h13m-4-4 4 4-4 4M18 12l-2 2H3m4 4-4-4 4-4"/></svg>'
         f'{escape(SWITCH_TOOL.copy[locale][0])}{command}</a>'
+    )
+
+
+def string_link(locale: str, slug: str) -> str:
+    return (
+        f'<a class="switch-entry string-entry" href="{STRING_TOOL.page}#fighter={slug}" '
+        f'data-tool="{STRING_TOOL.key}" data-entry="fighter">'
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f'{STRING_TOOL.icon}</svg>{escape(STRING_TOOL.copy[locale][0])}</a>'
     )
 
 
@@ -141,6 +152,6 @@ def with_guide(markup: str, locale: str) -> str:
         f'<a href="#{target}">{escape(s[label].capitalize() if label == "bioStances" else s[label])}</a>'
         for target, label in targets if f' id="{target}"' in markup
     )
-    links += switch_link(locale, fighter[1], "fighter")
+    links += switch_link(locale, fighter[1], "fighter") + string_link(locale, fighter[1])
     nav = f'<nav class="move-jumps" aria-label="{s["sectionNav"]}">{links}</nav>\n'
     return with_tool_usage(add_anchors(markup.replace("</header>\n", "</header>\n" + nav, 1)), locale)

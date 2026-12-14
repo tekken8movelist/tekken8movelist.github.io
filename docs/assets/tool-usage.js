@@ -9,9 +9,9 @@
   const locale = {'zh-CN':'hans', 'zh-Hant':'hant', en:'en'}[document.documentElement.lang];
   if (!locale) return;
   const current = document.body.dataset.practice;
-  const tools = {A:'switch', B:'explorer', C:'review'};
+  const tools = {A:'switch', B:'explorer', C:'review', D:'finder', E:'strings'};
   const entries = new Set(['hub','fighter','finder','tools','direct']);
-  const actions = new Set(['compare','filter','reveal','finish','customize','pad','source','share']);
+  const actions = new Set(['compare','filter','reveal','finish','customize','pad','source','share','heatmap','relax']);
   const seen = new Set();
   function count(entry, tool, event) {
     if (document.visibilityState !== 'visible' || !entries.has(entry) || !Object.values(tools).includes(tool)) return;
@@ -34,7 +34,7 @@
       if (file.endsWith('_tk8_movelist.html')) {
         return new URLSearchParams(location.hash.slice(1)).get('entry') === 'finder' ? 'finder' : 'fighter';
       }
-      if (['switch-lab.html','frame-explorer.html','frame-review.html'].includes(file)) return 'tools';
+      if (['switch-lab.html','frame-explorer.html','frame-review.html','string-map.html','fighter-finder.html'].includes(file)) return 'tools';
     } catch (_) {}
     return 'direct';
   }

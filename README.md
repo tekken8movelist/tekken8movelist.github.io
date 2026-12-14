@@ -18,9 +18,10 @@
 | --- | --- |
 | [换角对照](https://tekken8movelist.github.io/switch-lab.html) | 对照金与三岛一八的 `df+2`。发生从 i13 变成 i14，被防从 −6 变成 −12。点击招式名可核对原表。 |
 | [全员对比](https://tekken8movelist.github.io/frame-explorer.html) | 选择 i15，查看哪些角色的 `df+2` 最早在第 15 帧发生。点角色名即可带回对照。 |
-| [帧数复习](https://tekken8movelist.github.io/frame-review.html) | 先猜发生帧和被防帧差，翻卡核对，再练没记牢的指令。 |
+| [派生速查](https://tekken8movelist.github.io/string-map.html) | 只记得对手打了中段、下段？选角色，按判定或指令查后续和被防帧差。点[全员热图](https://tekken8movelist.github.io/string-map.html#fighter=law&mode=map&band=ML)里的数字查看不同结尾。 |
+| [按招选角](https://tekken8movelist.github.io/fighter-finder.html) | 用 1–6 项指令与帧数条件筛选角色，查看放宽哪一项能新增哪些人，再进入换角对照。 |
 
-支持 36 种基础输入，每组最多六条。链接可保留角色、指令和键位，复习成绩留在当前页面。完整派生、按住方向和架势请查角色出招表。
+换角对照、全员对比和按招选角使用 36 种基础输入。派生速查从打击技表读取完整指令，并保留各自的原行链接。热图统计符合条件的起手组数，无法据此判断使用频率和对局胜率。已分享的[帧数复习](https://tekken8movelist.github.io/frame-review.html)题组仍可打开。
 
 ![TEKKEN 8 铁拳8 全角色中文出招表首页](docs/assets/homepage-preview.png)
 
@@ -67,7 +68,7 @@ pwsh -File tools\validate_season2.ps1
 
 Find moves, throws, stances, Heat moves and combos for 43 TEKKEN 8 fighters in English, Simplified Chinese or Traditional Chinese. Switch between button diagrams and text notation, or show the default PS5 and Xbox buttons.
 
-Try [Switch Lab](https://tekken8movelist.github.io/en/switch-lab.html) to compare King and Kazuya’s `df+2`. Open [Frame Explorer](https://tekken8movelist.github.io/en/frame-explorer.html) to see which fighters hit on frame 15, or use [Frame Review](https://tekken8movelist.github.io/en/frame-review.html) to test your recall. Share the same inputs and controller labels without sharing your results.
+Try [Switch Lab](https://tekken8movelist.github.io/en/switch-lab.html) to compare King and Kazuya’s `df+2`. Open [Frame Explorer](https://tekken8movelist.github.io/en/frame-explorer.html) to see which fighters hit on frame 15. [String Map](https://tekken8movelist.github.io/en/string-map.html) finds follow-ups from high, mid and low hits. Its [heatmap](https://tekken8movelist.github.io/en/string-map.html#fighter=law&mode=map&band=ML) counts qualifying openers for each fighter. [Fighter Finder](https://tekken8movelist.github.io/en/fighter-finder.html) matches fighters across multiple inputs and shows how a one-filter change affects the results.
 
 Search [King’s frame data](https://tekken8movelist.github.io/en/king_tk8_movelist.html#frame-data) by attack name or command. Try `df+2` or `d/f+2` to compare startup and frame advantage on block and hit. You can also jump straight to [Kazuya’s stances](https://tekken8movelist.github.io/en/kazuya_tk8_movelist.html#stances) or [Roger Jr.’s combos](https://tekken8movelist.github.io/en/rogerjr_tk8_movelist.html#combos).
 

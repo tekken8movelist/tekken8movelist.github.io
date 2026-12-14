@@ -7,6 +7,12 @@ https://tekken8movelist.github.io/en/switch-lab.html
 https://tekken8movelist.github.io/frame-explorer.html
 https://tekken8movelist.github.io/zh-Hant/frame-explorer.html
 https://tekken8movelist.github.io/en/frame-explorer.html
+https://tekken8movelist.github.io/string-map.html
+https://tekken8movelist.github.io/zh-Hant/string-map.html
+https://tekken8movelist.github.io/en/string-map.html
+https://tekken8movelist.github.io/fighter-finder.html
+https://tekken8movelist.github.io/zh-Hant/fighter-finder.html
+https://tekken8movelist.github.io/en/fighter-finder.html
 https://tekken8movelist.github.io/frame-review.html
 https://tekken8movelist.github.io/zh-Hant/frame-review.html
 https://tekken8movelist.github.io/en/frame-review.html

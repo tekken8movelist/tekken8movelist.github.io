@@ -39,7 +39,8 @@ CLOUDFLARE_BEACON_SOURCE = "https://static.cloudflareinsights.com/beacon.min.js"
 EXPECTED_CLOUDFLARE_WEB_ANALYTICS_TOKEN = "2b712855303a44c2ab09217bf6703fe1"
 
 EXPECTED_CHARACTER_PAGES = 43
-PRACTICE_PAGES = {"switch-lab.html", "frame-explorer.html", "frame-review.html"}
+PRACTICE_PAGES = {"switch-lab.html", "frame-explorer.html", "frame-review.html",
+                  "fighter-finder.html", "string-map.html"}
 # The hub, practice tools and the 404 page (tools/build_404.py).
 EXPECTED_HTML_FILES = EXPECTED_CHARACTER_PAGES + len(PRACTICE_PAGES) + 2
 EXPECTED_AVATARS = 44

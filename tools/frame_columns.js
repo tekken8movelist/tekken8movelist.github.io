@@ -44,6 +44,8 @@
     return match[1] ? match[1].replace('/', '') + '+' + match[2] : match[2];
   }
   const fighter = document.querySelector('.move-jumps [data-tool="switch"]');
+  const strings = document.querySelector('.move-jumps [data-tool="strings"]');
+  const stringBase = strings?.getAttribute('href');
   const finder = guide.querySelector('[data-tool="switch"]');
   const base = fighter.getAttribute('href');
   const command = finder.querySelector('.switch-command');
@@ -54,6 +56,7 @@
     const pad = document.body.classList.contains('pad-ps') ? 'ps'
       : document.body.classList.contains('pad-xb') ? 'xb' : 'num';
     fighter.setAttribute('href', base + '&pad=' + pad);
+    if (stringBase) strings.setAttribute('href', stringBase + '&pad=' + pad);
     finder.setAttribute('href', base + (exact ? '&cmd=' + encodeURIComponent(exact) : '') + '&pad=' + pad + '&entry=finder');
     command.textContent = exact;
   }

@@ -16,7 +16,8 @@ if str(HERE) not in sys.path:
 
 from build_practice import DEFAULTS, ROUTES, SITE, VIEWS, pages
 from compare_data import load_data
-from hub_tools import TOOLS
+from hub_tools import FEATURED, TOOLS
+from string_data import load_strings, load_branches
 from locales import LOCALES, asset_href, page_href, public_url
 from site_analytics import with_tool_usage
 
@@ -27,9 +28,10 @@ class PracticeTest(unittest.TestCase):
         cls.site = {path: markup for path, markup in pages()}
         cls.tables = {locale: load_data(locale) for locale in LOCALES}
 
-    def test_build_matches_all_nine_static_pages(self):
-        self.assertEqual(set(ROUTES.values()), {"switch-lab.html", "frame-explorer.html", "frame-review.html"})
-        self.assertEqual(len(self.site), 9)
+    def test_build_matches_every_static_tool_in_all_locales(self):
+        self.assertEqual(set(ROUTES.values()), {"switch-lab.html", "frame-explorer.html", "frame-review.html",
+                                                 "fighter-finder.html", "string-map.html"})
+        self.assertEqual(len(self.site), 15)
         for path, expected in self.site.items():
             with self.subTest(path=path.name):
                 self.assertTrue(path.is_file())
@@ -64,8 +66,9 @@ class PracticeTest(unittest.TestCase):
                     self.assertEqual([node["item"] for node in schema["breadcrumb"]["itemListElement"]],
                                      [public_url(code, "index.html"), own])
                     nav = re.search(r'<nav id="toolnav".*?</nav>', body)[0]
-                    self.assertEqual(nav.count('aria-current="page"'), 1)
-                    for dest in TOOLS:
+                    self.assertEqual(nav.count('aria-current="page"'), int(tool in FEATURED))
+                    self.assertNotIn('frame-review.html', nav)
+                    for dest in FEATURED:
                         self.assertIn(f'href="{dest.page}"', nav)
                         self.assertIn(dest.copy[code][0], nav)
                     for other in LOCALES:
@@ -89,12 +92,26 @@ class PracticeTest(unittest.TestCase):
                     self.assertEqual(data["view"], view)
                     self.assertEqual(data["language"], code)
                     self.assertEqual(data["routes"], ROUTES)
-                    self.assertEqual(data["records"], self.tables[code])
+                    if view != "E":
+                        self.assertEqual(data["records"], self.tables[code])
                     self.assertEqual(data["fighters"].keys(), self.tables[code].keys())
                     for fighter in data["fighters"].values():
                         self.assertTrue(fighter["source"].startswith("https://wavu.wiki/t/"))
                         self.assertTrue((folder / fighter["file"]).is_file())
-                    if view == "B":
+                    if view == "D":
+                        self.assertEqual(main.count('scope="row"'), 14)
+                        self.assertEqual(main.count("#attack-df1"), 14)
+                        self.assertEqual(main.count("#attack-df2"), 28)
+                        self.assertIn('14 / 43', main)
+                    elif view == "E":
+                        self.assertEqual(main.count('scope="row"'), 48)
+                        self.assertIn(data['words']['smDSS'], main)
+                        self.assertIn('+5', data['words']['smDSS'])
+                        self.assertEqual(main.count('#attacks'), 43)
+                        self.assertIn('b+2,3,d+4', main)
+                        self.assertIn('-37', main)
+                        self.assertEqual(main.count('law_tk8_movelist.html#string-'), 5)
+                    elif view == "B":
                         self.assertEqual(main.count('scope="row"'), len(data["fighters"]))
                         self.assertEqual(main.count("#attack-df2"), len(data["fighters"]))
                         for fighter, records in self.tables[code].items():
@@ -110,6 +127,27 @@ class PracticeTest(unittest.TestCase):
                     if view == "C":
                         guide = re.search(r'<section class="guide" aria-labelledby="guide-title">(.*?)</section>', html)[1]
                         self.assertNotRegex(guide, r"i14|[−-]12", "Do not give away the first answer")
+
+    def test_all_packed_string_rows_and_branch_references_match_the_source(self):
+        for code,meta in LOCALES.items():
+            html = self.site[SITE / meta["dir"] / "string-map.html"]
+            data = json.loads(re.search(r'<script id="snapshot" type="application/json">(.*?)</script>',html)[1])
+            self.assertNotIn("records", data)
+            rows = load_strings(code)
+            groups = load_branches(rows)
+            self.assertEqual(rows.keys(), data["strings"].keys())
+            self.assertEqual(groups.keys(), data["branches"].keys())
+            for slug, moves in rows.items():
+                with self.subTest(code=code,slug=slug):
+                    for packed,row in zip(data["strings"][slug], moves, strict=True):
+                        self.assertEqual(packed[:5], [row[k] for k in ("cmd","shape","block","name","anchor")])
+                        self.assertEqual(packed[5:], [row["level"]] if row["shape"] == "?" else [])
+                    decoded = [{**group, **{k:[moves[i] for i in group[k]] for k in ("children","more")}}
+                               for group in data["branches"][slug]]
+                    self.assertEqual(decoded, groups[slug])
+                    fighter=(SITE/meta["dir"]/data["fighters"][slug]["file"]).read_text(encoding="utf-8")
+                    self.assertIn(f'href="string-map.html#fighter={slug}"', fighter)
+                    self.assertEqual(len(re.findall(r'<a\b[^>]* data-tool="strings"', fighter)), 1)
 
     def test_event_asset_is_first_party_and_idempotent(self):
         client = (HERE / "usage" / "client.js").read_text(encoding="utf-8")

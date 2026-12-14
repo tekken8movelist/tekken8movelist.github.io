@@ -42,6 +42,27 @@ TOOLS = (
         },
     ),
     Tool(
+        "strings", "string-map.html", "#c9aeff",
+        '<path d="M7 12h2c4 0 2-7 6-7h2m-8 7c4 0 2 7 6 7h2"/>'
+        '<circle cx="5" cy="12" r="2.25"/><circle cx="19" cy="5" r="2.25"/>'
+        '<circle cx="19" cy="19" r="2.25"/>',
+        {
+            "hans": ("派生速查", "按上中下找招", " · 全员热图"),
+            "hant": ("派生速查", "依上中下找招", " · 全員熱圖"),
+            "en": ("String Map", "Find strings", " · heatmap"),
+        },
+    ),
+    Tool(
+        "finder", "fighter-finder.html", "#ffc16c",
+        '<circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/>'
+        '<path d="m6.5 10 2.3 2.4 4.6-5"/>',
+        {
+            "hans": ("按招选角", "按指令和帧数", "筛选角色"),
+            "hant": ("按招選角", "依指令與幀數", "篩選角色"),
+            "en": ("Fighter Finder", "Filter by input", " and frames"),
+        },
+    ),
+    Tool(
         "review", "frame-review.html", "#c9aeff",
         '<rect x="7" y="6" width="14" height="15" rx="2.5"/>'
         '<path d="M3 16V5a2 2 0 0 1 2-2h11" opacity=".7"/>'
@@ -54,13 +75,20 @@ TOOLS = (
     ),
 )
 
+# Existing review links retain a quieter home in the footer.
+REVIEW = next(tool for tool in TOOLS if tool.key == "review")
+FEATURED = tuple(tool for tool in TOOLS if tool != REVIEW)
+
 TOOL_STYLE = re.compile(r'<style id="hub-tools">.*?</style>\n?', re.S)
 TOOL_NAV = re.compile(r'<nav data-tool-shelf\b[^>]*>.*?</nav>\n?', re.S)
+FOOTER_REVIEW = re.compile(
+    r'(<p class="footer-title">[^<]+</p>)(?:\s*<a class="legacy-review"[^>]*>[^<]*</a>)?'
+)
 
 
 def tool_shelf(locale: str, roster_size: int) -> str:
     links = []
-    for tool in TOOLS:
+    for tool in FEATURED:
         name, benefit, more = tool.copy[locale]
         label = f"tool-{tool.key}"
         links.append(
@@ -88,5 +116,12 @@ def with_tools(markup: str, locale: str) -> str:
     css = strip_css_comments(Path(__file__).with_name("hub_tools.css").read_text(encoding="utf-8"))
     style = f'<style id="hub-tools">\n{css.strip()}\n</style>\n'
     nav = tool_shelf(locale, markup.count('<a class="card"'))
+    review = (
+        f'\n      <a class="legacy-review" href="{REVIEW.page}" data-tool="{REVIEW.key}" '
+        f'data-entry="hub">{escape(REVIEW.copy[locale][0])}</a>'
+    )
+    markup, count = FOOTER_REVIEW.subn(lambda m: m[1] + review, markup)
+    if count != 1:
+        raise ValueError(f"hub: expected one footer introduction, found {count}")
     markup = TOOL_STYLE.sub("", markup).replace("</head>", style + "</head>")
     return with_tool_usage(TOOL_NAV.sub("", markup).replace("<main>\n", "<main>\n" + nav), locale)

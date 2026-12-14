@@ -12,7 +12,8 @@ const site = resolve(process.env.SITE_ROOT || join(dirname(fileURLToPath(import.
 const local = 'http://127.0.0.1';
 const published = 'https://tekken8movelist.github.io';
 const locales = { 'zh-CN': '/', 'zh-Hant': '/zh-Hant/', en: '/en/' };
-const tools = { switch: 'switch-lab.html', explorer: 'frame-explorer.html', review: 'frame-review.html' };
+const tools = { switch:'switch-lab.html', explorer:'frame-explorer.html', review:'frame-review.html',
+  strings:'string-map.html', finder:'fighter-finder.html' };
 
 function findChrome() {
   if (process.env.CHROME_PATH) return resolve(process.env.CHROME_PATH);
@@ -56,20 +57,33 @@ async function layout(page) {
 
 async function openTool(page, home, key, scripting) {
   await page.goto(local + home);
-  const link = page.locator('[data-tool-shelf] a[data-tool="' + key + '"]');
+  const archived = key === 'review';
+  const link = page.locator((archived?'footer':'[data-tool-shelf]') + ' a[data-tool="' + key + '"]');
   assert.equal(await link.getAttribute('href'), tools[key]);
-  const title = await link.locator('b').innerText();
+  const title = await (archived?link:link.locator('b')).innerText();
   await link.click();
   await page.waitForURL(url => url.pathname === home + tools[key]);
   await page.locator(scripting ? '#lab .toolbar' : '.static').waitFor();
   assert.equal(await page.locator('h1:visible').innerText(), title);
-  assert.equal(await page.locator('#toolnav [aria-current="page"]').getAttribute('data-tool'), key);
+  const active = page.locator('#toolnav [aria-current="page"]');
+  if (archived) assert.equal(await active.count(),0);
+  else assert.equal(await active.getAttribute('data-tool'),key);
+  assert.equal(await page.locator('#toolnav a').count(),4);
   await layout(page);
 }
 
 async function staticFallbacks(page, home) {
   for (const key of Object.keys(tools)) {
     await openTool(page, home, key, false);
+    if (key==='strings' || key==='finder') {
+      const rows=page.locator('.static tbody tr');
+      assert.equal(await rows.count(), key==='strings'?48:14);
+      const first=rows.first().locator('a').first();
+      const target=await first.getAttribute('href');
+      assert.match(target,key==='strings'?/law_tk8_movelist\.html#string-[a-f0-9]+/:/#attack-df1$/);
+      await sourceRow(page,home,first,target);
+      continue;
+    }
     if (key === 'review') {
       const cards = page.locator('.static details');
       assert.equal(await cards.count(), 5);
@@ -302,6 +316,145 @@ async function handoff(page, home) {
   await layout(page);
 }
 
+async function shareDiscovery(page, home, key) {
+  await action(page,'share').click();
+  const output=page.locator('#output');
+  const summary=await output.inputValue();
+  assert.ok(summary.startsWith('TEKKEN 8 · '));
+  assert.doesNotMatch(summary,/undefined|localhost|127\.0\.0\.1|DO-NOT-SEND/);
+  const expected=published+home+tools[key];
+  assert.ok(summary.includes(expected));
+  await action(page,'copylink').click();
+  await page.locator('#copy-result:not(:empty)').waitFor();
+  const value=await output.inputValue();
+  if (await page.evaluate(()=>window.copied)!==value) await action(page,'copylink').click();
+  assert.equal(await page.evaluate(()=>window.copied),value);
+  assert.equal(value.split('#')[0],expected);
+  assert.doesNotMatch(value,/DO-NOT-SEND/);
+  await page.keyboard.press('Escape');
+  return value;
+}
+
+async function finder(page,home) {
+  await openTool(page,home,'finder',true);
+  const stats=()=>page.locator('[data-ff-group] strong').allTextContents();
+  assert.deepEqual(await stats(),['43','14','15','7','7']);
+  assert.equal(await page.locator('.ff-table tbody tr').count(),43);
+  for (const [i,n] of [[0,18],[1,16],[2,18]]) {
+    await page.locator('[data-ff-relax="'+i+'"]').click();
+    assert.equal((await stats())[1],String(n));
+    assert.equal(await page.locator('tr.ff-new').count(),n-14);
+    await page.locator('[data-ff-undo]').click();
+    assert.equal((await stats())[1],'14');
+  }
+  await page.locator('[data-ff-group="unknown"]').click();
+  assert.equal(await page.locator('.ff-table tbody tr').count(),7);
+  assert.equal(await page.locator('[data-ff-id="jun"] .ff-cell.check').count(),1);
+  await page.locator('[data-ff-group="all"]').click();
+  for(let n=3;n<6;n++)await page.locator('[data-ff-add]').click();
+  assert.ok(await page.locator('[data-ff-add]').isDisabled());
+  await layout(page);
+  await page.locator('[data-ff-remove="5"]').click();
+  assert.equal(await page.locator('[data-ff-rule]').count(),5);
+  await page.locator('[data-ff-reset]').click();
+  await page.locator('[data-ff-rule="0"] select[data-ff-field="threshold"]').selectOption('14');
+  await page.locator('[data-ff-group="match"]').click();
+  await action(page,'pad','ps').click();
+  const saved=await shareDiscovery(page,home,'finder');
+  assert.equal(state(saved).get('rules'),'df1.s14,df2.s15,df2.b-9');
+  assert.equal(state(saved).get('group'),'match');
+  await page.reload();
+  assert.equal(await page.locator('.ff-table tbody tr').count(),18);
+  await page.locator('[data-ff-compare="paul"]').click();
+  await page.waitForURL(u=>u.pathname===home+tools.switch);
+  assert.equal(state(page.url()).get('pad'),'ps');
+  assert.equal(state(page.url()).get('to'),'paul');
+  assert.equal(state(page.url()).get('list'),'df+1,df+2');
+  await page.locator('.rail-actions a[data-view="D"]').click();
+  await page.waitForURL(u=>u.pathname===home+tools.finder);
+  assert.equal(state(page.url()).get('rules'),'df1.s14,df2.s13');
+  await page.goto(local+home+tools.finder+'#rules=1.s13,1.s11&group=__proto__');
+  await page.locator('.ff-invalid').waitFor();
+  assert.deepEqual(await stats(),['43','14','15','7','7']);
+}
+
+async function strings(page,home) {
+  await openTool(page,home,'strings',true);
+  const row=cmd=>page.locator('[data-sm-cmd="'+cmd+'"]');
+  const hit=k=>page.locator('[data-sm-hit="'+k+'"]');
+  assert.equal(await page.locator('.sm-tree').count(),2);
+  assert.equal(await page.locator('.sm-record').count(),5);
+  assert.match(await row('b+2,3,4').innerText(),/DSS.*\+5/s);
+  await hit('L').click();
+  assert.equal(await page.locator('.sm-record').count(),1);
+  assert.equal(await row('b+2,3,d+4').locator('.sm-value').innerText(),'−37');
+  await page.locator('[data-sm-undo]').click();
+  await page.locator('[data-sm-clear]').first().click();
+  await hit('?').click();
+  assert.equal(await page.locator('.sm-path .sm-token').innerText(),'?');
+  await page.locator('[data-sm-reset]').click();
+  await page.locator('#sm-block').fill('−12');
+  await page.locator('#sm-block').press('Enter');
+  assert.equal(await page.locator('.sm-record').count(),1);
+  assert.equal(await row('b+2,3').count(),1);
+  const link=row('b+2,3').locator('a.sm-move');
+  const anchor=await link.getAttribute('href');
+  await sourceRow(page,home,link,anchor);
+  await page.goBack();
+  await page.locator('[data-sm-reset]').click();
+  await page.locator('[data-sm-mode="input"]').click();
+  const field=page.locator('#sm-input');
+  for(const [entered,cmd,onBlock] of [['u/f+4','uf+4','−13'],['UF+4','U/F+4','−17']]){
+    await field.fill(entered);
+    await field.press('Enter');
+    assert.ok((await row(cmd).locator('.sm-value').innerText()).endsWith(onBlock));
+  }
+  await field.fill('DO-NOT-SEND');
+  await field.press('Enter');
+  assert.equal(await page.locator('.sm-record').count(),0);
+  assert.ok(!page.url().includes('DO-NOT-SEND'));
+  await shareDiscovery(page,home,'strings');
+  await page.locator('[data-sm-mode="map"]').click();
+  assert.equal(await page.locator('#sm-grid tbody tr').count(),43);
+  assert.deepEqual(await page.locator('#sm-grid thead span').allTextContents(),['43','157','18','20','9','204']);
+  await page.locator('[data-sm-row="law"][data-sm-band="ML"]').click();
+  assert.equal(await page.locator('.sm-tree').count(),1);
+  assert.equal(await page.locator('.sm-child').count(),2);
+  await layout(page);
+  await action(page,'pad','xb').click();
+  const saved=await shareDiscovery(page,home,'strings');
+  assert.equal(state(saved).get('band'),'ML');
+  const language=page.locator('.langs a').first();
+  const other=await language.getAttribute('lang');
+  await language.click();
+  await page.waitForURL(u=>u.pathname===locales[other]+tools.strings);
+  assert.equal(state(page.url()).get('pad'),'xb');
+  assert.equal(state(page.url()).get('band'),'ML');
+  await page.locator('[data-sm-inspect="b+2,3"]').click();
+  assert.equal(state(page.url()).get('input'),'b+2,3');
+  await page.locator('[data-sm-opponent]').click();
+  await action(page,'choose','jin').click();
+  await field.fill('2,1');
+  await field.press('Enter');
+  assert.equal(await row('2,1,4~4').count(),1);
+  assert.equal(await row('2,1,4').count(),1);
+  await page.goto(local+home+'kunimitsu_tk8_movelist.html');
+  await page.locator('.move-jumps [data-tool="strings"]').click();
+  await page.waitForURL(u=>u.pathname===home+tools.strings);
+  assert.equal(state(page.url()).get('fighter'),'kunimitsu');
+  await page.locator('[data-sm-mode="input"]').click();
+  await field.fill('MUS.4');
+  await field.press('Enter');
+  assert.equal(await row('MUS.4').locator('.sm-value').innerText(),'−14');
+  const fullName=await row('MUS.4').locator('.sm-move>span').innerText();
+  await field.fill(fullName);
+  await field.press('Enter');
+  await page.locator('[data-sm-exact]').check();
+  assert.equal(await row('MUS.4').count(),1);
+  assert.equal(await field.inputValue(),fullName);
+  assert.equal(state(page.url()).has('input'),false,'never serialize free-form searches');
+}
+
 async function run(browser, language, width, scripting) {
   const home = locales[language];
   const mobile = width <= 640;
@@ -331,7 +484,7 @@ async function run(browser, language, width, scripting) {
     page.on('response', response => {
       if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
     });
-    for (const test of scripting ? [comparison, explorer, review, handoff] : [staticFallbacks]) {
+    for (const test of scripting ? [comparison, explorer, review, handoff, strings, finder] : [staticFallbacks]) {
       try {
         await test(page, home);
         assert.deepEqual(errors, []);
