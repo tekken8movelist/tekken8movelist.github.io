@@ -160,7 +160,7 @@ function createTool(api) {
           href="${esc(url('A', {...context(), to:id}))}">${s.ffCompare}${icon('next')}</a>`;
     return `<tr data-ff-id="${id}" data-ff-status="${status}"${added ? ' class="ff-new"' : ''}>
       <th scope="row"><a href="${esc(person.file)}#attacks" data-action="source">
-        <img src="${api.prefix}avatars/${id}.webp" width="34" height="34" loading="lazy" alt="">
+        ${api.thumbnail(id,34)}
         ${esc(person.name)}</a></th>
       ${cells.map((c,i) => cell(id,c,i)).join('')}
       <td class="ff-state">${added ? s.ffNew : groups[status]}</td><td class="ff-action">${compare}</td></tr>`;

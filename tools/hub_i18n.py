@@ -23,7 +23,7 @@ TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from locales import LOCALES, page_href, strings, with_alternate_links  # noqa: E402
+from locales import LOCALES, asset_href, page_href, strings, with_alternate_links  # noqa: E402
 
 SITE = TOOLS.parent / "docs"
 HUB = SITE / "index.html"
@@ -203,11 +203,17 @@ ROSTER_CARD = re.compile(r'<(?P<tag>a|div) class="card(?: soon)?"[^>]*>.*?</(?P=
 PORTRAIT = re.compile(
     r'(<img src="(?:\.\./)?avatars/(?P<slug>[a-z0-9_]+)\.webp")'
     r'(?: alt="[^"]*")?(?: aria-hidden="true")?'
+    r'(?: srcset="[^"]*")?(?: sizes="[^"]*")?'
 )
+# The square image covers a 4:5 phone tile. Its height determines the
+# required resolution. Wider grids display roughly 256px including body zoom.
+PORTRAIT_SIZES = "(max-width: 640px) calc(62.5vw - 26px), 256px"
 
 
 def label_portraits(markup: str, locale: str) -> str:
-    """Describe each image using its localized plate, the link's sole name."""
+    """Refresh each portrait's accessible name and locale-relative sources."""
+    root = asset_href(locale, "avatars/")
+
     def label(match: re.Match[str]) -> str:
         card = match.group()
         image = PORTRAIT.search(card)
@@ -218,7 +224,10 @@ def label_portraits(markup: str, locale: str) -> str:
         live = match["tag"] == "a"
         # An unlinked placeholder already presents the fighter's name as text.
         hidden = "" if live else ' aria-hidden="true"'
-        card = card[:image.end(1)] + f' alt="{alt}"{hidden}' + card[image.end():]
+        file = image["slug"] + ".webp"
+        sources = f"{root}320/{file} 320w, {root}{file} 512w"
+        card = (card[:image.end(1)] + f' alt="{alt}"{hidden}'
+                f' srcset="{sources}" sizes="{PORTRAIT_SIZES}"' + card[image.end():])
         if live:
             target = f'fighter-{image["slug"]}'
             card = re.sub(

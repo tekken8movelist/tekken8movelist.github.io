@@ -174,6 +174,23 @@ class HubTests(unittest.TestCase):
                         self.assertIn(f'class="{decoration}" aria-hidden="true" data-nosnippet', card)
                     self.assertIn('class="cnm"', card)
 
+    def test_portrait_candidates_resolve_in_each_locale_and_keep_loading_priority(self) -> None:
+        for code, markup in self.hubs.items():
+            with self.subTest(locale=code):
+                root = "../avatars/" if LOCALES[code]["dir"] else "avatars/"
+                images = re.findall(r'<img [^>]*>', markup)
+                self.assertGreater(len(images), 8)
+                for i, image in enumerate(images):
+                    name = re.search(r'src="(?:\.\./)?avatars/(\w+\.webp)"', image)[1]
+                    self.assertIn(f'src="{root}{name}"', image)
+                    self.assertEqual(re.findall(r'srcset="([^"]+)"', image),
+                                     [f"{root}320/{name} 320w, {root}{name} 512w"])
+                    self.assertEqual(image.count(' sizes="'), 1)
+                    self.assertEqual('fetchpriority="high"' in image, i == 0)
+                    self.assertEqual('loading="lazy"' in image, i >= 8)
+                stale = markup.replace("320w,", "999w,")
+                self.assertEqual(label_portraits(stale, code), markup)
+
     def test_portraits_describe_the_local_fighter_and_links_use_only_the_plate(self) -> None:
         for code, markup in self.hubs.items():
             with self.subTest(locale=code):

@@ -1,7 +1,7 @@
 {
  "https://tekken8movelist.github.io/": {
-  "lastmod": "2026-12-13",
-  "sha256": "48e5158ef249d0d96438f6cd05559b96ff10a7df87fb47f4c7c0a3bf0a20916a"
+  "lastmod": "2026-12-21",
+  "sha256": "a49424997c7aa43d5884c42aafc5d30d5ff03d74944e3ff14ce7c602c7b2698b"
  },
  "https://tekken8movelist.github.io/alisa_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -52,8 +52,8 @@
   "sha256": "acd78dc9b3a45cd97110cb283f1c7aa0d015056a7fe074b85f037917ca808813"
  },
  "https://tekken8movelist.github.io/en/": {
-  "lastmod": "2026-12-13",
-  "sha256": "f00e1ca9a8e50ce542b325e71e0520f23ed16b578156b97bc0ecffe773e67920"
+  "lastmod": "2026-12-21",
+  "sha256": "7cee778377a27ed86a9698e7bc5ecea4b5253dabb59f71b488b4a95b5b71eaac"
  },
  "https://tekken8movelist.github.io/en/alisa_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -112,16 +112,16 @@
   "sha256": "cbb1d2aac452317f466a86cab83373eb57992153286d72d267f43e0ebcffd027"
  },
  "https://tekken8movelist.github.io/en/fighter-finder.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "caa857d8cd405130becd5cc25593e1c05ef7e1360fd352bea628ecf6895405c7"
+  "lastmod": "2026-12-21",
+  "sha256": "eb4f7391d25bfe3586d012f83133d637568ee0788d21c91f5db76a195b38dbd7"
  },
  "https://tekken8movelist.github.io/en/frame-explorer.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "2bc8d30f7606b46546493d16c0b0991409b87cdcb980216fa47340914cd89707"
+  "lastmod": "2026-12-21",
+  "sha256": "c3d6db665af6a7eafa345aad9da7508d60f1d7dd41100a7f44358df5e0b1ca17"
  },
  "https://tekken8movelist.github.io/en/frame-review.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "6c434c6a790facc80423b69591e5a939570c58be2383328b23361f98449bf023"
+  "lastmod": "2026-12-21",
+  "sha256": "9ee315dac888686f5e7652358b37617a694e32c485bee5e728c4a317acc9cd27"
  },
  "https://tekken8movelist.github.io/en/heihachi_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -224,12 +224,12 @@
   "sha256": "bef435fe7dcf89416d51bc8adb38cfb3274a79479704e5724227e953e6c04409"
  },
  "https://tekken8movelist.github.io/en/string-map.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "313563c1485fcaabd21984ffbc480b685ada9c5a6594e08dd4dfb1f63cd738f0"
+  "lastmod": "2026-12-21",
+  "sha256": "5b1321ec62c788dac6e3059b65f937f0af5e81ebd3e592aafea1b374de29085f"
  },
  "https://tekken8movelist.github.io/en/switch-lab.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "07d282de18bfb57d3ed4cf886de079348f6a59e5dd654ba084437c7c770e4542"
+  "lastmod": "2026-12-21",
+  "sha256": "b5f25133a8694e28885e06de105e6aa896c61a078804115a3fece7e09f5109fd"
  },
  "https://tekken8movelist.github.io/en/victor_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -256,16 +256,16 @@
   "sha256": "5a3ede8528b13b6b0b8508203486042c40e392070d0b955180c7ecff3d2c7af1"
  },
  "https://tekken8movelist.github.io/fighter-finder.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "0ba8ba99f76fcb7f99b41679ac0962070d2381f78a4af8f9eceae6a3331f8999"
+  "lastmod": "2026-12-21",
+  "sha256": "8d3cc43bbf5f5347b3fc23b6b6eb185e7f7d5033f789fc5c88c152a8233f81d1"
  },
  "https://tekken8movelist.github.io/frame-explorer.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "fb682cb4bd26e625b24e284c138f8ac82064a3d71a4ec4c23d7f276bba2853c3"
+  "lastmod": "2026-12-21",
+  "sha256": "0a90df40405456dac5a37c327eec45259eece0c2bb50b6364d20efd0efcb4b51"
  },
  "https://tekken8movelist.github.io/frame-review.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "7b43bcda01f6f1ece22a7c1b3428fa6fc2a7fe04c0c04526d5d037d680dc9874"
+  "lastmod": "2026-12-21",
+  "sha256": "edeb1b16f71fc27e8ddd6d1c18f823aeee7801809bddbdcc6c0c6823a7149129"
  },
  "https://tekken8movelist.github.io/heihachi_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -368,12 +368,12 @@
   "sha256": "4d025558c69f6b25f8e55347fc74717fc21647e3cad49e6f103c7b24fd15eb29"
  },
  "https://tekken8movelist.github.io/string-map.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "ba7ca48824c133ad49f03579a3ec4dfb189f2bce82446560218ef1c22010d2b1"
+  "lastmod": "2026-12-21",
+  "sha256": "6d92e8486b3461fd8e2db2780ca886742030b5315dc4a3c4953230aba43b6dbb"
  },
  "https://tekken8movelist.github.io/switch-lab.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "bfe89f1231a316f7bf3d095267175ff2a6cbf26fd90e48fe6a4b34e44b34ff96"
+  "lastmod": "2026-12-21",
+  "sha256": "a015cbd6a4f7e4131b8a0179f0264a42f656a166392b9e707ac5c2377d84e472"
  },
  "https://tekken8movelist.github.io/victor_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -392,8 +392,8 @@
   "sha256": "d4ebf62984281958f0154254f63b35687b75ca9c1e5b501ee771ee261d32c6f5"
  },
  "https://tekken8movelist.github.io/zh-Hant/": {
-  "lastmod": "2026-12-13",
-  "sha256": "8d711742fc253179bc64b1c26e2ef8562607852f1ce95f022e8b47e73353a72e"
+  "lastmod": "2026-12-21",
+  "sha256": "08bdfca5a4d25a7f21371c6f7a1c3861c6ee983e5b0f04f79b7ef9d26c66473f"
  },
  "https://tekken8movelist.github.io/zh-Hant/alisa_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -452,16 +452,16 @@
   "sha256": "7ffe8ffb580a0ce9ffa3b884dfeb543b494273d4a711ef95675d2053267a7fd5"
  },
  "https://tekken8movelist.github.io/zh-Hant/fighter-finder.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "a2aa72dbf722ed155061cf94b4c3777e86c5c088a4ff672ff3e30bf845395796"
+  "lastmod": "2026-12-21",
+  "sha256": "019a3ae04524a87df8eda3785c53ecca5b79fef7656f7c65d26eee7c2771c75a"
  },
  "https://tekken8movelist.github.io/zh-Hant/frame-explorer.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "4be2607bc0cf18185f130f40a1d5bd1f8c68d9875faf1be5209becbfc05514ac"
+  "lastmod": "2026-12-21",
+  "sha256": "b972f12c234170718d3bab65fa0ca415de4291d3ce0d656534d7bd466290c6a9"
  },
  "https://tekken8movelist.github.io/zh-Hant/frame-review.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "7a39d516af5b033464ce4ea040c936b734e1ac44ebdb705ff3c06fd5cac656dc"
+  "lastmod": "2026-12-21",
+  "sha256": "72015b23ee04b2ed153ef84f274767d760fbd6eb420ec2f3e6dfd8c74a554a5e"
  },
  "https://tekken8movelist.github.io/zh-Hant/heihachi_tk8_movelist.html": {
   "lastmod": "2026-12-13",
@@ -564,12 +564,12 @@
   "sha256": "ba4986a8293ff65abb685483d9beb7e2557909b0ce59f2c9fdf6acf1d962c5b9"
  },
  "https://tekken8movelist.github.io/zh-Hant/string-map.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "86326f27e4d240153e0d912735b7b17b63ca11b587c5d7c0aac4124e69dce420"
+  "lastmod": "2026-12-21",
+  "sha256": "b7b4f34fb83ba8490908de1e326468f99b4b9b4e112feefc66a1bfb356853040"
  },
  "https://tekken8movelist.github.io/zh-Hant/switch-lab.html": {
-  "lastmod": "2026-12-13",
-  "sha256": "12623b0ba8a31b6db6b7d4a8993a0250e47f106af27710b588c85f8d06f868e0"
+  "lastmod": "2026-12-21",
+  "sha256": "2cda7638549a69a72160a45651b742b3eacaa5618c6fb29e0bc7f13ec1136b66"
  },
  "https://tekken8movelist.github.io/zh-Hant/victor_tk8_movelist.html": {
   "lastmod": "2026-12-13",

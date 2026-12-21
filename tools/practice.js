@@ -119,10 +119,17 @@
     reveal = false;
   }
   const name = id => fighters[id].name;
+  const portraits = prefix + 'avatars/';
+  function thumbnail(id, size) {
+    return `<img src="${portraits}128/${id}.webp" width="${size}" height="${size}" loading="lazy" alt="" draggable="false">`;
+  }
   function portrait(id, className='') {
-    const loading = className === 'hero-art' || className === 'review-art'
-      ? ' fetchpriority="high"' : ' loading="lazy"';
-    return `<img class="${className}" src="${prefix}avatars/${id}.webp" alt=""${loading} draggable="false">`;
+    const file = id + '.webp';
+    const sizes = className === 'hero-art' ? '(max-width: 620px) max(150px, 42.5vw - 12px), 270px'
+      : className === 'review-art' ? '(max-width: 620px) 55vw, 440px' : 'auto, 120px';
+    const loading = className ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `<img class="${className}" src="${portraits}${file}" alt="" ${loading} draggable="false"
+      srcset="${portraits}128/${file} 128w, ${portraits}320/${file} 320w, ${portraits}${file} 512w" sizes="${sizes}">`;
   }
 
   // Serialize validated IDs and input keys only. Search fields and scores never leave the page.
@@ -146,7 +153,7 @@
   const toolUrl = (target,selection) => routes[target] + fragment(target,selection);
   // Only the active discovery tool is packaged into its document.
   const extension = typeof createTool === 'function' ? createTool({
-    s, language, prefix, fighters, records, main, snapshot, escape, icon, controls, moveLabel,
+    s, language, prefix, fighters, records, main, snapshot, escape, icon, controls, moveLabel, thumbnail,
     start, block, parse, pad:()=>state.pad, pick:openFighters, url:toolUrl, emit,
     commit:(action,focus,message)=>commit(focus,action,message),
   }) : null;
@@ -354,7 +361,7 @@
   }
   function mini(id,side) {
     return `<button title="${s.pick}" aria-haspopup="dialog" data-action="fighter" data-key="${side}" class="mini">
-      ${portrait(id)}<span><small>${s[side]}</small><b style="color:${fighters[id].color}">${escape(name(id))}</b></span>${icon('down')}</button>`;
+      ${thumbnail(id,44)}<span><small>${s[side]}</small><b style="color:${fighters[id].color}">${escape(name(id))}</b></span>${icon('down')}</button>`;
   }
   function miniPair() {
     return `<div class="mini-pair">${mini(state.from,'from')}<button class="mini-swap" data-action="swap" aria-label="${s.swap}" title="${s.swap}">${icon('swap')}</button>${mini(state.to,'to')}</div>`;
@@ -410,7 +417,7 @@
       return `<tr class="pick-row ${selected}" data-target="${target}">
         <td><a data-action="pick-roster" data-view="A" data-key="${target}"
           href="${escape(toolUrl('A',{...state,to:target}))}" title="${s.compareThis} · ${escape(name(state.from))} → ${escape(name(target))}">
-        ${portrait(id)}<span>${label}${selected?` <small>${selected==='a'?s.from:s.to}</small>`:''}</span></a></td>
+        ${thumbnail(id,34)}<span>${label}${selected?` <small>${selected==='a'?s.from:s.to}</small>`:''}</span></a></td>
         <td class="ro-move">${r?escape(r.name):'—'}</td>
         ${result}<td><a class="view-source" data-action="source" href="${escape(sourceUrl(id,r))}" aria-label="${label} · ${r?s.opening:s.source}" title="${r?s.opening:s.source}">${icon('link')}</a></td></tr>`;
     }).join('');

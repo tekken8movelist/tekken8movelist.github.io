@@ -257,7 +257,7 @@ function createTool(api) {
       };
       return `<tr class="${who===id?'sm-current':''}" data-sm-id="${id}">
         <th scope="row"><button data-sm-row="${id}" data-sm-band="">
-          <img width="30" height="30" alt="" loading="lazy" src="${prefix}avatars/${id}.webp">${esc(f.name)}
+          ${api.thumbnail(id,30)}${esc(f.name)}
         </button></th>${bands.map((k,i)=>cell(k,counts[id][i],s.smBands[i])).join('')}${cell('',groups[id].length,s.smAllGroups)}</tr>`;
     }).join('');
     return `<div class="sm-grid-panel">

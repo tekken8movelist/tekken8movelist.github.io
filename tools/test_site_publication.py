@@ -11,6 +11,8 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
+from PIL import Image
+
 TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
@@ -65,6 +67,9 @@ class ReferenceParser(HTMLParser):
         for name, value in attrs:
             if name in {"href", "src"} and value:
                 self.references.append((name, value))
+            if name == "srcset" and value:
+                for candidate in value.split(","):
+                    self.references.append((name, candidate.strip().partition(" ")[0]))
 
 
 class ElementIdParser(HTMLParser):
@@ -334,6 +339,22 @@ class SitePublicationContractTest(unittest.TestCase):
         self.assertEqual(len(html_files), EXPECTED_HTML_FILES)
         self.assertEqual(len(character_pages), EXPECTED_CHARACTER_PAGES)
         self.assertEqual(len(avatars), EXPECTED_AVATARS)
+
+    def test_portrait_variants_match_declared_sizes_and_reduce_transfer(self) -> None:
+        portraits = SITE / "avatars"
+        full = sorted(portraits.glob("*.webp"))
+        for width in (128, 320, 512):
+            directory = portraits if width == 512 else portraits / str(width)
+            files = sorted(directory.glob("*.webp"))
+            self.assertEqual([p.name for p in files], [p.name for p in full])
+            for path, original in zip(files, full):
+                with self.subTest(image=path.relative_to(SITE)):
+                    with Image.open(path) as image:
+                        self.assertEqual(image.format, "WEBP")
+                        self.assertEqual(image.size, (width, width))
+                        image.load()
+                    if width < 512:
+                        self.assertLess(path.stat().st_size, original.stat().st_size)
 
     def test_homepage_links_every_character_page(self) -> None:
         references = parse_references(INDEX)

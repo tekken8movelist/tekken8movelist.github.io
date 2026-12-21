@@ -144,6 +144,18 @@ async function sourceRow(page, home, link, fragment) {
   return target;
 }
 
+async function checkThumbnails(page, selector, count) {
+  const images = await page.locator(selector).evaluateAll(nodes => nodes.map(img => ({
+    path: new URL(img.currentSrc || img.src).pathname, lazy: img.loading === 'lazy',
+  })));
+  assert.equal(images.length, count, selector);
+  assert.equal(new Set(images.map(img => img.path)).size, count, selector);
+  for (const img of images) {
+    assert.match(img.path, /^\/avatars\/128\/\w+\.webp$/, selector);
+    assert.ok(img.lazy, selector);
+  }
+}
+
 async function comparison(page, home) {
   await openTool(page, home, 'switch', true);
   const values = () => page.locator('.compare .fig strong').allTextContents();
@@ -165,6 +177,10 @@ async function comparison(page, home) {
 
   await action(page, 'fighter', 'to').click();
   assert.equal(await page.locator('.roster-pick').count(), 43);
+  const pickerImage = page.locator('.roster-pick img').first();
+  await pickerImage.evaluate(img => img.decode());
+  assert.match(await pickerImage.evaluate(img => new URL(img.currentSrc).pathname),
+    /^\/avatars\/(?:128|320)\/\w+\.webp$/);
   assert.ok(await action(page, 'choose', 'king').isDisabled());
   await layout(page);
   const query = page.locator('#name-search');
@@ -237,6 +253,8 @@ async function comparison(page, home) {
 
 async function explorer(page, home) {
   await openTool(page, home, 'explorer', true);
+  await checkThumbnails(page, '.roster-head .mini img', 2);
+  await checkThumbnails(page, '.pick-row img', 43);
   const rows = page.locator('.roster-table tbody tr');
   const bins = await page.locator('.histogram strong').allTextContents();
   assert.equal(bins.reduce((sum, value) => sum + Number(value), 0), 43);
@@ -337,6 +355,7 @@ async function shareDiscovery(page, home, key) {
 
 async function finder(page,home) {
   await openTool(page,home,'finder',true);
+  await checkThumbnails(page, '.ff-table img', 43);
   const stats=()=>page.locator('[data-ff-group] strong').allTextContents();
   assert.deepEqual(await stats(),['43','14','15','7','7']);
   assert.equal(await page.locator('.ff-table tbody tr').count(),43);
@@ -416,6 +435,7 @@ async function strings(page,home) {
   await shareDiscovery(page,home,'strings');
   await page.locator('[data-sm-mode="map"]').click();
   assert.equal(await page.locator('#sm-grid tbody tr').count(),43);
+  await checkThumbnails(page, '#sm-grid img', 43);
   assert.deepEqual(await page.locator('#sm-grid thead span').allTextContents(),['43','157','18','20','9','204']);
   await page.locator('[data-sm-row="law"][data-sm-band="ML"]').click();
   assert.equal(await page.locator('.sm-tree').count(),1);

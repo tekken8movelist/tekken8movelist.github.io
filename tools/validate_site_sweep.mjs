@@ -182,6 +182,34 @@ function checkFrameSearch() {
   return issues;
 }
 
+async function checkHub(page) {
+  const issues = [];
+  const count = await page.locator('a.card').count();
+  const animated = await page.evaluate(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  async function checkGrid(expected) {
+    if (await page.locator('a.card:visible').count() !== expected) {
+      issues.push('unexpected number of visible fighter cards, expected ' + expected);
+    }
+    if (!animated) return;
+    await page.waitForFunction(n => document.querySelectorAll('.fring').length === n,
+      expected, { timeout: 3500 }).catch(() => issues.push('overlay count did not reach ' + expected));
+  }
+  await checkGrid(count);
+  const search = page.locator('#q');
+  await search.fill('kazuya');
+  await checkGrid(1);
+  await search.press('Escape');
+  await checkGrid(count);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  const movedDown = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('a.card')];
+    return cards.find(card => card.offsetTop > cards[0].offsetTop)?.classList.contains('cur');
+  });
+  if (!movedDown) issues.push('keyboard navigation missed the first card of the next row');
+  return issues;
+}
+
 const browser = await chromium.launch({ executablePath: findChrome(), headless: true });
 const failures = [];
 let checks = 0;
@@ -212,6 +240,7 @@ try {
         character: target.character,
         checkContrast: target.character && viewport.width === CONTRAST_WIDTH,
       });
+      if (target.rel.endsWith('index.html')) problems.push(...await checkHub(page));
       if (target.character) {
         if (viewport.isMobile) problems.push(...await page.evaluate(checkFrameSearch));
         // same checks with the other pair of table columns in view

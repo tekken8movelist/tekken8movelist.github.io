@@ -1,21 +1,15 @@
 # -*- coding: utf-8 -*-
-"""WebP copies of the portraits, which is what the pages actually load.
+"""Build WebP portraits for the roster, fighter sheets and practice tools.
 
-The portraits are 512x512 PNGs of 400-540 KB each, and the hub shows all 44:
-close to 20 MB before a visitor has picked a fighter. WebP at quality 82 keeps
-the dry-brush line work and lands around 40 KB (18.5 MB -> 1.8 MB in all).
-The PNGs stay -- og:image and twitter:image point at them, because
-link-preview crawlers are the one audience still not guaranteed to read
-WebP -- but every <img> on the site loads the WebP.
+The original 512px PNGs remain the source and social previews. Render each
+size directly from the PNG so that thumbnails incur just one lossy encode.
+Keep the original full-size URLs for sheets and high-density displays.
 
     python tools/build_avatars_webp.py          # (re)write any stale WebP
     python tools/build_avatars_webp.py --check  # gate: every PNG has a fresh WebP
 
-Freshness is recorded as the SHA-256 of the PNG each WebP was made from
-(tools/source/avatar_webp.json), not as file times: a fresh clone gives every
-file the same arbitrary mtime, and a time-based check would pass or fail by
-luck. Replacing a portrait (workbench/avatar-pipeline) and rerunning this is
-the whole update.
+The manifest fingerprints both the source and each output so a missing,
+stale or damaged variant fails the gate independently of checkout times.
 """
 
 from __future__ import annotations
@@ -32,16 +26,30 @@ TOOLS = Path(__file__).resolve().parent
 AVATARS = TOOLS.parent / "docs" / "avatars"
 MANIFEST = TOOLS / "source" / "avatar_webp.json"
 QUALITY = 82
+SIZES = (128, 320, 512)
 
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_manifest() -> dict[str, str]:
+def load_manifest() -> dict[str, dict[str, str]]:
     if MANIFEST.is_file():
         return json.loads(MANIFEST.read_text(encoding="utf-8"))
     return {}
+
+
+def variants(png: Path) -> dict[int, Path]:
+    return {
+        size: (AVATARS if size == 512 else AVATARS / str(size)) / (png.stem + ".webp")
+        for size in SIZES
+    }
+
+
+def fingerprints(png: Path) -> dict[str, str]:
+    return {"png": digest(png), **{
+        str(size): digest(path) for size, path in variants(png).items() if path.is_file()
+    }}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -53,39 +61,34 @@ def main(argv: list[str] | None = None) -> int:
 
     manifest = load_manifest()
     pngs = sorted(AVATARS.glob("*.png"))
+    current = {png.stem: fingerprints(png) for png in pngs}
     stale = [
         png for png in pngs
-        if not png.with_suffix(".webp").is_file() or manifest.get(png.stem) != digest(png)
+        if len(current[png.stem]) != 1 + len(SIZES) or manifest.get(png.stem) != current[png.stem]
     ]
-    orphans = sorted(
-        webp.name for webp in AVATARS.glob("*.webp")
-        if not webp.with_suffix(".png").is_file()
-    )
     if args.check:
-        problems = [f"stale or missing: {png.with_suffix('.webp').name}" for png in stale]
-        problems += [f"no PNG behind: {name}" for name in orphans]
+        expected = {path for png in pngs for path in variants(png).values()}
+        orphans = sorted(set(AVATARS.rglob("*.webp")) - expected)
+        problems = [f"stale or missing portrait variants: {png.stem}" for png in stale]
+        problems += [f"unexpected WebP: {path.relative_to(AVATARS)}" for path in orphans]
         problems += [f"manifest lists a missing PNG: {slug}"
-                     for slug in sorted(set(manifest) - {png.stem for png in pngs})]
+                     for slug in sorted(set(manifest) - set(current))]
         for line in problems:
             print(line)
-        print(f"{len(pngs)} portraits, {len(problems)} problems")
+        print(f"{len(pngs)} portraits, {len(expected)} WebP files, {len(problems)} problems")
         return 1 if problems else 0
 
-    before = after = 0
     for png in stale:
-        webp = png.with_suffix(".webp")
         with Image.open(png) as image:
-            image.save(webp, "WEBP", quality=QUALITY, method=6)
-        manifest[png.stem] = digest(png)
-        before += png.stat().st_size
-        after += webp.stat().st_size
-        print(f"wrote {webp.name} ({webp.stat().st_size // 1024} KB)")
-    manifest = {slug: manifest[slug] for slug in sorted(manifest) if (AVATARS / f"{slug}.png").is_file()}
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
-    if stale:
-        print(f"{len(stale)} portraits: {before // 1024} KB PNG -> {after // 1024} KB WebP")
-    else:
-        print(f"all {len(pngs)} WebP portraits are current")
+            for size, webp in variants(png).items():
+                webp.parent.mkdir(exist_ok=True)
+                scaled = image.resize((size, size), Image.Resampling.LANCZOS)
+                scaled.save(webp, "WEBP", quality=QUALITY, method=6)
+        current[png.stem] = fingerprints(png)
+        print(f"wrote {len(SIZES)} sizes for {png.stem}")
+    if current != manifest:
+        MANIFEST.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(pngs)} portraits, {len(stale)} rebuilt")
     return 0
 
 
